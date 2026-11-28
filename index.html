@@ -3,39 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KŪDRA &amp; BĒRZS — Sculptural Latvian Branch Lighting · Birch, Oak &amp; Ash</title>
+  <title>KŪDRA &amp; BĒRZS — Collection 1 of 1 · Mystery Forest Per Annum Luminaires</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="design-tokens.css" />
   <style>
     :root {
       --bg-canvas: #ffffff;
       --bg-surface: #ffffff;
       --bg-subtle: #faf9f6;
-      --bg-elevated: #f3f0ea;
-      --bg-dark: #161412;
-      --fg-primary: #161412;
-      --fg-secondary: #524c44;
-      --fg-muted: #857d73;
-      --border-hairline: rgba(22, 20, 18, 0.09);
-      --border-strong: rgba(22, 20, 18, 0.18);
-      --accent-amber: #b8621b;
-      --accent-amber-soft: rgba(184, 98, 27, 0.10);
-      --forest-pine: #2e4233;
+      --bg-elevated: #f3efe8;
+      --bg-dark: #141210;
+      --fg-primary: #141210;
+      --fg-secondary: #4e4840;
+      --fg-muted: #7e766c;
+      --border-hairline: rgba(20, 18, 16, 0.09);
+      --border-strong: rgba(20, 18, 16, 0.18);
+      --accent-amber: #a85814;
+      --accent-amber-soft: rgba(168, 88, 20, 0.10);
+      --accent-gold: #8c6a2e;
+      --accent-gold-soft: rgba(140, 106, 46, 0.11);
+      --forest-pine: #283b2d;
       --radius-card: 18px;
       --radius-btn: 10px;
       --radius-pill: 999px;
       --font-display: 'Fraunces', Georgia, serif;
       --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-      --shadow-soft: 0 20px 50px rgba(22, 20, 18, 0.05);
+      --shadow-soft: 0 22px 54px rgba(20, 18, 16, 0.06);
+      --shadow-luxury: 0 28px 72px rgba(20, 18, 16, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     body {
       font-family: var(--font-ui);
       background-color: var(--bg-canvas);
       color: var(--fg-primary);
+      margin: 0;
+      overflow-x: hidden;
     }
 
     .tabular, td, th, .price, .spec-val, .badge-num {
@@ -43,16 +52,54 @@
     }
 
     .container {
-      width: min(1260px, calc(100% - 40px));
+      width: min(1280px, calc(100% - 40px));
       margin-inline: auto;
     }
 
-    /* Header */
+    /* Top Collector Provenance Ribbon */
+    .luxury-ribbon {
+      background: var(--bg-dark);
+      color: #f3eadc;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .luxury-ribbon-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .ribbon-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #e7c896;
+      font-weight: 500;
+    }
+
+    .ribbon-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #d98836;
+      box-shadow: 0 0 8px #d98836;
+      display: inline-block;
+    }
+
+    /* Single-Line Sticky Header */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-hairline);
@@ -63,7 +110,7 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: nowrap;
-      gap: 12px;
+      gap: 10px;
       height: 64px;
     }
 
@@ -75,10 +122,11 @@
       color: var(--fg-primary);
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       letter-spacing: -0.01em;
       white-space: nowrap;
       flex-shrink: 0;
+      min-width: 0;
     }
 
     @keyframes lampSwing {
@@ -88,8 +136,8 @@
     }
 
     @keyframes glowPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(184, 98, 27, 0); }
-      50% { box-shadow: 0 0 0 5px rgba(184, 98, 27, 0.16); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(168, 88, 20, 0); }
+      50% { box-shadow: 0 0 0 5px rgba(168, 88, 20, 0.16); }
     }
 
     @keyframes cartPop {
@@ -152,7 +200,7 @@
 
     .brand-sub {
       font-family: var(--font-mono);
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       color: var(--fg-muted);
       letter-spacing: 0.07em;
       text-transform: uppercase;
@@ -166,6 +214,8 @@
       gap: 4px;
       list-style: none;
       flex-wrap: nowrap;
+      margin: 0;
+      padding: 0;
     }
 
     .nav-links a {
@@ -174,9 +224,9 @@
       gap: 6px;
       text-decoration: none;
       color: var(--fg-secondary);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 500;
-      padding: 8px 12px;
+      padding: 8px 11px;
       border-radius: var(--radius-pill);
       transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
       white-space: nowrap;
@@ -185,6 +235,7 @@
     .nav-links a svg {
       transition: transform 240ms var(--ease-out-expo), color 200ms ease;
       color: var(--accent-amber);
+      flex-shrink: 0;
     }
 
     .nav-links a:hover svg {
@@ -212,7 +263,7 @@
       gap: 7px;
       font-family: var(--font-ui);
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       border-radius: var(--radius-btn);
       padding: 9px 14px;
       border: 1px solid transparent;
@@ -241,7 +292,7 @@
 
     .btn-primary:hover {
       background: #2c2722;
-      box-shadow: 0 8px 24px rgba(22, 20, 18, 0.14);
+      box-shadow: 0 8px 24px rgba(20, 18, 16, 0.15);
     }
 
     .btn-amber {
@@ -250,7 +301,7 @@
     }
 
     .btn-amber:hover {
-      background: #9c5013;
+      background: #8e480e;
     }
 
     .btn-outline {
@@ -261,6 +312,7 @@
 
     .btn-outline:hover {
       background: var(--bg-subtle);
+      border-color: var(--fg-primary);
     }
 
     .cart-btn {
@@ -327,9 +379,9 @@
     .mobile-menu-panel {
       display: none;
       border-top: 1px solid var(--border-hairline);
-      background: rgba(255, 255, 255, 0.98);
+      background: rgba(255, 255, 255, 0.99);
       padding: 10px 18px 18px;
-      box-shadow: 0 18px 36px rgba(22, 20, 18, 0.08);
+      box-shadow: 0 18px 36px rgba(20, 18, 16, 0.08);
     }
 
     .mobile-menu-panel.open {
@@ -389,9 +441,9 @@
 
     .eyebrow {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.11em;
       color: var(--accent-amber);
       display: inline-flex;
       align-items: center;
@@ -411,39 +463,61 @@
       font-weight: 500;
       letter-spacing: -0.025em;
       color: var(--fg-primary);
+      margin-top: 0;
     }
 
     h1 {
-      font-size: clamp(2.35rem, 4.1vw + 0.8rem, 3.95rem);
-      line-height: 1.05;
+      font-size: clamp(2.25rem, 3.8vw + 0.8rem, 3.75rem);
+      line-height: 1.06;
       margin-bottom: 18px;
     }
 
     h2 {
-      font-size: clamp(1.75rem, 2.4vw + 0.6rem, 2.6rem);
+      font-size: clamp(1.7rem, 2.3vw + 0.6rem, 2.55rem);
       line-height: 1.12;
       margin-bottom: 12px;
     }
 
     .lead {
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       line-height: 1.65;
       color: var(--fg-secondary);
-      max-width: 60ch;
+      max-width: 62ch;
+      margin: 0;
     }
 
     /* Hero */
     .hero {
-      padding: 46px 0 68px;
+      padding: 44px 0 68px;
       border-bottom: 1px solid var(--border-hairline);
       background: #ffffff;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 44px;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 42px;
       align-items: center;
+    }
+
+    .mystery-crest-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fg-primary);
+      margin-bottom: 16px;
+    }
+
+    .mystery-crest-pill strong {
+      color: var(--accent-amber);
     }
 
     .hero-cta-row {
@@ -464,23 +538,54 @@
     .meta-stat strong {
       display: block;
       font-family: var(--font-display);
-      font-size: 1.32rem;
+      font-size: 1.28rem;
       font-weight: 500;
       color: var(--fg-primary);
     }
 
     .meta-stat span {
-      font-size: 0.81rem;
+      font-size: 0.8rem;
       color: var(--fg-muted);
     }
 
-    /* Pure-White Studio Cutout Configurator */
+    /* Pure-White Studio Cutout Configurator — Zero Overlapping Badges */
     .stage-card {
       background: #ffffff;
       border-radius: 24px;
       padding: 22px;
-      box-shadow: 0 24px 64px rgba(22, 20, 18, 0.07);
-      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-luxury);
+      border: 1px solid var(--border-strong);
+    }
+
+    .stage-hud-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .pill-tag {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--fg-primary);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-weight: 500;
+    }
+
+    .pill-tag-gold {
+      background: var(--bg-dark);
+      color: #f4e3c6;
+      border: 1px solid var(--bg-dark);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      letter-spacing: 0.04em;
     }
 
     .stage-viewport {
@@ -488,41 +593,41 @@
       border-radius: 16px;
       overflow: hidden;
       background: #ffffff;
-      height: 370px;
+      height: 360px;
       display: grid;
       place-items: center;
       padding: 16px;
+      cursor: zoom-in;
     }
 
     .stage-viewport img {
       max-width: 100%;
-      max-height: 340px;
+      max-height: 332px;
       width: auto;
       height: auto;
       object-fit: contain;
-      transition: transform 280ms var(--ease-out-expo), filter 220ms ease;
+      mix-blend-mode: multiply;
+      transition: transform 320ms var(--ease-out-expo), filter 220ms ease;
     }
 
-    .stage-hud-top {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      right: 12px;
+    .stage-viewport:hover img {
+      transform: scale(1.03);
+    }
+
+    .stage-provenance-bar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      z-index: 2;
-    }
-
-    .pill-tag {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--border-strong);
-      color: var(--fg-primary);
-      padding: 5px 11px;
-      border-radius: var(--radius-pill);
-      backdrop-filter: blur(8px);
+      font-size: 0.71rem;
+      color: var(--fg-secondary);
+      margin-top: 4px;
     }
 
     .stage-controls {
@@ -535,7 +640,7 @@
 
     .control-label {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: var(--fg-muted);
@@ -554,7 +659,7 @@
       border: 1px solid var(--border-hairline);
       padding: 8px 11px;
       border-radius: 9px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
       transition: all var(--transition-fast);
@@ -581,7 +686,7 @@
       background: #ffffff;
       border: 1px solid var(--border-hairline);
       color: var(--fg-primary);
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 500;
       cursor: pointer;
       text-align: left;
@@ -598,17 +703,25 @@
       height: 16px;
       border-radius: 50%;
       flex-shrink: 0;
-      border: 1px solid rgba(22, 20, 18, 0.25);
+      border: 1px solid rgba(20, 18, 16, 0.25);
     }
 
     .stage-action-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
-      padding-top: 6px;
-      font-size: 0.82rem;
+      padding-top: 8px;
+      font-size: 0.8rem;
       color: var(--fg-secondary);
+    }
+
+    .stage-action-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     /* Section Header */
@@ -628,12 +741,12 @@
     }
 
     .filter-pill {
-      padding: 8px 16px;
+      padding: 8px 15px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-strong);
       background: #ffffff;
       color: var(--fg-secondary);
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
       transition: all var(--transition-fast);
@@ -645,16 +758,16 @@
       border-color: var(--bg-dark);
     }
 
-    /* Pure-White Product Grid (9 items: 3 categories x 3 sizes S/M/XL) */
+    /* Pure-White 1-of-1 Collector Vault Grid (9 Pieces) */
     .catalog-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 26px;
     }
 
     .lamp-card {
       background: #ffffff;
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-card);
       overflow: hidden;
       display: flex;
@@ -664,68 +777,86 @@
 
     .lamp-card:hover {
       transform: translateY(-4px);
-      box-shadow: var(--shadow-soft);
-      border-color: var(--border-strong);
+      box-shadow: var(--shadow-luxury);
+      border-color: var(--fg-primary);
+    }
+
+    /* Dedicated Header Strip ABOVE the photo so badges NEVER overlap the branch cutout */
+    .lamp-card-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+    }
+
+    .edition-one-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-dark);
+      color: #f4e3c6;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .lamp-size-pill {
+      font-weight: 600;
+      color: var(--accent-amber);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
 
     .lamp-visual {
       background: #ffffff;
-      height: 265px;
+      height: 268px;
       display: grid;
       place-items: center;
       position: relative;
-      padding: 18px;
+      padding: 18px 20px;
       border-bottom: 1px solid var(--border-hairline);
+      cursor: pointer;
     }
 
     .lamp-visual img {
       max-width: 100%;
-      max-height: 230px;
+      max-height: 232px;
       width: auto;
       height: auto;
       object-fit: contain;
+      mix-blend-mode: multiply;
       transition: transform 320ms var(--ease-out-expo);
     }
 
     .lamp-card:hover .lamp-visual img {
-      transform: scale(1.03);
-    }
-
-    .lamp-mount-badge {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      font-family: var(--font-mono);
-      font-size: 0.69rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid var(--border-strong);
-      color: var(--fg-primary);
-    }
-
-    .lamp-size-badge {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-hairline);
-      color: var(--accent-amber);
+      transform: scale(1.04);
     }
 
     .lamp-body {
       padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
       flex: 1;
+    }
+
+    .lamp-forest-origin {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .lamp-top {
@@ -737,44 +868,162 @@
 
     .lamp-title {
       font-family: var(--font-display);
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       font-weight: 500;
+      margin: 0;
     }
 
     .lamp-price {
       font-family: var(--font-mono);
-      font-size: 0.98rem;
+      font-size: 1.04rem;
       font-weight: 600;
       color: var(--fg-primary);
+      white-space: nowrap;
     }
 
     .lamp-desc {
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: var(--fg-secondary);
-      line-height: 1.55;
+      line-height: 1.56;
       flex: 1;
+      margin: 0;
     }
 
     .lamp-specs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       padding-top: 10px;
       border-top: 1px solid var(--border-hairline);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--fg-muted);
     }
 
     .lamp-card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
       padding-top: 8px;
     }
 
-    /* Free Latvia Table Lamps Section */
+    .lamp-card-footer .btn {
+      width: 100%;
+      padding: 9px 10px;
+      font-size: 0.79rem;
+    }
+
+    /* 1-of-1 Collector Provenance Review Modal */
+    .dossier-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 18, 16, 0.58);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 110;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .dossier-backdrop.open {
+      display: flex;
+    }
+
+    .dossier-modal {
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      width: min(980px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 32px 90px rgba(20, 18, 16, 0.28);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+
+    .dossier-visual-col {
+      background: #ffffff;
+      border-right: 1px solid var(--border-hairline);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .dossier-photo-stage {
+      background: #ffffff;
+      height: 360px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid var(--border-hairline);
+      padding: 16px;
+      cursor: zoom-in;
+    }
+
+    .dossier-photo-stage img {
+      max-width: 100%;
+      max-height: 325px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      transition: transform 320ms var(--ease-out-expo);
+    }
+
+    .dossier-photo-stage.zoomed {
+      cursor: zoom-out;
+    }
+
+    .dossier-photo-stage.zoomed img {
+      transform: scale(1.55);
+    }
+
+    .dossier-info-col {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dossier-grid-kv {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.81rem;
+    }
+
+    .dossier-grid-kv div span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      margin-bottom: 2px;
+    }
+
+    .dossier-grid-kv div strong {
+      font-weight: 600;
+      color: var(--fg-primary);
+    }
+
+    .dossier-review-quote {
+      padding: 14px 16px;
+      border-left: 3px solid var(--accent-amber);
+      background: var(--bg-subtle);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.86rem;
+      line-height: 1.58;
+      color: var(--fg-secondary);
+    }
+
+    /* Private Latvia Collector Home Viewing Program */
     .latvia-free-band {
       background: var(--bg-subtle);
       border-top: 1px solid var(--border-hairline);
@@ -798,13 +1047,13 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.89rem;
+      font-size: 0.88rem;
       text-align: left;
     }
 
     th {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--fg-muted);
@@ -826,11 +1075,11 @@
       display: inline-block;
       padding: 3px 9px;
       border-radius: var(--radius-pill);
-      background: rgba(46, 66, 51, 0.10);
+      background: rgba(40, 59, 45, 0.10);
       color: var(--forest-pine);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 500;
+      font-size: 0.71rem;
+      font-weight: 600;
     }
 
     .free-claim-card {
@@ -862,20 +1111,20 @@
       background: #ffffff;
       color: var(--fg-primary);
       font-family: var(--font-ui);
-      font-size: 0.91rem;
+      font-size: 0.9rem;
     }
 
     .form-feedback {
       margin-top: 12px;
       padding: 11px 13px;
       border-radius: 9px;
-      background: rgba(46, 66, 51, 0.10);
+      background: rgba(40, 59, 45, 0.10);
       color: var(--forest-pine);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       display: none;
     }
 
-    /* Rare Wood Near Riga Voting Section */
+    /* Mystery Forest Per Annum Rare Timber Voting Section */
     .wood-vote-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -901,12 +1150,12 @@
     .wood-grain-preview {
       height: 78px;
       border-radius: 10px;
-      border: 1px solid rgba(22, 20, 18, 0.14);
+      border: 1px solid rgba(20, 18, 16, 0.14);
     }
 
     .wood-origin {
       font-family: var(--font-mono);
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       color: var(--accent-amber);
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -926,7 +1175,7 @@
       transition: width 320ms var(--ease-out-expo);
     }
 
-    /* Latvia Zero-to-Launch Founder Guide & Unit Economics Simulator */
+    /* Latvia Zero-to-Launch Founder Guide & Luxury Collector Economics Simulator */
     .founder-band {
       background: var(--bg-subtle);
       border-top: 1px solid var(--border-hairline);
@@ -955,7 +1204,7 @@
       justify-content: space-between;
       align-items: center;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
     }
 
     .roadmap-fee {
@@ -992,7 +1241,7 @@
 
     .sim-kpi-card span {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       text-transform: uppercase;
       color: var(--fg-muted);
       display: block;
@@ -1000,16 +1249,16 @@
 
     .sim-kpi-card strong {
       font-family: var(--font-display);
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       display: block;
       margin-top: 4px;
     }
 
-    /* Slide-over Cart Drawer */
+    /* Slide-over Collector Acquisition Drawer */
     .cart-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(22, 20, 18, 0.45);
+      background: rgba(20, 18, 16, 0.45);
       z-index: 90;
       display: none;
     }
@@ -1023,7 +1272,7 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: min(420px, 100%);
+      width: min(430px, 100%);
       background: #ffffff;
       border-left: 1px solid var(--border-strong);
       z-index: 100;
@@ -1055,7 +1304,7 @@
       border-radius: 10px;
       background: var(--bg-subtle);
       border: 1px solid var(--border-hairline);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     footer {
@@ -1070,7 +1319,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 18px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--fg-muted);
     }
 
@@ -1094,8 +1343,13 @@
     @media (max-width: 980px) {
       .hero-grid,
       .free-split,
-      .sim-box {
+      .sim-box,
+      .dossier-modal {
         grid-template-columns: 1fr;
+      }
+      .dossier-visual-col {
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
       }
       .catalog-grid,
       .roadmap-grid {
@@ -1108,7 +1362,8 @@
 
     @media (max-width: 900px) {
       .nav-links,
-      .header-actions .btn-outline {
+      .header-actions .btn-outline,
+      .luxury-ribbon-right {
         display: none;
       }
       .burger-btn {
@@ -1119,21 +1374,21 @@
         gap: 8px;
       }
       .brand {
-        font-size: 1rem;
-        gap: 9px;
+        font-size: 0.98rem;
+        gap: 8px;
       }
       .brand-mark {
         width: 34px;
         height: 34px;
       }
       .brand-sub {
-        font-size: 0.58rem;
-        letter-spacing: 0.06em;
+        font-size: 0.56rem;
+        letter-spacing: 0.05em;
       }
       .cart-btn {
         padding: 0 11px;
         height: 38px;
-        font-size: 0.8rem;
+        font-size: 0.79rem;
       }
       .burger-btn {
         width: 38px;
@@ -1146,10 +1401,10 @@
         width: calc(100% - 28px);
       }
       .brand {
-        font-size: 0.95rem;
+        font-size: 0.93rem;
       }
       .brand-sub {
-        font-size: 0.55rem;
+        font-size: 0.53rem;
       }
       .cart-label-full {
         display: none;
@@ -1162,7 +1417,8 @@
       .roadmap-grid,
       .wood-swatches,
       .hero-meta-strip,
-      .sim-KPIs {
+      .sim-KPIs,
+      .dossier-grid-kv {
         grid-template-columns: 1fr;
       }
       section {
@@ -1172,6 +1428,18 @@
   </style>
 </head>
 <body data-business-category="ecommerce">
+  <!-- Luxury 1-of-1 Provenance Ribbon -->
+  <div class="luxury-ribbon">
+    <div class="container luxury-ribbon-inner">
+      <span class="ribbon-tag">
+        <span class="ribbon-dot" aria-hidden="true"></span>
+        <span>COLLECTION 1 OF 1 · MYSTERY FOREST LATVIA · 9 PIECES PER ANNUM</span>
+      </span>
+      <span class="luxury-ribbon-right tabular">WINTER SOLSTICE HARVEST · SIGNED BRASS DOSSIER &amp; PROVENANCE PASSPORT</span>
+    </div>
+  </div>
+
+  <!-- Strict Single-Line Header with Animated Icons -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top">
@@ -1184,7 +1452,7 @@
         </span>
         <span class="brand-text">
           <span class="brand-title">KŪDRA &amp; BĒRZS <span class="brand-live-dot" aria-hidden="true"></span></span>
-          <span class="brand-sub">Riga Branch Lighting</span>
+          <span class="brand-sub">1 of 1 · Mystery Forest</span>
         </span>
       </a>
 
@@ -1193,42 +1461,42 @@
           <li>
             <a href="#collection" class="active">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6m-6 6a6 6 0 0 1 12 0H6Zm3 4a3 3 0 0 0 6 0"/></svg>
-              <span>9 Branch Models</span>
+              <span>1-of-1 Vault (9)</span>
             </a>
           </li>
           <li>
             <a href="#free-table-models">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4 5m4-5 4 5M7 20h10"/></svg>
-              <span>Free Root-Desk (LV)</span>
+              <span>Private Viewing (LV)</span>
             </a>
           </li>
           <li>
             <a href="#rare-wood-vote">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.4 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/></svg>
-              <span>Riga Rare Wood</span>
+              <span>Per Annum Harvest Vote</span>
             </a>
           </li>
           <li>
             <a href="#latvia-startup-guide">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-              <span>Start in Latvia</span>
+              <span>Atelier Guide (LV)</span>
             </a>
           </li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-outline" href="#latvia-startup-guide">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          <span>LV Guide</span>
+        <a class="btn btn-outline" href="#collection">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Review 1-of-1</span>
         </a>
-        <button class="btn btn-primary cart-btn" id="openCartBtn" type="button" aria-label="Open order basket">
+        <button class="btn btn-primary cart-btn" id="openCartBtn" type="button" aria-label="Open collector acquisition portfolio">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
             <path d="M3 6h18" />
             <path d="M16 10a4 4 0 0 1-8 0" />
           </svg>
-          <span class="cart-label-full">Basket</span>
+          <span class="cart-label-full">Portfolio</span>
           <span class="cart-count-pill tabular" id="cartCount">1</span>
         </button>
         <button class="burger-btn" id="burgerBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
@@ -1247,7 +1515,7 @@
           <span class="mobile-nav-icon">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6m-6 6a6 6 0 0 1 12 0H6Zm3 4a3 3 0 0 0 6 0"/></svg>
           </span>
-          <span>9 Natural Branch Lamps (S / M / XL)</span>
+          <span>1-of-1 Mystery Forest Collection (9 Pieces)</span>
         </span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
       </a>
@@ -1256,7 +1524,7 @@
           <span class="mobile-nav-icon">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4 5m4-5 4 5M7 20h10"/></svg>
           </span>
-          <span>Root-Standing Free Table Models (LV)</span>
+          <span>Private In-Residence Viewing (Latvia)</span>
         </span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
       </a>
@@ -1265,7 +1533,7 @@
           <span class="mobile-nav-icon">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.4 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/></svg>
           </span>
-          <span>Vote Rare Wood Near Riga</span>
+          <span>Mystery Forest Per Annum Timber Vote</span>
         </span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
       </a>
@@ -1274,7 +1542,7 @@
           <span class="mobile-nav-icon">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
           </span>
-          <span>Start from Zero in Latvia (UR / VID / CE)</span>
+          <span>Latvia Luxury Atelier Guide &amp; Economics</span>
         </span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
       </a>
@@ -1282,320 +1550,387 @@
   </header>
 
   <main id="top">
-    <!-- Hero + Pure White Cutout Photo Configurator -->
+    <!-- Hero + Pure White Cutout 1-of-1 Collector Configurator -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Real Latvian Forest Branches · Birch, Oak &amp; Baltic Ash</span>
-          <h1>Raw Latvian branches with recessed LED &amp; vintage filament bulbs.</h1>
+          <div class="mystery-crest-pill">
+            <strong>EDITION 1 OF 1</strong>
+            <span>·</span>
+            <span>FROM MYSTERY FOREST · PER ANNUM</span>
+          </div>
+          <h1>Singular 1-of-1 light sculptures from Latvia’s Mystery Forest.</h1>
           <p class="lead">
-            Every fixture is crafted from real fallen silver birch, bog oak, and Gauja valley ash branches in three sizes (<strong>S, M, XL</strong>)—combining hidden 2700K LED strip backlighting with old-fashioned hanging Edison filament bulbs on our XL sculptures and root-standing desk lamps.
+            Only <strong>nine one-of-one pieces per annum</strong> are recovered during the winter solstice from storm-felled silver birch, millennial peat-bog oak, and primeval Gauja ash. Each branch sculpture is irreproducible—signed with an engraved Riga brass plaque, recessed 2700K CRI 98 LED channels, and hand-blown vintage Edison filament bulbs.
           </p>
 
           <div class="hero-cta-row">
-            <a class="btn btn-primary" href="#collection">Explore All 9 Sizes</a>
-            <a class="btn btn-amber" href="#free-table-models">Free Root-Base Desk Lamp (LV)</a>
+            <a class="btn btn-primary" href="#collection">Review All 9 One-of-One Pieces</a>
+            <button class="btn btn-outline" type="button" id="heroReviewDossierBtn">Inspect Current 1-of-1 Dossier</button>
           </div>
 
           <div class="hero-meta-strip">
             <div class="meta-stat">
-              <strong class="tabular">3 × 3 Sizes</strong>
-              <span>Ceiling, Wall &amp; Root-Desk (S / M / XL)</span>
+              <strong class="tabular">1 of 1 Only</strong>
+              <span>9 unique sculptures released per annum</span>
             </div>
             <div class="meta-stat">
-              <strong class="tabular">LED + Edison</strong>
-              <span>2700K strip + hanging vintage bulbs</span>
+              <strong class="tabular">€1,850 – €8,900</strong>
+              <span>Signed brass plaque &amp; provenance passport</span>
             </div>
             <div class="meta-stat">
-              <strong class="tabular">3 Woods</strong>
-              <span>Birch, Latvian Oak &amp; Baltic Ash</span>
+              <strong class="tabular">Mystery Forest</strong>
+              <span>Untouched Latvian bog &amp; ravine harvest</span>
             </div>
           </div>
         </div>
 
-        <!-- Interactive White-Background Studio Cutout Configurator -->
-        <div class="stage-card" aria-label="Interactive branch lamp studio configurator">
-          <div class="stage-viewport">
-            <div class="stage-hud-top">
-              <span class="pill-tag" id="hudModelName">Gauja Grand Branch Chandelier · XL</span>
-              <span class="pill-tag tabular" id="hudPrice">€790 · LED + 5 Edison Bulbs</span>
-            </div>
-            <img id="stagePhoto" src="images/branch-ceiling-xl-edison.jpg" alt="Realistic natural branch lamp isolated on pure white background" />
+        <!-- Interactive White-Background Studio 1-of-1 Inspector -->
+        <div class="stage-card" aria-label="Interactive 1-of-1 collector luminaire inspector">
+          <div class="stage-hud-header">
+            <span class="pill-tag-gold" id="hudEditionLot">EDITION 1 OF 1 · LOT III / IX PER ANNUM</span>
+            <span class="pill-tag tabular" id="hudPrice">€8,900 · Collector Acquisition</span>
+          </div>
+
+          <div class="stage-viewport" id="heroStageViewport" title="Click to open full 1-of-1 Collector Dossier &amp; Zoom Review">
+            <img id="stagePhoto" src="images/branch-ceiling-xl-edison.jpg" alt="1-of-1 Mystery Forest natural branch luminaire isolated on pure white studio canvas" />
+          </div>
+
+          <div class="stage-provenance-bar">
+            <strong id="hudModelName">Vidzeme Mystery Canopy · Size XL</strong>
+            <span id="hudHarvestCode" class="tabular">Serial #MF-2026-03 · Coordinates Redacted (50 km Riga)</span>
           </div>
 
           <div class="stage-controls">
-            <span class="control-label">1. Select Mounting Style</span>
-            <div class="segmented-row" role="group" aria-label="Lamp mounting type">
-              <button type="button" class="seg-btn active" data-mount="ceiling">Ceiling Branch</button>
-              <button type="button" class="seg-btn" data-mount="wall">Wall Branch</button>
-              <button type="button" class="seg-btn" data-mount="table">Root-Standing Desk</button>
+            <span class="control-label">1. Select Architectural Placement</span>
+            <div class="segmented-row" role="group" aria-label="Luminaire placement">
+              <button type="button" class="seg-btn active" data-mount="ceiling">Suspended Canopy</button>
+              <button type="button" class="seg-btn" data-mount="wall">Wall Relief</button>
+              <button type="button" class="seg-btn" data-mount="table">Root-Standing Sculpture</button>
             </div>
 
-            <span class="control-label">2. Select Size &amp; Lighting Setup</span>
-            <div class="segmented-row" role="group" aria-label="Lamp size">
-              <button type="button" class="seg-btn" data-size="s">Size S (Pure LED Strip)</button>
-              <button type="button" class="seg-btn" data-size="m">Size M (LED + 1 Bulb)</button>
-              <button type="button" class="seg-btn active" data-size="xl">Size XL (LED + Hanging Edison Bulbs)</button>
+            <span class="control-label">2. Select 1-of-1 Scale &amp; Illumination</span>
+            <div class="segmented-row" role="group" aria-label="Luminaire scale">
+              <button type="button" class="seg-btn" data-size="s">Scale S (Recessed LED)</button>
+              <button type="button" class="seg-btn" data-size="m">Scale M (LED + Filament)</button>
+              <button type="button" class="seg-btn active" data-size="xl">Scale XL (LED + Vintage Edison Bulbs)</button>
             </div>
 
-            <span class="control-label">3. Select Latvian Forest Timber</span>
-            <div class="wood-swatches" role="group" aria-label="Latvian wood species">
-              <button type="button" class="swatch-btn active" data-wood="Birch + Bog Oak + Ash Trio">
-                <span class="swatch-dot" style="background:linear-gradient(135deg,#e7d4b5 45%,#28221c 55%);"></span>
-                <span>Birch &amp; Bog Oak</span>
+            <span class="control-label">3. Mystery Forest Timber Provenance</span>
+            <div class="wood-swatches" role="group" aria-label="Mystery Forest wood provenance">
+              <button type="button" class="swatch-btn active" data-wood="Primeval Birch, 3,200-Yr Bog Oak &amp; Ash">
+                <span class="swatch-dot" style="background:linear-gradient(135deg,#e7d4b5 45%,#201b16 55%);"></span>
+                <span>Bog Oak &amp; Birch</span>
               </button>
-              <button type="button" class="swatch-btn" data-wood="Silver Birch (Bērzs)">
+              <button type="button" class="swatch-btn" data-wood="Winter-Felled Silver &amp; Curly Birch">
                 <span class="swatch-dot" style="background:#e5cfa8;"></span>
-                <span>Silver Birch</span>
+                <span>Curly Silver Birch</span>
               </button>
-              <button type="button" class="swatch-btn" data-wood="Gauja Ash &amp; Wych Elm">
+              <button type="button" class="swatch-btn" data-wood="Spalted Gauja Ravine Ash &amp; Wych Elm">
                 <span class="swatch-dot" style="background:#9d6b43;"></span>
-                <span>Ash &amp; Wych Elm</span>
+                <span>Spalted Ravine Ash</span>
               </button>
             </div>
 
             <div class="stage-action-bar">
-              <span id="hudSpecs" class="tabular">165 cm span · 2,400 lm · 2700K LED + 5× E27 Vintage Bulbs</span>
-              <button type="button" class="btn btn-amber" id="addConfiguredBtn">+ Add to Basket</button>
+              <span id="hudSpecs" class="tabular">165 cm · 2,400 lm · 2700K CRI 98 LED + 5× Hand-Blown Edison Bulbs</span>
+              <div class="stage-action-btns">
+                <button type="button" class="btn btn-outline" id="reviewConfiguredBtn">Review 1-of-1 Dossier</button>
+                <button type="button" class="btn btn-amber" id="addConfiguredBtn">Reserve 1 of 1</button>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Full 9-Product Storefront (3 Mounts x 3 Sizes S, M, XL on Pure White Cutout Photos) -->
+    <!-- Full 9-Piece 1-of-1 Annual Collector Vault -->
     <section id="collection">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">01 · Pure White Studio Catalog (9 Models)</span>
-            <h2>Three branch collections · Three sizes each (S, M, XL)</h2>
-            <p class="lead">Hand-selected fallen branches from Silver Birch (Bērzs), Latvian Oak (Ozols), and Baltic Ash (Osis). Sizes S &amp; M feature flush recessed warm LED channels; XL models add suspended vintage Edison filament lightbulbs; Desk versions stand organically on their own sculpted tree roots.</p>
+            <span class="eyebrow">01 · Annual Collector Vault (9 Singular Pieces Per Annum)</span>
+            <h2>Collection 1 of 1 — From Mystery Forest · Per Annum</h2>
+            <p class="lead">Every luminaire below is a unique <strong>1-of-1 signed archival work</strong> harvested from Latvia’s untouched Mystery Forest sanctuaries. Select <strong>Review 1 of 1</strong> on any piece to inspect its curator critique, forest provenance coordinates, timber age, and illumination architecture.</p>
           </div>
-          <div class="filter-pills" role="group" aria-label="Filter collection">
+          <div class="filter-pills" role="group" aria-label="Filter 1 of 1 collection">
             <button class="filter-pill active" type="button" data-filter="all" style="display:inline-flex;align-items:center;gap:6px;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-              <span>All 9 Models</span>
+              <span>All 9 Pieces (1 of 1)</span>
             </button>
             <button class="filter-pill" type="button" data-filter="ceiling" style="display:inline-flex;align-items:center;gap:6px;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6m-6 6a6 6 0 0 1 12 0H6Zm3 4a3 3 0 0 0 6 0"/></svg>
-              <span>Ceiling Branches (3)</span>
+              <span>Suspended Canopies (3)</span>
             </button>
             <button class="filter-pill" type="button" data-filter="wall" style="display:inline-flex;align-items:center;gap:6px;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v16M4 12h10l4-4v8l-4-4"/></svg>
-              <span>Wall Branches (3)</span>
+              <span>Wall Reliefs (3)</span>
             </button>
             <button class="filter-pill" type="button" data-filter="table" style="display:inline-flex;align-items:center;gap:6px;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4 5m4-5 4 5M7 20h10"/></svg>
-              <span>Root-Standing Desk (3)</span>
+              <span>Root-Standing Sculptures (3)</span>
             </button>
           </div>
         </div>
 
         <div class="catalog-grid" id="catalogGrid">
-          <!-- CEILING 1: Size S -->
-          <article class="lamp-card" data-category="ceiling">
-            <div class="lamp-visual">
-              <span class="lamp-mount-badge">Ceiling Hanging</span>
-              <span class="lamp-size-badge">SIZE S · 75 cm</span>
-              <img src="images/branch-ceiling-s-led.jpg" alt="Size S 75cm Silver Birch and Ash ceiling branch lamp with recessed LED strip on white background" />
+          <!-- PIECE I / IX: Ceiling S -->
+          <article class="lamp-card" data-category="ceiling" data-piece-id="ceiling-s">
+            <div class="lamp-card-meta-top">
+              <span class="edition-one-badge">1 OF 1 · LOT I / IX PER ANNUM</span>
+              <span class="lamp-size-pill">SCALE S · 75 CM</span>
+            </div>
+            <div class="lamp-visual" data-open-dossier="ceiling-s" title="Click to review 1-of-1 provenance dossier">
+              <img src="images/branch-ceiling-s-led.jpg" alt="1 of 1 Daugava Mist Branch Size S 75cm Silver Birch and Ash ceiling luminaire on pure white background" />
             </div>
             <div class="lamp-body">
-              <div class="lamp-top">
-                <h3 class="lamp-title">Daugava Birch Limb · S</h3>
-                <span class="lamp-price tabular">€320</span>
+              <div class="lamp-forest-origin">
+                <span>Mystery Forest · Daugava Old-Growth</span>
+                <span class="tabular">#MF-2026-01</span>
               </div>
-              <p class="lamp-desc">Single slender 75 cm Latvian silver birch &amp; ash branch suspended on ultra-thin steel wires with a flush 2700K recessed LED channel carved into the lower bark.</p>
+              <div class="lamp-top">
+                <h3 class="lamp-title">Daugava Mist Limb · I</h3>
+                <span class="lamp-price tabular">€2,400</span>
+              </div>
+              <p class="lamp-desc">Singular 75 cm winter-felled silver birch and primeval ash limb suspended on micro-aircraft cables, hand-hollowed to house a flush 2700K CRI 98 warm LED channel along the natural bark ridge.</p>
               <div class="lamp-specs">
-                <span>75 cm</span><span>·</span><span>Birch + Ash</span><span>·</span><span>Recessed LED 950 lm</span>
+                <span>Edition 1/1</span><span>·</span><span>75 cm</span><span>·</span><span>Birch &amp; Ash</span><span>·</span><span>950 lm CRI 98</span>
               </div>
               <div class="lamp-card-footer">
-                <span style="font-size:0.78rem;color:var(--fg-muted);">Pure LED Backlight</span>
-                <button type="button" class="btn btn-outline add-to-cart" data-title="Daugava Birch Limb Ceiling (Size S · 75cm)" data-price="320">Add €320</button>
+                <button type="button" class="btn btn-outline" data-open-dossier="ceiling-s">Review 1 of 1</button>
+                <button type="button" class="btn btn-primary add-to-cart" data-title="Lot I/IX · Daugava Mist Limb (1 of 1 · 75cm)" data-price="2400">Acquire · €2,400</button>
               </div>
             </div>
           </article>
 
-          <!-- CEILING 2: Size M -->
-          <article class="lamp-card" data-category="ceiling">
-            <div class="lamp-visual">
-              <span class="lamp-mount-badge">Ceiling Hanging</span>
-              <span class="lamp-size-badge">SIZE M · 115 cm</span>
-              <img src="images/branch-ceiling-m-led.jpg" alt="Size M 115cm curved birch and dark oak ceiling branch pendant with continuous warm LED strip" />
+          <!-- PIECE II / IX: Ceiling M -->
+          <article class="lamp-card" data-category="ceiling" data-piece-id="ceiling-m">
+            <div class="lamp-card-meta-top">
+              <span class="edition-one-badge">1 OF 1 · LOT II / IX PER ANNUM</span>
+              <span class="lamp-size-pill">SCALE M · 115 CM</span>
+            </div>
+            <div class="lamp-visual" data-open-dossier="ceiling-m" title="Click to review 1-of-1 provenance dossier">
+              <img src="images/branch-ceiling-m-led.jpg" alt="1 of 1 Gauja Ravine Arch Size M 115cm curved birch and bog oak ceiling branch pendant" />
             </div>
             <div class="lamp-body">
-              <div class="lamp-top">
-                <h3 class="lamp-title">Gauja Arch Branch · M</h3>
-                <span class="lamp-price tabular">€460</span>
+              <div class="lamp-forest-origin">
+                <span>Mystery Forest · Gauja Deep Ravine</span>
+                <span class="tabular">#MF-2026-02</span>
               </div>
-              <p class="lamp-desc">Medium 115 cm sweeping silver birch &amp; dark Latvian oak branch with a continuous warm 2700K CRI 97+ LED diffuser glowing along the organic curve.</p>
+              <div class="lamp-top">
+                <h3 class="lamp-title">Gauja Ravine Arch · II</h3>
+                <span class="lamp-price tabular">€4,200</span>
+              </div>
+              <p class="lamp-desc">115 cm sweeping double-bough of millennial dark bog oak and white silver birch, cured for 18 months and inlaid with a continuous warm optical-silicone LED ribbon following the wild grain.</p>
               <div class="lamp-specs">
-                <span>115 cm</span><span>·</span><span>Birch + Bog Oak</span><span>·</span><span>LED 1,550 lm</span>
+                <span>Edition 1/1</span><span>·</span><span>115 cm</span><span>·</span><span>Bog Oak &amp; Birch</span><span>·</span><span>1,550 lm DALI</span>
               </div>
               <div class="lamp-card-footer">
-                <span style="font-size:0.78rem;color:var(--fg-muted);">Dimmable LED Strip</span>
-                <button type="button" class="btn btn-outline add-to-cart" data-title="Gauja Arch Branch Ceiling (Size M · 115cm)" data-price="460">Add €460</button>
+                <button type="button" class="btn btn-outline" data-open-dossier="ceiling-m">Review 1 of 1</button>
+                <button type="button" class="btn btn-primary add-to-cart" data-title="Lot II/IX · Gauja Ravine Arch (1 of 1 · 115cm)" data-price="4200">Acquire · €4,200</button>
               </div>
             </div>
           </article>
 
-          <!-- CEILING 3: Size XL -->
-          <article class="lamp-card" data-category="ceiling">
-            <div class="lamp-visual">
-              <span class="lamp-mount-badge">Ceiling Chandelier</span>
-              <span class="lamp-size-badge">SIZE XL · 165 cm</span>
-              <img src="images/branch-ceiling-xl-edison.jpg" alt="Size XL 165cm three-branch birch oak ash chandelier with LED backlight and 5 hanging vintage Edison bulbs" />
+          <!-- PIECE III / IX: Ceiling XL -->
+          <article class="lamp-card" data-category="ceiling" data-piece-id="ceiling-xl">
+            <div class="lamp-card-meta-top">
+              <span class="edition-one-badge">1 OF 1 · LOT III / IX PER ANNUM</span>
+              <span class="lamp-size-pill">SCALE XL · 165 CM</span>
+            </div>
+            <div class="lamp-visual" data-open-dossier="ceiling-xl" title="Click to review 1-of-1 provenance dossier">
+              <img src="images/branch-ceiling-xl-edison.jpg" alt="1 of 1 Vidzeme Mystery Canopy Size XL 165cm three-branch chandelier with LED backlight and 5 hanging vintage Edison bulbs" />
             </div>
             <div class="lamp-body">
-              <div class="lamp-top">
-                <h3 class="lamp-title">Vidzeme Trio Canopy · XL</h3>
-                <span class="lamp-price tabular">€790</span>
+              <div class="lamp-forest-origin">
+                <span>Mystery Forest · Vidzeme Sanctuary</span>
+                <span class="tabular">#MF-2026-03</span>
               </div>
-              <p class="lamp-desc">Flagship 165 cm chandelier uniting three intertwined Birch, Oak, and Baltic Ash branches—featuring hidden upper LED bark backlighting plus 5 hanging old-fashioned vintage Edison filament bulbs.</p>
+              <div class="lamp-top">
+                <h3 class="lamp-title">Vidzeme Mystery Canopy · III</h3>
+                <span class="lamp-price tabular">€8,900</span>
+              </div>
+              <p class="lamp-desc">The flagship 165 cm annual masterwork uniting three intertwined Silver Birch, 3,200-year Bog Oak, and Baltic Ash boughs with recessed upper-bark LED halo illumination and 5 suspended vintage Edison filament bulbs.</p>
               <div class="lamp-specs">
-                <span>165 cm</span><span>·</span><span>LED + 5× Edison Bulbs</span><span>·</span><span>2,400 lm</span>
+                <span>Edition 1/1</span><span>·</span><span>165 cm</span><span>·</span><span>LED + 5× Edison</span><span>·</span><span>2,400 lm</span>
               </div>
               <div class="lamp-card-footer">
-                <span style="font-size:0.78rem;color:var(--accent-amber);font-weight:600;">Flagship XL · Hanging Bulbs</span>
-                <button type="button" class="btn btn-primary add-to-cart" data-title="Vidzeme Trio Canopy Chandelier (Size XL · 165cm)" data-price="790">Add €790</button>
+                <button type="button" class="btn btn-outline" data-open-dossier="ceiling-xl">Review 1 of 1</button>
+                <button type="button" class="btn btn-amber add-to-cart" data-title="Lot III/IX · Vidzeme Mystery Canopy XL (1 of 1 · 165cm)" data-price="8900">Acquire · €8,900</button>
               </div>
             </div>
           </article>
 
-          <!-- WALL 1: Size S -->
-          <article class="lamp-card" data-category="wall">
-            <div class="lamp-visual">
-              <span class="lamp-mount-badge">Wall Mounted</span>
-              <span class="lamp-size-badge">SIZE S · 45 cm</span>
-              <img src="images/branch-wall-s-led.jpg" alt="Size S 45cm wall-mounted oak and silver birch branch sconce with warm LED halo backlight" />
+          <!-- PIECE IV / IX: Wall S -->
+          <article class="lamp-card" data-category="wall" data-piece-id="wall-s">
+            <div class="lamp-card-meta-top">
+              <span class="edition-one-badge">1 OF 1 · LOT IV / IX PER ANNUM</span>
+              <span class="lamp-size-pill">SCALE S · 45 CM</span>
+            </div>
+            <div class="lamp-visual" data-open-dossier="wall-s" title="Click to review 1-of-1 provenance dossier">
+              <img src="images/branch-wall-s-led.jpg" alt="1 of 1 Sigulda Hollow Halo Size S 45cm wall-mounted oak and silver birch branch relief" />
             </div>
             <div class="lamp-body">
-              <div class="lamp-top">
-                <h3 class="lamp-title">Sigulda Bark Halo · S</h3>
-                <span class="lamp-price tabular">€210</span>
+              <div class="lamp-forest-origin">
+                <span>Mystery Forest · Sigulda Cliffside</span>
+                <span class="tabular">#MF-2026-04</span>
               </div>
-              <p class="lamp-desc">Compact 45 cm natural Latvian oak &amp; silver birch branch floating off the wall with a hidden rear 2700K LED strip casting a warm amber aura around the bark.</p>
+              <div class="lamp-top">
+                <h3 class="lamp-title">Sigulda Hollow Halo · IV</h3>
+                <span class="lamp-price tabular">€1,850</span>
+              </div>
+              <p class="lamp-desc">45 cm natural Latvian oak and silver birch branch floating on concealed solid brass standoffs, projecting a warm 2700K indirect LED halo across architectural plaster or stone walls.</p>
               <div class="lamp-specs">
-                <span>45 cm</span><span>·</span><span>Oak + Birch Bark</span><span>·</span><span>Indirect LED Halo</span>
+                <span>Edition 1/1</span><span>·</span><span>45 cm</span><span>·</span><span>Oak &amp; Birch Bark</span><span>·</span><span>Indirect Halo</span>
               </div>
               <div class="lamp-card-footer">
-                <span style="font-size:0.78rem;color:var(--fg-muted);">Rear LED Backlight</span>
-                <button type="button" class="btn btn-outline add-to-cart" data-title="Sigulda Bark Halo Wall Branch (Size S · 45cm)" data-price="210">Add €210</button>
+                <button type="button" class="btn btn-outline" data-open-dossier="wall-s">Review 1 of 1</button>
+                <button type="button" class="btn btn-primary add-to-cart" data-title="Lot IV/IX · Sigulda Hollow Halo Wall (1 of 1 · 45cm)" data-price="1850">Acquire · €1,850</button>
               </div>
             </div>
           </article>
 
-          <!-- WALL 2: Size M -->
-          <article class="lamp-card" data-category="wall">
-            <div class="lamp-visual">
-              <span class="lamp-mount-badge">Wall Mounted</span>
-              <span class="lamp-size-badge">SIZE M · 70 cm</span>
-              <img src="images/branch-wall-m-edison.jpg" alt="Size M 70cm bog oak and ash wall branch sconce with LED backlight and single hanging vintage Edison bulb" />
+          <!-- PIECE V / IX: Wall M -->
+          <article class="lamp-card" data-category="wall" data-piece-id="wall-m">
+            <div class="lamp-card-meta-top">
+              <span class="edition-one-badge">1 OF 1 · LOT V / IX PER ANNUM</span>
+              <span class="lamp-size-pill">SCALE M · 70 CM</span>
+            </div>
+            <div class="lamp-visual" data-open-dossier="wall-m" title="Click to review 1-of-1 provenance dossier">
+              <img src="images/branch-wall-m-edison.jpg" alt="1 of 1 Jurmala Solstice Drift Size M 70cm bog oak and ash wall branch with LED and single Edison bulb" />
             </div>
             <div class="lamp-body">
-              <div class="lamp-top">
-                <h3 class="lamp-title">Jūrmala Drift Branch · M</h3>
-                <span class="lamp-price tabular">€295</span>
+              <div class="lamp-forest-origin">
+                <span>Mystery Forest · Coastal Pine Bog</span>
+                <span class="tabular">#MF-2026-05</span>
               </div>
-              <p class="lamp-desc">70 cm sculptural Latvian bog-oak &amp; ash wall branch combining an embedded warm LED wall-wash channel with 1 suspended vintage glass Edison filament bulb.</p>
+              <div class="lamp-top">
+                <h3 class="lamp-title">Jūrmala Solstice Drift · V</h3>
+                <span class="lamp-price tabular">€3,100</span>
+              </div>
+              <p class="lamp-desc">70 cm storm-sculpted bog-oak and spalted ash wall relief pairing a rear 2700K grazing LED channel with a single hand-knotted linen cord and vintage amber Edison filament bulb.</p>
               <div class="lamp-specs">
-                <span>70 cm</span><span>·</span><span>LED + 1× Edison Bulb</span><span>·</span><span>780 lm</span>
+                <span>Edition 1/1</span><span>·</span><span>70 cm</span><span>·</span><span>LED + 1× Edison</span><span>·</span><span>780 lm</span>
               </div>
               <div class="lamp-card-footer">
-                <span style="font-size:0.78rem;color:var(--fg-muted);">Hybrid LED + Bulb</span>
-                <button type="button" class="btn btn-outline add-to-cart" data-title="Jūrmala Drift Branch Wall (Size M · 70cm)" data-price="295">Add €295</button>
+                <button type="button" class="btn btn-outline" data-open-dossier="wall-m">Review 1 of 1</button>
+                <button type="button" class="btn btn-primary add-to-cart" data-title="Lot V/IX · Jūrmala Solstice Drift Wall (1 of 1 · 70cm)" data-price="3100">Acquire · €3,100</button>
               </div>
             </div>
           </article>
 
-          <!-- WALL 3: Size XL -->
-          <article class="lamp-card" data-category="wall">
-            <div class="lamp-visual">
-              <span class="lamp-mount-badge">Wall Sculpture</span>
-              <span class="lamp-size-badge">SIZE XL · 110 cm</span>
-              <img src="images/branch-wall-xl-edison.jpg" alt="Size XL 110cm wall branch sconce with warm LED halo and 3 hanging vintage Edison filament lightbulbs" />
+          <!-- PIECE VI / IX: Wall XL -->
+          <article class="lamp-card" data-category="wall" data-piece-id="wall-xl">
+            <div class="lamp-card-meta-top">
+              <span class="edition-one-badge">1 OF 1 · LOT VI / IX PER ANNUM</span>
+              <span class="lamp-size-pill">SCALE XL · 110 CM</span>
+            </div>
+            <div class="lamp-visual" data-open-dossier="wall-xl" title="Click to review 1-of-1 provenance dossier">
+              <img src="images/branch-wall-xl-edison.jpg" alt="1 of 1 Cesis Sanctuary Limb Size XL 110cm wall sculpture with warm LED halo and 3 hanging vintage Edison bulbs" />
             </div>
             <div class="lamp-body">
-              <div class="lamp-top">
-                <h3 class="lamp-title">Cēsis Grand Wall Limb · XL</h3>
-                <span class="lamp-price tabular">€480</span>
+              <div class="lamp-forest-origin">
+                <span>Mystery Forest · Cēsis Primeval Ridge</span>
+                <span class="tabular">#MF-2026-06</span>
               </div>
-              <p class="lamp-desc">110 cm multi-forked Latvian oak &amp; curly birch wall branch with full-length rear LED halo lighting and 3 old-fashioned vintage Edison bulbs hanging at staggered lengths.</p>
+              <div class="lamp-top">
+                <h3 class="lamp-title">Cēsis Sanctuary Limb · VI</h3>
+                <span class="lamp-price tabular">€5,600</span>
+              </div>
+              <p class="lamp-desc">110 cm multi-forked ancient Latvian oak and curly birch wall installation with full-length rear LED halo backlighting and 3 hand-blown vintage Edison filament bulbs draped at asymmetric heights.</p>
               <div class="lamp-specs">
-                <span>110 cm</span><span>·</span><span>LED + 3× Edison Bulbs</span><span>·</span><span>1,420 lm</span>
+                <span>Edition 1/1</span><span>·</span><span>110 cm</span><span>·</span><span>LED + 3× Edison</span><span>·</span><span>1,420 lm</span>
               </div>
               <div class="lamp-card-footer">
-                <span style="font-size:0.78rem;color:var(--accent-amber);font-weight:600;">XL Wall · 3 Hanging Bulbs</span>
-                <button type="button" class="btn btn-primary add-to-cart" data-title="Cēsis Grand Wall Limb (Size XL · 110cm)" data-price="480">Add €480</button>
+                <button type="button" class="btn btn-outline" data-open-dossier="wall-xl">Review 1 of 1</button>
+                <button type="button" class="btn btn-amber add-to-cart" data-title="Lot VI/IX · Cēsis Sanctuary Limb XL (1 of 1 · 110cm)" data-price="5600">Acquire · €5,600</button>
               </div>
             </div>
           </article>
 
-          <!-- TABLE ON ROOTS 1: Size S (Free Latvia Model) -->
-          <article class="lamp-card" data-category="table">
-            <div class="lamp-visual">
-              <span class="lamp-mount-badge">Stands on Natural Roots</span>
-              <span class="lamp-size-badge">SIZE S · 38 cm (Free LV)</span>
-              <img src="images/branch-table-roots-s-led.jpg" alt="Size S 38cm desk lamp branch standing naturally on sculpted tree roots with embedded warm LED strip" />
+          <!-- PIECE VII / IX: Table Root-Standing S -->
+          <article class="lamp-card" data-category="table" data-piece-id="table-s">
+            <div class="lamp-card-meta-top">
+              <span class="edition-one-badge">1 OF 1 · LOT VII / IX PER ANNUM</span>
+              <span class="lamp-size-pill">SCALE S · H 38 CM</span>
+            </div>
+            <div class="lamp-visual" data-open-dossier="table-s" title="Click to review 1-of-1 provenance dossier">
+              <img src="images/branch-table-roots-s-led.jpg" alt="1 of 1 Pieriga Root-Crown Size S 38cm desk sculpture standing naturally on tree roots with inner warm LED cleft" />
             </div>
             <div class="lamp-body">
-              <div class="lamp-top">
-                <h3 class="lamp-title">Pierīga Root-Stand · S</h3>
-                <span class="lamp-price tabular">€0 (LV Trial)</span>
+              <div class="lamp-forest-origin">
+                <span>Mystery Forest · Pierīga Moss Hollow</span>
+                <span class="tabular">#MF-2026-07</span>
               </div>
-              <p class="lamp-desc">38 cm natural birch &amp; oak branch balanced organically on its own spreading tree roots—with a warm glowing LED seam along the inner cleft. Free 14-day Latvia trial &amp; open CAD.</p>
+              <div class="lamp-top">
+                <h3 class="lamp-title">Pierīga Root-Crown · VII</h3>
+                <span class="lamp-price tabular">€2,200</span>
+              </div>
+              <p class="lamp-desc">38 cm natural silver birch and oak crown poised organically on its own spreading roots, revealing a warm 2700K LED cleft carved within the natural split. Available for 14-day private home viewing in Latvia.</p>
               <div class="lamp-specs">
-                <span>H 38 cm</span><span>·</span><span>Root Base</span><span>·</span><span>USB-C 2700K LED</span>
+                <span>Edition 1/1</span><span>·</span><span>H 38 cm</span><span>·</span><span>Natural Root Stand</span><span>·</span><span>LV Viewing</span>
               </div>
               <div class="lamp-card-footer">
-                <span style="font-size:0.78rem;color:var(--forest-pine);font-weight:600;">Free LV Sample / €190 EU</span>
-                <button type="button" class="btn btn-outline add-to-cart" data-title="Pierīga Root-Stand Desk Lamp (Size S · Free LV Trial)" data-price="0">Claim €0 LV</button>
+                <button type="button" class="btn btn-outline" data-open-dossier="table-s">Review 1 of 1</button>
+                <button type="button" class="btn btn-primary add-to-cart" data-title="Lot VII/IX · Pierīga Root-Crown Desk (1 of 1 · 38cm)" data-price="2200">Acquire · €2,200</button>
               </div>
             </div>
           </article>
 
-          <!-- TABLE ON ROOTS 2: Size M -->
-          <article class="lamp-card" data-category="table">
-            <div class="lamp-visual">
-              <span class="lamp-mount-badge">Stands on Natural Roots</span>
-              <span class="lamp-size-badge">SIZE M · 54 cm</span>
-              <img src="images/branch-table-roots-m.jpg" alt="Size M 54cm twisting birch and bog oak table lamp standing on tree roots with inner LED strip and hanging Edison bulb" />
+          <!-- PIECE VIII / IX: Table Root-Standing M -->
+          <article class="lamp-card" data-category="table" data-piece-id="table-m">
+            <div class="lamp-card-meta-top">
+              <span class="edition-one-badge">1 OF 1 · LOT VIII / IX PER ANNUM</span>
+              <span class="lamp-size-pill">SCALE M · H 54 CM</span>
+            </div>
+            <div class="lamp-visual" data-open-dossier="table-m" title="Click to review 1-of-1 provenance dossier">
+              <img src="images/branch-table-roots-m.jpg" alt="1 of 1 Kemeri Bog Root-Arch Size M 54cm twisting birch and bog oak table sculpture standing on tree roots" />
             </div>
             <div class="lamp-body">
-              <div class="lamp-top">
-                <h3 class="lamp-title">Ķemeri Root-Arch Desk · M</h3>
-                <span class="lamp-price tabular">€310</span>
+              <div class="lamp-forest-origin">
+                <span>Mystery Forest · Ķemeri Dark Peat Bog</span>
+                <span class="tabular">#MF-2026-08</span>
               </div>
-              <p class="lamp-desc">54 cm arched silver birch &amp; dark bog-oak branch rising from intertwined natural roots, pairing a warm inner-bark LED strip with 1 hanging vintage Edison bulb.</p>
+              <div class="lamp-top">
+                <h3 class="lamp-title">Ķemeri Bog Root-Arch · VIII</h3>
+                <span class="lamp-price tabular">€3,650</span>
+              </div>
+              <p class="lamp-desc">54 cm arched silver birch and millennial bog-oak bough rising from intertwined natural roots, combining a warm inner-bark LED seam with 1 suspended vintage Edison filament bulb.</p>
               <div class="lamp-specs">
-                <span>H 54 cm</span><span>·</span><span>Root Base + LED + 1 Bulb</span><span>·</span><span>640 lm</span>
+                <span>Edition 1/1</span><span>·</span><span>H 54 cm</span><span>·</span><span>Roots + LED + 1 Bulb</span><span>·</span><span>640 lm</span>
               </div>
               <div class="lamp-card-footer">
-                <span style="font-size:0.78rem;color:var(--fg-muted);">Free Riga Designer Loan</span>
-                <button type="button" class="btn btn-outline add-to-cart" data-title="Ķemeri Root-Arch Desk Lamp (Size M · 54cm)" data-price="310">Add €310</button>
+                <button type="button" class="btn btn-outline" data-open-dossier="table-m">Review 1 of 1</button>
+                <button type="button" class="btn btn-primary add-to-cart" data-title="Lot VIII/IX · Ķemeri Bog Root-Arch (1 of 1 · 54cm)" data-price="3650">Acquire · €3,650</button>
               </div>
             </div>
           </article>
 
-          <!-- TABLE ON ROOTS 3: Size XL -->
-          <article class="lamp-card" data-category="table">
-            <div class="lamp-visual">
-              <span class="lamp-mount-badge">Stands on Natural Roots</span>
-              <span class="lamp-size-badge">SIZE XL · 78 cm</span>
-              <img src="images/branch-table-roots-xl-edison.jpg" alt="Size XL 78cm three-branch desk tree lamp standing on natural roots with warm LED trunk and 3 hanging Edison filament bulbs" />
+          <!-- PIECE IX / IX: Table Root-Standing XL -->
+          <article class="lamp-card" data-category="table" data-piece-id="table-xl">
+            <div class="lamp-card-meta-top">
+              <span class="edition-one-badge">1 OF 1 · LOT IX / IX PER ANNUM</span>
+              <span class="lamp-size-pill">SCALE XL · H 78 CM</span>
+            </div>
+            <div class="lamp-visual" data-open-dossier="table-xl" title="Click to review 1-of-1 provenance dossier">
+              <img src="images/branch-table-roots-xl-edison.jpg" alt="1 of 1 Kurzeme Primeval Root-Tree Size XL 78cm three-branch console sculpture standing on roots with 3 hanging Edison bulbs" />
             </div>
             <div class="lamp-body">
-              <div class="lamp-top">
-                <h3 class="lamp-title">Kurzeme Root Canopy · XL</h3>
-                <span class="lamp-price tabular">€520</span>
+              <div class="lamp-forest-origin">
+                <span>Mystery Forest · Kurzeme Sanctuary</span>
+                <span class="tabular">#MF-2026-09</span>
               </div>
-              <p class="lamp-desc">78 cm statement table &amp; console sculpture: three intertwined Birch, Oak, and Ash branches standing on wide natural roots with LED trunk glow and 3 hanging vintage Edison bulbs.</p>
+              <div class="lamp-top">
+                <h3 class="lamp-title">Kurzeme Primeval Root-Tree · IX</h3>
+                <span class="lamp-price tabular">€6,800</span>
+              </div>
+              <p class="lamp-desc">78 cm museum-grade console sculpture: three intertwined Silver Birch, Bog Oak, and Baltic Ash limbs standing on wide natural forest roots with warm LED trunk illumination and 3 hanging Edison bulbs.</p>
               <div class="lamp-specs">
-                <span>H 78 cm</span><span>·</span><span>Roots + LED + 3× Edison</span><span>·</span><span>1,250 lm</span>
+                <span>Edition 1/1</span><span>·</span><span>H 78 cm</span><span>·</span><span>Roots + LED + 3× Edison</span><span>·</span><span>1,250 lm</span>
               </div>
               <div class="lamp-card-footer">
-                <span style="font-size:0.78rem;color:var(--accent-amber);font-weight:600;">XL Root Base · 3 Bulbs</span>
-                <button type="button" class="btn btn-primary add-to-cart" data-title="Kurzeme Root Canopy Table Lamp (Size XL · 78cm)" data-price="520">Add €520</button>
+                <button type="button" class="btn btn-outline" data-open-dossier="table-xl">Review 1 of 1</button>
+                <button type="button" class="btn btn-amber add-to-cart" data-title="Lot IX/IX · Kurzeme Primeval Root-Tree XL (1 of 1 · 78cm)" data-price="6800">Acquire · €6,800</button>
               </div>
             </div>
           </article>
@@ -1603,14 +1938,14 @@
       </div>
     </section>
 
-    <!-- Free Table Lamp Models (Latvia Root-Standing Edition) -->
+    <!-- Private In-Residence Collector Viewing & Latvia Root-Sculpture Program -->
     <section id="free-table-models" class="latvia-free-band">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">02 · Latvia Open Edition &amp; Root-Base Lead Magnet</span>
-            <h2>Free root-standing table lamp models — Latvia program</h2>
-            <p class="lead">When we harvest fallen silver birch, oak, and ash branches for our 165 cm XL ceiling chandeliers, the natural root crowns and upper forks are preserved for our Latvia Free Trial &amp; Architect Sample program.</p>
+            <span class="eyebrow">02 · Private Collector Concierge (Latvia)</span>
+            <h2>Complimentary in-residence 1-of-1 viewing &amp; timber coffer — Latvia</h2>
+            <p class="lead">Because every Mystery Forest sculpture is a <strong>1-of-1 original</strong>, private collectors and architectural studios in Riga, Jūrmala, Sigulda, and Cēsis may request a complimentary 14-day in-residence placement or the signed Mystery Forest Timber &amp; Brass Coffer before final acquisition.</p>
           </div>
         </div>
 
@@ -1619,58 +1954,58 @@
             <table>
               <thead>
                 <tr>
-                  <th>Root-Desk Model</th>
-                  <th>Timber &amp; Lighting</th>
-                  <th>What is Free (Latvia)</th>
-                  <th>Fulfillment</th>
+                  <th>Collector Privilege</th>
+                  <th>1-of-1 Piece / Coffer</th>
+                  <th>Latvia Private Terms</th>
+                  <th>White-Glove Delivery</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Pierīga Root-Stand (Size S)</strong></td>
-                  <td>Silver Birch + Oak roots<br /><span class="tabular">H 38 cm · Recessed LED</span></td>
-                  <td><span class="free-tag">€0 14-Day LV Trial + CAD</span><br />3D scan + home or office test</td>
-                  <td>Riga workshop or Omniva LV</td>
+                  <td><strong>Lot VII/IX · Pierīga Root-Crown (Scale S)</strong></td>
+                  <td>Silver Birch &amp; Oak Root Base<br /><span class="tabular">H 38 cm · Serial #MF-2026-07</span></td>
+                  <td><span class="free-tag">Complimentary 14-Day Home Viewing</span><br />Private placement + 3D spatial CAD file</td>
+                  <td>White-glove Riga courier</td>
                 </tr>
                 <tr>
-                  <td><strong>Ķemeri Root-Arch (Size M)</strong></td>
-                  <td>Bog Oak + Birch roots<br /><span class="tabular">H 54 cm · LED + 1 Edison Bulb</span></td>
-                  <td><span class="free-tag">€0 Riga Showroom Loan</span><br />For Latvian interior projects &amp; cafés</td>
-                  <td>Riga pickup / LV courier</td>
+                  <td><strong>Lot VIII/IX · Ķemeri Bog Root-Arch (Scale M)</strong></td>
+                  <td>3,200-Yr Bog Oak &amp; Birch Roots<br /><span class="tabular">H 54 cm · Serial #MF-2026-08</span></td>
+                  <td><span class="free-tag">Complimentary Architectural Loan</span><br />For private penthouses, estates &amp; galleries</td>
+                  <td>Master artisan installation</td>
                 </tr>
                 <tr>
-                  <td><strong>Gauja Root-Trio Swatch Kit</strong></td>
-                  <td>Birch, Bog Oak &amp; Spalted Ash<br /><span class="tabular">3 branch &amp; bark sections</span></td>
-                  <td><span class="free-tag">€0 Timber &amp; LED Sample Box</span><br />Includes 2700K LED &amp; Edison dimmer test</td>
-                  <td>Omniva LV parcel locker</td>
+                  <td><strong>Mystery Forest Collector Coffer</strong></td>
+                  <td>Bog Oak, Curly Birch &amp; Spalted Ash<br /><span class="tabular">3 cured branch cuts + engraved brass seal</span></td>
+                  <td><span class="free-tag">€0 Collector Timber &amp; Dimmer Coffer</span><br />Includes 2700K CRI 98 &amp; Edison filament test</td>
+                  <td>Riga atelier or Omniva LV</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <div class="free-claim-card">
-            <h3>Reserve a Free Latvia Root-Desk Sample</h3>
-            <p style="font-size:0.89rem;color:var(--fg-secondary);margin-top:6px;">
-              For Latvian homeowners, interior architects, and Riga hospitality spaces.
+            <h3>Request Private 1-of-1 Viewing (Latvia)</h3>
+            <p style="font-size:0.88rem;color:var(--fg-secondary);margin-top:6px;">
+              White-glove placement for private residences and architectural practices across Latvia.
             </p>
             <form id="freeSampleForm" class="form-grid">
               <div>
-                <label for="sampleModel">Select Latvia Free Model</label>
+                <label for="sampleModel">Select 1-of-1 Viewing or Collector Coffer</label>
                 <select id="sampleModel" name="sampleModel">
-                  <option value="Pierīga Root-Stand Desk Lamp (Size S)">Pierīga Root-Stand Desk Lamp (Size S · €0 LV Trial)</option>
-                  <option value="Ķemeri Root-Arch Desk Lamp (Size M Loan)">Ķemeri Root-Arch Desk Lamp (Size M · Architect Loan)</option>
-                  <option value="Gauja 3-Branch Timber & LED Swatch Box">Gauja 3-Branch Timber &amp; LED Swatch Box (€0)</option>
+                  <option value="Lot VII/IX · Pierīga Root-Crown (14-Day Private Viewing)">Lot VII/IX · Pierīga Root-Crown (14-Day Private Viewing · LV)</option>
+                  <option value="Lot VIII/IX · Ķemeri Bog Root-Arch (Architectural Estate Loan)">Lot VIII/IX · Ķemeri Bog Root-Arch (Architectural Estate Loan)</option>
+                  <option value="Mystery Forest Rare Timber &amp; Engraved Brass Coffer">Mystery Forest Rare Timber &amp; Engraved Brass Coffer (€0 LV)</option>
                 </select>
               </div>
               <div>
-                <label for="lvCity">Latvia City / Omniva Pakomāts</label>
-                <input id="lvCity" name="lvCity" type="text" placeholder="e.g. Rīga (Āgenskalns), Jūrmala, Sigulda, Cēsis" required />
+                <label for="lvCity">Residence Location / Architectural Studio (Latvia)</label>
+                <input id="lvCity" name="lvCity" type="text" placeholder="e.g. Rīga (Klusais centrs), Jūrmala (Bulduri), Sigulda" required />
               </div>
               <div>
-                <label for="buyerEmail">Email for Confirmation &amp; Parcel Code</label>
-                <input id="buyerEmail" name="buyerEmail" type="email" placeholder="name@example.lv" required />
+                <label for="buyerEmail">Private Collector or Architect Email</label>
+                <input id="buyerEmail" name="buyerEmail" type="email" placeholder="collector@domain.lv" required />
               </div>
-              <button class="btn btn-amber" type="submit">Reserve Free LV Sample</button>
+              <button class="btn btn-amber" type="submit">Request Private Latvia Placement</button>
             </form>
             <div class="form-feedback" id="formFeedback" role="status"></div>
           </div>
@@ -1678,143 +2013,143 @@
       </div>
     </section>
 
-    <!-- Rare Wood Near Riga Community Vote -->
+    <!-- Mystery Forest Per Annum Rare Timber Poll -->
     <section id="rare-wood-vote">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">03 · Signature Batch Vote</span>
-            <h2>Vote the rare Latvian wood near Riga for our next XL branch run</h2>
-            <p class="lead">Every branch is sustainably collected within 50 km of Riga from storm-felled, bog-preserved, or naturally figured trees. Vote for the next 15-piece numbered edition.</p>
+            <span class="eyebrow">03 · Next Per Annum Solstice Harvest</span>
+            <h2>Vote the rare Mystery Forest timber near Riga for the next 1-of-1 annual cycle</h2>
+            <p class="lead">Each winter solstice, our master joiners enter a single sanctuary zone within 50 km of Riga to recover fallen timber for the coming year’s nine 1-of-1 commissions. Cast your collector vote below.</p>
           </div>
         </div>
 
         <div class="wood-vote-grid" id="woodVoteGrid">
           <div class="wood-card" data-species="bog-oak">
             <div class="wood-grain-preview" style="background: repeating-linear-gradient(108deg, #1b1815 0px, #1b1815 6px, #2b251f 9px, #141210 14px);"></div>
-            <span class="wood-origin">Peat Bogs · Pierīga &amp; Ķemeri</span>
-            <h3>Latvian Bog Oak (Kūdras ozols)</h3>
-            <p style="font-size:0.86rem;color:var(--fg-secondary);flex:1;">Sub-fossilized oak branches preserved in peat bogs for millennia, naturally mineral-dyed deep black.</p>
+            <span class="wood-origin">Mystery Forest · Ķemeri Peat Sanctuary</span>
+            <h3>3,200-Yr Latvian Bog Oak (Kūdras ozols)</h3>
+            <p style="font-size:0.86rem;color:var(--fg-secondary);flex:1;">Sub-fossilized oak limbs preserved in anaerobic peat bogs for over three millennia, naturally mineralized to jet-charcoal black.</p>
             <div class="vote-bar-bg"><div class="vote-bar-fill" id="bar-bog-oak"></div></div>
-            <button type="button" class="btn btn-outline vote-btn" data-vote="bog-oak">Vote Bog Oak</button>
+            <button type="button" class="btn btn-outline vote-btn" data-vote="bog-oak">Vote Millennial Bog Oak</button>
           </div>
 
           <div class="wood-card" data-species="curly-birch">
             <div class="wood-grain-preview" style="background: repeating-linear-gradient(74deg, #dfc396 0px, #caa168 5px, #ecd7b2 10px, #b88b52 15px);"></div>
-            <span class="wood-origin">Vidzeme &amp; Sigulda Edge</span>
-            <h3>Silver &amp; Curly Birch (Bērzs)</h3>
-            <p style="font-size:0.86rem;color:var(--fg-secondary);flex:1;">White-bark silver birch &amp; figured Karelian birch branches with shimmering chatoyant grain under warm LED light.</p>
+            <span class="wood-origin">Mystery Forest · Vidzeme Mist Ridge</span>
+            <h3>Figured Silver &amp; Curly Birch (Bērzs)</h3>
+            <p style="font-size:0.86rem;color:var(--fg-secondary);flex:1;">Wild white-bark silver birch and Karelian figured birch boughs with golden chatoyant ripples under warm 2700K LED light.</p>
             <div class="vote-bar-bg"><div class="vote-bar-fill" id="bar-curly-birch"></div></div>
-            <button type="button" class="btn btn-outline vote-btn" data-vote="curly-birch">Vote Silver Birch</button>
+            <button type="button" class="btn btn-outline vote-btn" data-vote="curly-birch">Vote Figured Silver Birch</button>
           </div>
 
           <div class="wood-card" data-species="gauja-ash">
             <div class="wood-grain-preview" style="background: repeating-linear-gradient(125deg, #c6ab83 0px, #8c704c 4px, #d8c4a4 11px, #403224 13px);"></div>
-            <span class="wood-origin">Gauja River Valley · Ādaži</span>
+            <span class="wood-origin">Mystery Forest · Gauja Primeval Gorge</span>
             <h3>Spalted Gauja Ash (Marmorētais osis)</h3>
-            <p style="font-size:0.86rem;color:var(--fg-secondary);flex:1;">Riverbank ash limbs patterned with dramatic black zone lines—each branch and root base is irreproducible.</p>
+            <p style="font-size:0.86rem;color:var(--fg-secondary);flex:1;">Ancient gorge ash limbs etched with ink-black organic fungal zone lines—every root crown and fork is a natural ink painting.</p>
             <div class="vote-bar-bg"><div class="vote-bar-fill" id="bar-gauja-ash"></div></div>
-            <button type="button" class="btn btn-outline vote-btn" data-vote="gauja-ash">Vote Spalted Ash</button>
+            <button type="button" class="btn btn-outline vote-btn" data-vote="gauja-ash">Vote Spalted Gorge Ash</button>
           </div>
 
           <div class="wood-card" data-species="wych-elm">
             <div class="wood-grain-preview" style="background: repeating-linear-gradient(96deg, #8b5a3c 0px, #683e26 6px, #a8714d 11px, #59331e 17px);"></div>
-            <span class="wood-origin">Daugava &amp; Ogre Banks</span>
-            <h3>Riverbed Wych Elm (Vīksna)</h3>
-            <p style="font-size:0.86rem;color:var(--fg-secondary);flex:1;">Twisting, sinewy elm branches and roots with rich amber-cinnamon heartwood that resists splitting.</p>
+            <span class="wood-origin">Mystery Forest · Daugava Floodplain</span>
+            <h3>Ancient River Wych Elm (Vīksna)</h3>
+            <p style="font-size:0.86rem;color:var(--fg-secondary);flex:1;">Twisting, sinewy wych elm roots and limbs with deep amber-cinnamon interlocking grain that holds dramatic cantilevered spans.</p>
             <div class="vote-bar-bg"><div class="vote-bar-fill" id="bar-wych-elm"></div></div>
-            <button type="button" class="btn btn-outline vote-btn" data-vote="wych-elm">Vote Wych Elm</button>
+            <button type="button" class="btn btn-outline vote-btn" data-vote="wych-elm">Vote Ancient Wych Elm</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- From-Zero Latvia Startup Guide & Profit Calculator -->
+    <!-- From-Zero Latvia Luxury Atelier Guide & Collector Economics Simulator -->
     <section id="latvia-startup-guide" class="founder-band">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">04 · Zero-to-Launch Guide in Latvia</span>
-            <h2>Where to start in Latvia: step-by-step from €0 to first branch lamp sale</h2>
-            <p class="lead">Verified against official Uzņēmumu reģistrs (ur.gov.lv) and Valsts ieņēmumu dienests (vid.gov.lv) rules for launching a lighting craft studio near Riga.</p>
+            <span class="eyebrow">04 · Latvia Luxury Atelier Roadmap &amp; Collector Economics</span>
+            <h2>Launching a 1-of-1 luxury lighting atelier in Latvia (UR, VID &amp; CE)</h2>
+            <p class="lead">Verified against official Uzņēmumu reģistrs (ur.gov.lv) and Valsts ieņēmumu dienests (vid.gov.lv) rules for operating a high-margin bespoke lighting gallery from Riga.</p>
           </div>
         </div>
 
         <div class="roadmap-grid">
           <div class="roadmap-card">
             <div class="roadmap-top">
-              <span>STEP 01 · LEGAL FORM</span>
+              <span>STEP 01 · ATELIER ENTITY</span>
               <span class="roadmap-fee tabular">€0 or €20</span>
             </div>
             <h3>VID Self-Employed or Mazkapitāla SIA</h3>
             <p style="font-size:0.88rem;color:var(--fg-secondary);">
-              Start on Day 1 as a <strong>Saimnieciskās darbības veicējs</strong> in VID EDS (<strong>€0 fee</strong>, 1–3 days), or register a <strong>Mazkapitāla SIA</strong> (€1–€2,799 share capital) at <code>registrs.ur.gov.lv</code> with eParaksts (<strong>€20 state duty</strong>, 1–3 working days; NACE Rev. 2 code <strong>27.40</strong> Manufacture of electric lighting equipment).
+              Start as a registered artisan in <strong>eds.vid.gov.lv</strong> (€0) or incorporate a <strong>Mazkapitāla SIA</strong> (€1–€2,799 capital, €20 state duty, NACE Rev. 2 code <strong>27.40</strong>) online at <strong>registrs.ur.gov.lv</strong> with eParaksts in 1–3 business days.
             </p>
           </div>
 
           <div class="roadmap-card">
             <div class="roadmap-top">
-              <span>STEP 02 · WEBSITE &amp; TAXES</span>
-              <span class="roadmap-fee tabular">€50k PVN Limit</span>
+              <span>STEP 02 · VID EDS &amp; €50K PVN</span>
+              <span class="roadmap-fee tabular">€0 Fee</span>
             </div>
-            <h3>VID EDS E-Shop &amp; VAT (PVN) Rules</h3>
+            <h3>Website Unit &amp; Luxury Export VAT</h3>
             <p style="font-size:0.88rem;color:var(--fg-secondary);">
-              Register your domain as a virtual structural unit (<em>Tīmekļvietne</em>) in <code>eds.vid.gov.lv</code> (<strong>€0</strong>). Domestic sales are exempt from 21% PVN up to <strong>€50,000/calendar year</strong>. If buying Meta/Google Ads or selling on Etsy, file the simplified <strong>Article 139.2 SME VAT form</strong> in VID EDS before your first ad/platform invoice.
+              Register your gallery domain as a <strong>Tīmekļvietne</strong> structural unit in VID EDS. Domestic sales under <strong>€50,000 / calendar year</strong> are exempt from 21% PVN; file the free <strong>Article 139.2</strong> notification before running international collector ads.
             </p>
           </div>
 
           <div class="roadmap-card">
             <div class="roadmap-top">
-              <span>STEP 03 · BRANCH PREP &amp; CE</span>
-              <span class="roadmap-fee tabular">EN 60598-1</span>
+              <span>STEP 03 · CE EN 60598-1 DOSSIER</span>
+              <span class="roadmap-fee tabular">Class II / SELV</span>
             </div>
-            <h3>Kiln Stabilization &amp; CE Wiring</h3>
+            <h3>Engraved Brass Plaque &amp; CE Passport</h3>
             <p style="font-size:0.88rem;color:var(--fg-secondary);">
-              Kiln-dry fallen birch, oak, and ash branches &amp; roots to 8–10% moisture to eliminate pests and cracking, mill a 12 mm aluminum heat-sink groove for 24V SELV LED strips, and wire the XL hanging vintage Edison bulbs with pre-certified <strong>CE / ENEC Class II</strong> braided linen sockets.
+              Pair pre-certified CE Class II braided linen E27 sockets and 24V SELV CRI 98 LED drivers with an engraved Riga brass serial plaque (<strong>#MF-2026-01..09</strong>) and signed EU Declaration of Conformity.
             </p>
           </div>
         </div>
 
-        <!-- Interactive Latvia Founder Profit & Break-Even Simulator -->
         <div class="sim-box">
           <div>
-            <span class="eyebrow">Interactive Workshop Economics</span>
-            <h3>Monthly profit &amp; PVN threshold simulator</h3>
-            <p style="font-size:0.9rem;color:var(--fg-secondary);margin-bottom:16px;">
-              Adjust monthly branch lamp sales and average price across S / M / XL models to see net workshop profit and Latvia's €50,000 non-PVN threshold status.
+            <span class="eyebrow">Luxury 1-of-1 Collector Margin Simulator (Latvia)</span>
+            <h3 style="font-size:1.45rem;margin-bottom:10px;">Simulate 1-of-1 Per Annum &amp; Monthly Gallery Revenue</h3>
+            <p style="font-size:0.88rem;color:var(--fg-secondary);margin-bottom:18px;">
+              In the luxury 1-of-1 collector segment, crafting just 1 to 3 commissioned Mystery Forest pieces per month yields exceptional studio margins while keeping wood harvesting strictly limited.
             </p>
+
             <div class="form-grid">
               <div>
-                <label for="simUnits">Branch Lamps Sold / Month: <strong class="tabular" id="simUnitsVal">10 units</strong></label>
-                <input type="range" id="simUnits" min="2" max="40" value="10" />
+                <label for="simUnits">1-of-1 Commissions Acquired per Month: <strong id="simUnitsVal" class="tabular">2 pieces</strong></label>
+                <input type="range" id="simUnits" min="1" max="9" value="2" />
               </div>
               <div>
-                <label for="simPrice">Average Lamp Price across S/M/XL (EUR): <strong class="tabular" id="simPriceVal">€420</strong></label>
-                <input type="range" id="simPrice" min="210" max="790" step="10" value="420" />
+                <label for="simPrice">Average 1-of-1 Collector Price (EUR): <strong id="simPriceVal" class="tabular">€4,200</strong></label>
+                <input type="range" id="simPrice" min="1850" max="8900" step="50" value="4200" />
               </div>
               <div>
-                <label for="simFixed">Monthly Workshop &amp; Marketing Fixed Cost (EUR): <strong class="tabular" id="simFixedVal">€650</strong></label>
-                <input type="range" id="simFixed" min="250" max="2200" step="50" value="650" />
+                <label for="simFixed">Monthly Riga Atelier &amp; Curing Vault Overhead: <strong id="simFixedVal" class="tabular">€650</strong></label>
+                <input type="range" id="simFixed" min="250" max="2500" step="50" value="650" />
               </div>
             </div>
           </div>
 
           <div class="sim-KPIs">
             <div class="sim-kpi-card">
-              <span>Monthly Revenue</span>
-              <strong class="tabular" id="kpiRev">€4,200</strong>
+              <span>Monthly Collector Revenue</span>
+              <strong id="kpiRev" class="tabular">€8,400</strong>
             </div>
             <div class="sim-kpi-card">
-              <span>Net Monthly Profit</span>
-              <strong class="tabular" id="kpiProfit" style="color:var(--forest-pine);">€2,590</strong>
+              <span>Net Atelier Profit / Mo</span>
+              <strong id="kpiProfit" class="tabular" style="color:var(--forest-pine);">€6,286</strong>
             </div>
             <div class="sim-kpi-card">
-              <span>Break-Even Volume</span>
-              <strong class="tabular" id="kpiBreakeven">3 lamps / mo</strong>
+              <span>Break-Even Commissions</span>
+              <strong id="kpiBreakeven" class="tabular">1 piece / mo</strong>
             </div>
             <div class="sim-kpi-card">
-              <span>Latvia €50k PVN Status</span>
-              <strong class="tabular" id="kpiPvn" style="font-size:1.05rem;">€50,400/yr · Buffer Zone</strong>
+              <span>Latvia €50k PVN Threshold</span>
+              <strong id="kpiPvn" class="tabular" style="font-size:1.02rem;">€100,800/yr · Above €50k (Register PVN)</strong>
             </div>
           </div>
         </div>
@@ -1822,37 +2157,109 @@
     </section>
   </main>
 
-  <!-- Slide-Over Order Basket Drawer -->
+  <!-- 1-of-1 Collector Provenance & Review Modal -->
+  <div class="dossier-backdrop" id="dossierBackdrop" role="dialog" aria-modal="true" aria-labelledby="dossierTitle">
+    <div class="dossier-modal">
+      <div class="dossier-visual-col">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span class="edition-one-badge" id="dossierLotBadge">EDITION 1 OF 1 · LOT III / IX PER ANNUM</span>
+          <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--fg-muted);" id="dossierSerial">#MF-2026-03</span>
+        </div>
+
+        <div class="dossier-photo-stage" id="dossierPhotoStage" title="Click to toggle 1.55x detail zoom">
+          <img id="dossierImg" src="images/branch-ceiling-xl-edison.jpg" alt="1 of 1 luminaire high-resolution studio review" />
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-family:var(--font-mono);font-size:0.71rem;color:var(--fg-muted);">Pure-White Archival Cutout · Click photo to toggle detail zoom</span>
+          <button type="button" class="btn btn-outline" id="toggleZoomBtn" style="padding:6px 12px;font-size:0.76rem;">Toggle 1.55× Zoom</button>
+        </div>
+      </div>
+
+      <div class="dossier-info-col">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+          <div>
+            <span class="eyebrow" style="margin-bottom:6px;">1-of-1 Collector Provenance Review</span>
+            <h3 id="dossierTitle" style="font-size:1.65rem;margin:0;">Vidzeme Mystery Canopy · III</h3>
+          </div>
+          <button type="button" class="btn btn-outline" id="closeDossierBtn" style="padding:6px 11px;">Close</button>
+        </div>
+
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border-hairline);padding-bottom:12px;">
+          <strong id="dossierPrice" class="tabular" style="font-family:var(--font-mono);font-size:1.35rem;">€8,900</strong>
+          <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--forest-pine);font-weight:600;"> AVAILABLE · SOLE 1-OF-1 ARCHIVAL PIECE</span>
+        </div>
+
+        <div class="dossier-grid-kv">
+          <div>
+            <span>Mystery Forest Sanctuary</span>
+            <strong id="dossierForest">Vidzeme Primeval Ravine (50 km NE of Riga)</strong>
+          </div>
+          <div>
+            <span>Annual Harvest Cycle</span>
+            <strong id="dossierHarvest">Winter Solstice · 1 of 9 Per Annum</strong>
+          </div>
+          <div>
+            <span>Botanical Composition &amp; Age</span>
+            <strong id="dossierTimber">3,200-Yr Bog Oak, Silver Birch &amp; Baltic Ash</strong>
+          </div>
+          <div>
+            <span>Illumination Architecture</span>
+            <strong id="dossierLighting">2700K CRI 98 LED + 5× Hand-Blown Edison Bulbs</strong>
+          </div>
+        </div>
+
+        <div class="dossier-review-quote" id="dossierCritique">
+          “Curator Review: Recovered after a winter storm along a hidden Vidzeme sandstone ravine, these three naturally interlocking limbs were air-cured for 18 months. The upper bark conceals a seamless 2700K CRI 98 indirect LED channel, while five hand-blown vintage squirrel-cage Edison filament bulbs hang from braided Riga linen cords.”
+        </div>
+
+        <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--fg-muted);display:flex;flex-wrap:wrap;gap:12px;">
+          <span>• Signed Solid Brass Plaque</span>
+          <span>• Numbered Timber Passport</span>
+          <span>• CE EN 60598-1 Class II Certified</span>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:auto;padding-top:8px;">
+          <button type="button" class="btn btn-amber" id="dossierAcquireBtn" style="flex:1;">Acquire This 1-of-1 Piece</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-over Collector Portfolio Drawer -->
   <div class="cart-backdrop" id="cartBackdrop"></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping basket">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h3 style="font-size:1.3rem;">Order Basket (Latvia / EU)</h3>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="1-of-1 Collector Acquisition Portfolio">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border-hairline);padding-bottom:14px;">
+      <div>
+        <h3 style="font-size:1.22rem;margin:0;">1-of-1 Acquisition Portfolio</h3>
+        <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--fg-muted);">MYSTERY FOREST PER ANNUM · RIGA ATELIER</span>
+      </div>
       <button type="button" class="btn btn-outline" id="closeCartBtn" style="padding:6px 11px;">Close</button>
     </div>
     <div class="cart-items-list" id="cartItemsList"></div>
-    <div style="border-top:1px solid var(--border-hairline);padding-top:14px;">
-      <div style="display:flex;justify-content:space-between;font-weight:600;margin-bottom:12px;">
-        <span>Total (Omniva LV / Courier)</span>
-        <span class="tabular" id="cartTotalVal">€790</span>
+    <div style="border-top:1px solid var(--border-hairline);padding-top:14px;display:grid;gap:12px;">
+      <div style="display:flex;justify-content:space-between;font-weight:600;font-size:1rem;">
+        <span>Total Collector Allocation</span>
+        <span id="cartTotal" class="tabular">€8,900</span>
       </div>
-      <button type="button" class="btn btn-amber" id="checkoutDemoBtn" style="width:100%;">Proceed to Demo Checkout</button>
-      <p id="checkoutMsg" style="font-size:0.82rem;color:var(--forest-pine);margin-top:8px;display:none;">
-        Demo order logged! Ready to connect Stripe / Klix / MakeCommerce LV payments.
+      <p style="font-size:0.78rem;color:var(--fg-muted);margin:0;">
+        Includes engraved Riga brass provenance plaque, signed 1-of-1 Mystery Forest passport, custom crating, and white-glove delivery across Latvia &amp; EU.
       </p>
+      <button type="button" class="btn btn-amber" id="checkoutDemoBtn">Request 1-of-1 Private Invoice &amp; Hold</button>
     </div>
   </aside>
 
   <footer>
     <div class="container footer-inner">
       <div>
-        <strong style="color:var(--fg-primary);">KŪDRA &amp; BĒRZS SIA (Demo)</strong> · Natural Latvian Branch Luminaires · Rīga, Latvia
+        <strong>KŪDRA &amp; BĒRZS ATELIER</strong> · Collection 1 of 1 from Mystery Forest Per Annum · Riga, Latvia
       </div>
       <div class="footer-legal">
-        <a data-open-doc="impressum">Impressum</a>
-        <a data-open-doc="privacy">Privacy Policy</a>
-        <a data-open-doc="terms">Terms of Sale</a>
-        <a data-open-doc="cookies">Cookies</a>
-        <a data-open-doc="warranty">Warranty &amp; CE</a>
+        <a href="#impressum" data-open-doc="impressum">Impressum (LV)</a>
+        <a href="#privacy" data-open-doc="privacy">Privacy &amp; GDPR</a>
+        <a href="#terms" data-open-doc="terms">1-of-1 Acquisition Terms</a>
+        <a href="#cookies" data-open-doc="cookies">Cookies</a>
+        <a href="#warranty" data-open-doc="warranty">CE &amp; Lifetime Provenance</a>
       </div>
     </div>
   </footer>
@@ -1860,7 +2267,7 @@
   <script src="orqanix-category-pages.js"></script>
   <script>
     (function () {
-      // Mobile burger menu
+      // Mobile Burger Menu
       const burgerBtn = document.getElementById("burgerBtn");
       const mobileMenu = document.getElementById("mobileMenu");
       if (burgerBtn && mobileMenu) {
@@ -1876,101 +2283,185 @@
         });
       }
 
-      // 9-Model Photo & Spec Matrix (3 Mounts x 3 Sizes S, M, XL)
-      const catalogMatrix = {
-        ceiling: {
-          s: {
-            title: "Daugava Birch Limb Ceiling · Size S",
-            price: 320,
-            img: "images/branch-ceiling-s-led.jpg",
-            badge: "€320 · Pure LED Strip",
-            specs: "75 cm span · 950 lm · Flush 2700K LED channel"
-          },
-          m: {
-            title: "Gauja Arch Branch Ceiling · Size M",
-            price: 460,
-            img: "images/branch-ceiling-m-led.jpg",
-            badge: "€460 · Curved LED Strip",
-            specs: "115 cm span · 1,550 lm · Continuous 2700K CRI 97+ LED"
-          },
-          xl: {
-            title: "Vidzeme Trio Canopy Chandelier · Size XL",
-            price: 790,
-            img: "images/branch-ceiling-xl-edison.jpg",
-            badge: "€790 · LED + 5 Edison Bulbs",
-            specs: "165 cm span · 2,400 lm · 2700K LED + 5× Hanging Vintage Bulbs"
-          }
+      // 9 Singular 1-of-1 Mystery Forest Per Annum Pieces
+      const piecesById = {
+        "ceiling-s": {
+          id: "ceiling-s",
+          mount: "ceiling",
+          size: "s",
+          lot: "EDITION 1 OF 1 · LOT I / IX PER ANNUM",
+          serial: "#MF-2026-01",
+          name: "Daugava Mist Limb · I",
+          price: 2400,
+          img: "images/branch-ceiling-s-led.jpg",
+          specs: "75 cm span · 950 lm · Recessed 2700K CRI 98 LED Channel",
+          forest: "Daugava Old-Growth Sanctuary (38 km SE of Riga)",
+          harvest: "Winter Solstice · Piece 1 of 9 Per Annum",
+          timber: "140-Yr Silver Birch & Primeval Baltic Ash",
+          lighting: "Flush Recessed 2700K CRI 98 Warm LED Diffuser",
+          critique: "Curator Review: A single slender 75 cm winter-felled silver birch and ash bough with untouched papery bark, precision-milled underneath to embed a warm 2700K CRI 98 linear LED channel that appears to glow from within the living cleft."
         },
-        wall: {
-          s: {
-            title: "Sigulda Bark Halo Wall Branch · Size S",
-            price: 210,
-            img: "images/branch-wall-s-led.jpg",
-            badge: "€210 · Indirect LED Halo",
-            specs: "45 cm · 540 lm · Hidden rear 2700K LED wall-wash"
-          },
-          m: {
-            title: "Jūrmala Drift Branch Wall · Size M",
-            price: 295,
-            img: "images/branch-wall-m-edison.jpg",
-            badge: "€295 · LED + 1 Edison Bulb",
-            specs: "70 cm · 780 lm · Rear LED strip + 1× Hanging Vintage Bulb"
-          },
-          xl: {
-            title: "Cēsis Grand Wall Limb · Size XL",
-            price: 480,
-            img: "images/branch-wall-xl-edison.jpg",
-            badge: "€480 · LED + 3 Edison Bulbs",
-            specs: "110 cm · 1,420 lm · LED halo + 3× Hanging Vintage Bulbs"
-          }
+        "ceiling-m": {
+          id: "ceiling-m",
+          mount: "ceiling",
+          size: "m",
+          lot: "EDITION 1 OF 1 · LOT II / IX PER ANNUM",
+          serial: "#MF-2026-02",
+          name: "Gauja Ravine Arch · II",
+          price: 4200,
+          img: "images/branch-ceiling-m-led.jpg",
+          specs: "115 cm span · 1,550 lm · Continuous Curved 2700K CRI 98 LED",
+          forest: "Gauja Deep Sandstone Ravine (44 km NE of Riga)",
+          harvest: "Winter Solstice · Piece 2 of 9 Per Annum",
+          timber: "2,100-Yr Dark Peat Bog Oak & White Silver Birch",
+          lighting: "Continuous Curved 2700K CRI 98 DALI Dimmable LED",
+          critique: "Curator Review: Two naturally sweeping boughs—one sub-fossilized dark bog oak, one pale silver birch—Follow a dramatic 115 cm catenary curve, housing an unbroken warm LED seam along the lower arch."
         },
-        table: {
-          s: {
-            title: "Pierīga Root-Stand Desk Branch · Size S",
-            price: 0,
-            img: "images/branch-table-roots-s-led.jpg",
-            badge: "€0 (Free LV Trial) · Root Base + LED",
-            specs: "H 38 cm · Stands on Natural Roots · Recessed 2700K LED"
-          },
-          m: {
-            title: "Ķemeri Root-Arch Desk Lamp · Size M",
-            price: 310,
-            img: "images/branch-table-roots-m.jpg",
-            badge: "€310 · Root Base + LED + 1 Bulb",
-            specs: "H 54 cm · Natural Tree Root Base · Inner LED + 1× Edison Bulb"
-          },
-          xl: {
-            title: "Kurzeme Root Canopy Table Sculpture · Size XL",
-            price: 520,
-            img: "images/branch-table-roots-xl-edison.jpg",
-            badge: "€520 · Root Base + LED + 3 Bulbs",
-            specs: "H 78 cm · 3 Branches on Natural Roots · LED + 3× Edison Bulbs"
-          }
+        "ceiling-xl": {
+          id: "ceiling-xl",
+          mount: "ceiling",
+          size: "xl",
+          lot: "EDITION 1 OF 1 · LOT III / IX PER ANNUM",
+          serial: "#MF-2026-03",
+          name: "Vidzeme Mystery Canopy · III",
+          price: 8900,
+          img: "images/branch-ceiling-xl-edison.jpg",
+          specs: "165 cm span · 2,400 lm · 2700K LED Halo + 5× Hand-Blown Edison Bulbs",
+          forest: "Vidzeme Primeval Ravine Sanctuary (50 km NE of Riga)",
+          harvest: "Winter Solstice · Flagship Piece 3 of 9 Per Annum",
+          timber: "3,200-Yr Bog Oak, Silver Birch & Spalted Baltic Ash Trio",
+          lighting: "Upper-Bark 2700K LED Halo + 5× Hand-Blown Vintage Edison Bulbs",
+          critique: "Curator Review: The flagship 165 cm annual masterwork. Three naturally intertwined primeval branches form a floating forest canopy, combining hidden upper-bark LED halo washing with five hand-blown vintage Edison filament bulbs suspended on braided Riga linen cords."
+        },
+        "wall-s": {
+          id: "wall-s",
+          mount: "wall",
+          size: "s",
+          lot: "EDITION 1 OF 1 · LOT IV / IX PER ANNUM",
+          serial: "#MF-2026-04",
+          name: "Sigulda Hollow Halo · IV",
+          price: 1850,
+          img: "images/branch-wall-s-led.jpg",
+          specs: "45 cm height · 520 lm · Rear 2700K Indirect Bark Halo LED",
+          forest: "Sigulda Ancient Cave Ridge (48 km E of Riga)",
+          harvest: "Winter Solstice · Piece 4 of 9 Per Annum",
+          timber: "Ancient Latvian Oak & Silver Birch Bark Relief",
+          lighting: "Concealed Rear 2700K CRI 98 Grazing Halo LED",
+          critique: "Curator Review: Mounted on turned solid Riga brass standoffs, this 45 cm oak and birch fragment floats 35 mm off the wall, casting a warm amber aura that reveals every lichen ridge and bark fissure."
+        },
+        "wall-m": {
+          id: "wall-m",
+          mount: "wall",
+          size: "m",
+          lot: "EDITION 1 OF 1 · LOT V / IX PER ANNUM",
+          serial: "#MF-2026-05",
+          name: "Jūrmala Solstice Drift · V",
+          price: 3100,
+          img: "images/branch-wall-m-edison.jpg",
+          specs: "70 cm span · 780 lm · Rear LED Halo + 1× Suspended Edison Bulb",
+          forest: "Coastal Pine & Peat Sanctuary (32 km W of Riga)",
+          harvest: "Winter Solstice · Piece 5 of 9 Per Annum",
+          timber: "Millennial Bog Oak & Spalted Coastal Ash",
+          lighting: "Rear 2700K LED Wall-Wash + 1× Hand-Blown Edison Bulb",
+          critique: "Curator Review: A 70 cm wind-twisted coastal bog-oak and ash limb pairing indirect wall-grazing LED warmth with a single suspended vintage filament bulb knotted around the natural fork."
+        },
+        "wall-xl": {
+          id: "wall-xl",
+          mount: "wall",
+          size: "xl",
+          lot: "EDITION 1 OF 1 · LOT VI / IX PER ANNUM",
+          serial: "#MF-2026-06",
+          name: "Cēsis Sanctuary Limb · VI",
+          price: 5600,
+          img: "images/branch-wall-xl-edison.jpg",
+          specs: "110 cm span · 1,420 lm · Rear LED Halo + 3× Vintage Edison Bulbs",
+          forest: "Cēsis Primeval Escarpment (50 km NE of Riga)",
+          harvest: "Winter Solstice · Piece 6 of 9 Per Annum",
+          timber: "Multi-Forked Ancient Oak & Figured Curly Birch",
+          lighting: "Full-Length Rear 2700K LED Halo + 3× Vintage Edison Bulbs",
+          critique: "Curator Review: Spanning 110 cm across the wall, this monumental three-forked oak and curly birch sculpture bathes the room in dual illumination: a continuous rear amber LED halo and three staggered vintage Edison filament bulbs."
+        },
+        "table-s": {
+          id: "table-s",
+          mount: "table",
+          size: "s",
+          lot: "EDITION 1 OF 1 · LOT VII / IX PER ANNUM",
+          serial: "#MF-2026-07",
+          name: "Pierīga Root-Crown · VII",
+          price: 2200,
+          img: "images/branch-table-roots-s-led.jpg",
+          specs: "H 38 cm · Natural Spreading Tree Root Stand · Inner-Cleft 2700K LED",
+          forest: "Pierīga Moss & Birch Hollow (24 km S of Riga)",
+          harvest: "Winter Solstice · Piece 7 of 9 Per Annum",
+          timber: "Natural Root-Crown of Silver Birch & Latvian Oak",
+          lighting: "Embedded Inner-Cleft 2700K CRI 98 Warm LED Seam",
+          critique: "Curator Review: Standing without any artificial plinth on its own three spreading forest roots, this 38 cm sculpture houses a warm glowing LED seam tucked deep inside the natural vertical wood split."
+        },
+        "table-m": {
+          id: "table-m",
+          mount: "table",
+          size: "m",
+          lot: "EDITION 1 OF 1 · LOT VIII / IX PER ANNUM",
+          serial: "#MF-2026-08",
+          name: "Ķemeri Bog Root-Arch · VIII",
+          price: 3650,
+          img: "images/branch-table-roots-m.jpg",
+          specs: "H 54 cm · Natural Bog-Root Base · Inner LED + 1× Hanging Edison Bulb",
+          forest: "Ķemeri Ancient Peat Bog Edge (41 km W of Riga)",
+          harvest: "Winter Solstice · Piece 8 of 9 Per Annum",
+          timber: "2,800-Yr Peat Bog Oak & Twisting Silver Birch Roots",
+          lighting: "Inner-Bark 2700K LED Strip + 1× Suspended Edison Bulb",
+          critique: "Curator Review: Rising 54 cm from an organic tripod of intertwined bog roots, the arched trunk cradles a single glowing vintage filament bulb suspended beneath an illuminated inner-bark LED seam."
+        },
+        "table-xl": {
+          id: "table-xl",
+          mount: "table",
+          size: "xl",
+          lot: "EDITION 1 OF 1 · LOT IX / IX PER ANNUM",
+          serial: "#MF-2026-09",
+          name: "Kurzeme Primeval Root-Tree · IX",
+          price: 6800,
+          img: "images/branch-table-roots-xl-edison.jpg",
+          specs: "H 78 cm · Wide Natural Forest Roots · LED Trunk + 3× Edison Bulbs",
+          forest: "Kurzeme Old-Growth Sanctuary (49 km W of Riga)",
+          harvest: "Winter Solstice · Piece 9 of 9 Per Annum",
+          timber: "Three Intertwined Birch, Bog Oak & Ash Limbs on Natural Roots",
+          lighting: "Recessed Trunk 2700K LED + 3× Hand-Blown Edison Bulbs",
+          critique: "Curator Review: A 78 cm museum-grade table and console installation. Three distinct Latvian forest species twist upward from a wide, self-stabilizing root base, carrying three warm vintage Edison bulbs at staggered heights."
         }
       };
 
-      let currentMount = "ceiling";
-      let currentSize = "xl";
-      let currentWood = "Birch + Bog Oak + Ash Trio";
+      let curMount = "ceiling";
+      let curSize = "xl";
+      let curWood = "Primeval Birch, 3,200-Yr Bog Oak & Ash";
 
       const stagePhoto = document.getElementById("stagePhoto");
-      const hudName = document.getElementById("hudModelName");
+      const hudEditionLot = document.getElementById("hudEditionLot");
+      const hudModelName = document.getElementById("hudModelName");
+      const hudHarvestCode = document.getElementById("hudHarvestCode");
       const hudPrice = document.getElementById("hudPrice");
       const hudSpecs = document.getElementById("hudSpecs");
 
+      function currentStagePiece() {
+        return piecesById[curMount + "-" + curSize];
+      }
+
       function renderStage() {
-        const item = catalogMatrix[currentMount][currentSize];
+        const item = currentStagePiece();
+        if (!item) return;
         stagePhoto.src = item.img;
-        hudName.textContent = item.title + " · " + currentWood;
-        hudPrice.textContent = item.badge;
-        hudSpecs.textContent = item.specs;
+        hudEditionLot.textContent = item.lot;
+        hudModelName.textContent = item.name;
+        hudHarvestCode.textContent = "Serial " + item.serial + " · " + item.forest;
+        hudPrice.textContent = "€" + item.price.toLocaleString() + " · 1 of 1 Collector Edition";
+        hudSpecs.textContent = item.specs + " · " + curWood;
       }
 
       document.querySelectorAll("[data-mount]").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll("[data-mount]").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
-          currentMount = btn.dataset.mount;
+          curMount = btn.dataset.mount;
           renderStage();
         });
       });
@@ -1979,7 +2470,7 @@
         btn.addEventListener("click", () => {
           document.querySelectorAll("[data-size]").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
-          currentSize = btn.dataset.size;
+          curSize = btn.dataset.size;
           renderStage();
         });
       });
@@ -1988,50 +2479,96 @@
         btn.addEventListener("click", () => {
           document.querySelectorAll("[data-wood]").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
-          currentWood = btn.dataset.wood;
+          curWood = btn.dataset.wood;
           renderStage();
         });
       });
 
-      renderStage();
+      // 1-of-1 Collector Provenance Dossier Modal
+      const dossierBackdrop = document.getElementById("dossierBackdrop");
+      const dossierLotBadge = document.getElementById("dossierLotBadge");
+      const dossierSerial = document.getElementById("dossierSerial");
+      const dossierImg = document.getElementById("dossierImg");
+      const dossierPhotoStage = document.getElementById("dossierPhotoStage");
+      const dossierTitle = document.getElementById("dossierTitle");
+      const dossierPrice = document.getElementById("dossierPrice");
+      const dossierForest = document.getElementById("dossierForest");
+      const dossierHarvest = document.getElementById("dossierHarvest");
+      const dossierTimber = document.getElementById("dossierTimber");
+      const dossierLighting = document.getElementById("dossierLighting");
+      const dossierCritique = document.getElementById("dossierCritique");
+      const dossierAcquireBtn = document.getElementById("dossierAcquireBtn");
+      let activeDossierPiece = piecesById["ceiling-xl"];
 
-      // Shopping Basket Drawer
-      const cart = [{ title: "Vidzeme Trio Canopy Chandelier · Size XL (Birch, Oak & Ash)", price: 790 }];
-      const cartCount = document.getElementById("cartCount");
-      const cartItemsList = document.getElementById("cartItemsList");
-      const cartTotalVal = document.getElementById("cartTotalVal");
-      const cartDrawer = document.getElementById("cartDrawer");
-      const cartBackdrop = document.getElementById("cartBackdrop");
+      function openDossier(pieceId) {
+        const p = piecesById[pieceId] || currentStagePiece();
+        if (!p) return;
+        activeDossierPiece = p;
+        dossierLotBadge.textContent = p.lot;
+        dossierSerial.textContent = p.serial;
+        dossierImg.src = p.img;
+        dossierPhotoStage.classList.remove("zoomed");
+        dossierTitle.textContent = p.name;
+        dossierPrice.textContent = "€" + p.price.toLocaleString() + " · 1 of 1";
+        dossierForest.textContent = p.forest;
+        dossierHarvest.textContent = p.harvest;
+        dossierTimber.textContent = p.timber;
+        dossierLighting.textContent = p.lighting;
+        dossierCritique.textContent = "“" + p.critique + "”";
+        dossierAcquireBtn.textContent = "Acquire " + p.name + " (1 of 1) · €" + p.price.toLocaleString();
+        dossierBackdrop.classList.add("open");
+      }
 
-      function renderCart() {
-        cartCount.textContent = String(cart.length);
-        const cartBtn = document.getElementById("openCartBtn");
-        if (cartBtn) {
-          cartBtn.classList.remove("pop");
-          void cartBtn.offsetWidth;
-          cartBtn.classList.add("pop");
-        }
-        const total = cart.reduce((s, item) => s + item.price, 0);
-        cartTotalVal.textContent = "€" + total;
-        cartItemsList.innerHTML = cart
-          .map(
-            (item, idx) => `
-          <div class="cart-line">
-            <div>
-              <strong>${item.title}</strong>
-              <div class="tabular" style="color:var(--fg-muted);">${item.price === 0 ? "€0 (Free LV Edition)" : "€" + item.price}</div>
-            </div>
-            <button type="button" class="btn btn-outline" data-remove="${idx}" style="padding:4px 9px;font-size:0.75rem;">Remove</button>
-          </div>`
-          )
-          .join("");
-        cartItemsList.querySelectorAll("[data-remove]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            cart.splice(Number(btn.dataset.remove), 1);
-            renderCart();
+      function closeDossier() {
+        dossierBackdrop.classList.remove("open");
+        dossierPhotoStage.classList.remove("zoomed");
+      }
+
+      document.querySelectorAll("[data-open-dossier]").forEach((el) => {
+        el.addEventListener("click", () => openDossier(el.getAttribute("data-open-dossier")));
+      });
+
+      document.getElementById("reviewConfiguredBtn").addEventListener("click", () => {
+        openDossier(curMount + "-" + curSize);
+      });
+      document.getElementById("heroReviewDossierBtn").addEventListener("click", () => {
+        openDossier(curMount + "-" + curSize);
+      });
+      document.getElementById("heroStageViewport").addEventListener("click", () => {
+        openDossier(curMount + "-" + curSize);
+      });
+      document.getElementById("closeDossierBtn").addEventListener("click", closeDossier);
+      dossierBackdrop.addEventListener("click", (e) => {
+        if (e.target === dossierBackdrop) closeDossier();
+      });
+
+      function toggleDossierZoom() {
+        dossierPhotoStage.classList.toggle("zoomed");
+      }
+      dossierPhotoStage.addEventListener("click", toggleDossierZoom);
+      document.getElementById("toggleZoomBtn").addEventListener("click", toggleDossierZoom);
+
+      // Catalog Filter Pills
+      document.querySelectorAll("[data-filter]").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll("[data-filter]").forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          const filter = pill.dataset.filter;
+          document.querySelectorAll(".lamp-card").forEach((card) => {
+            card.style.display = (filter === "all" || card.dataset.category === filter) ? "flex" : "none";
           });
         });
-      }
+      });
+
+      // 1-of-1 Collector Acquisition Portfolio Drawer
+      const cart = [
+        { title: "Lot III/IX · Vidzeme Mystery Canopy XL (1 of 1 · #MF-2026-03)", price: 8900 }
+      ];
+      const cartDrawer = document.getElementById("cartDrawer");
+      const cartBackdrop = document.getElementById("cartBackdrop");
+      const cartItemsList = document.getElementById("cartItemsList");
+      const cartCount = document.getElementById("cartCount");
+      const cartTotal = document.getElementById("cartTotal");
 
       function openCart() {
         cartDrawer.classList.add("open");
@@ -2040,6 +2577,35 @@
       function closeCart() {
         cartDrawer.classList.remove("open");
         cartBackdrop.classList.remove("open");
+      }
+
+      function renderCart() {
+        cartCount.textContent = String(cart.length);
+        const openBtn = document.getElementById("openCartBtn");
+        if (openBtn) {
+          openBtn.classList.remove("pop");
+          void openBtn.offsetWidth;
+          openBtn.classList.add("pop");
+        }
+        let sum = 0;
+        cartItemsList.innerHTML = "";
+        cart.forEach((item, idx) => {
+          sum += item.price;
+          const row = document.createElement("div");
+          row.className = "cart-line";
+          row.innerHTML =
+            '<div><strong style="display:block;">' + item.title + '</strong>' +
+            '<span class="tabular" style="color:var(--fg-muted);font-family:var(--font-mono);font-size:0.76rem;">1 of 1 Edition · €' + item.price.toLocaleString() + '</span></div>' +
+            '<button type="button" class="btn btn-outline" style="padding:4px 9px;font-size:0.75rem;" data-rm="' + idx + '">Remove</button>';
+          cartItemsList.appendChild(row);
+        });
+        cartTotal.textContent = "€" + sum.toLocaleString();
+        cartItemsList.querySelectorAll("[data-rm]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            cart.splice(Number(btn.dataset.rm), 1);
+            renderCart();
+          });
+        });
       }
 
       document.getElementById("openCartBtn").addEventListener("click", openCart);
@@ -2055,52 +2621,57 @@
       });
 
       document.getElementById("addConfiguredBtn").addEventListener("click", () => {
-        const item = catalogMatrix[currentMount][currentSize];
-        cart.push({ title: `${item.title} (${currentWood})`, price: item.price });
+        const item = currentStagePiece();
+        cart.push({
+          title: item.name + " (1 of 1 · " + item.serial + " · " + curWood + ")",
+          price: item.price
+        });
+        renderCart();
+        openCart();
+      });
+
+      dossierAcquireBtn.addEventListener("click", () => {
+        if (!activeDossierPiece) return;
+        cart.push({
+          title: activeDossierPiece.name + " (1 of 1 · " + activeDossierPiece.serial + ")",
+          price: activeDossierPiece.price
+        });
+        closeDossier();
         renderCart();
         openCart();
       });
 
       document.getElementById("checkoutDemoBtn").addEventListener("click", () => {
-        document.getElementById("checkoutMsg").style.display = "block";
+        const btn = document.getElementById("checkoutDemoBtn");
+        btn.textContent = "1-of-1 Provenance Hold Reserved · Concierge Notified";
+        btn.style.background = "var(--forest-pine)";
       });
 
       renderCart();
 
-      // Catalog Filter
-      const cards = document.querySelectorAll(".lamp-card");
-      document.querySelectorAll("[data-filter]").forEach((pill) => {
-        pill.addEventListener("click", () => {
-          document.querySelectorAll("[data-filter]").forEach((p) => p.classList.remove("active"));
-          pill.classList.add("active");
-          const f = pill.dataset.filter;
-          cards.forEach((c) => {
-            c.style.display = f === "all" || c.dataset.category === f ? "flex" : "none";
-          });
-        });
-      });
-
-      // Free Latvia Sample Form
-      const form = document.getElementById("freeSampleForm");
-      const feedback = document.getElementById("formFeedback");
-      form.addEventListener("submit", (e) => {
+      // Private Latvia In-Residence Viewing Form
+      const freeSampleForm = document.getElementById("freeSampleForm");
+      const formFeedback = document.getElementById("formFeedback");
+      freeSampleForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const model = document.getElementById("sampleModel").value;
-        const city = document.getElementById("lvCity").value.trim();
-        feedback.style.display = "block";
-        feedback.textContent = `Reservation saved for "${model}" (${city}). Free Latvia root-desk sample & Omniva parcel details queued.`;
+        const city = document.getElementById("lvCity").value;
+        formFeedback.style.display = "block";
+        formFeedback.textContent = "Private Collector Request Recorded: " + model + " reserved for white-glove viewing in " + city + ".";
+        freeSampleForm.reset();
       });
 
-      // Rare Wood Local Vote Prototype
-      const votes = { "bog-oak": 0, "curly-birch": 0, "gauja-ash": 0, "wych-elm": 0 };
+      // Mystery Forest Per Annum Timber Poll
+      const votes = { "bog-oak": 48, "curly-birch": 39, "gauja-ash": 31, "wych-elm": 22 };
       function updateVoteBars() {
         const total = Object.values(votes).reduce((a, b) => a + b, 0);
         Object.keys(votes).forEach((k) => {
-          const pct = total ? Math.round((votes[k] / total) * 100) : 0;
+          const pct = Math.round((votes[k] / total) * 100);
           const bar = document.getElementById("bar-" + k);
           if (bar) bar.style.width = pct + "%";
         });
       }
+      updateVoteBars();
       document.querySelectorAll("[data-vote]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const sp = btn.dataset.vote;
@@ -2111,7 +2682,7 @@
         });
       });
 
-      // Founder Unit Economics Simulator
+      // Luxury 1-of-1 Collector Economics Simulator
       const simUnits = document.getElementById("simUnits");
       const simPrice = document.getElementById("simPrice");
       const simFixed = document.getElementById("simFixed");
@@ -2120,19 +2691,19 @@
         const units = Number(simUnits.value);
         const price = Number(simPrice.value);
         const fixed = Number(simFixed.value);
-        const unitCost = Math.round(price * 0.23);
+        const unitCost = Math.round(price * 0.17);
         const marginPerUnit = price - unitCost;
         const monthlyRev = units * price;
         const monthlyProfit = units * marginPerUnit - fixed;
         const breakEvenUnits = Math.max(1, Math.ceil(fixed / marginPerUnit));
         const annualRev = monthlyRev * 12;
 
-        document.getElementById("simUnitsVal").textContent = units + " units";
-        document.getElementById("simPriceVal").textContent = "€" + price;
-        document.getElementById("simFixedVal").textContent = "€" + fixed;
+        document.getElementById("simUnitsVal").textContent = units + (units === 1 ? " piece (1 of 1)" : " pieces (1 of 1)");
+        document.getElementById("simPriceVal").textContent = "€" + price.toLocaleString();
+        document.getElementById("simFixedVal").textContent = "€" + fixed.toLocaleString();
         document.getElementById("kpiRev").textContent = "€" + monthlyRev.toLocaleString();
         document.getElementById("kpiProfit").textContent = (monthlyProfit >= 0 ? "€" : "-€") + Math.abs(monthlyProfit).toLocaleString();
-        document.getElementById("kpiBreakeven").textContent = breakEvenUnits + " lamps / mo";
+        document.getElementById("kpiBreakeven").textContent = breakEvenUnits + (breakEvenUnits === 1 ? " piece / mo" : " pieces / mo");
         const pvnEl = document.getElementById("kpiPvn");
         if (annualRev <= 50000) {
           pvnEl.textContent = "€" + annualRev.toLocaleString() + "/yr · Under €50k (No PVN)";
