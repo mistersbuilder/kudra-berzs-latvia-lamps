@@ -41,8 +41,11 @@
     }
 
     * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; }
+    html { min-height: 100%; }
     body {
+      min-height: 100%;
+      margin: 0;
+      overflow-x: clip;
       font-family: var(--font-sans);
       background: var(--bg);
       color: var(--ink);
@@ -103,7 +106,9 @@
       font-weight: 600;
       color: var(--ink);
     }
-    .field input, .field select, .field textarea {
+    .field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+    .field select,
+    .field textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border-strong);
@@ -114,7 +119,9 @@
       background: #ffffff;
     }
     .field textarea { resize: vertical; min-height: 78px; }
-    .field input:focus, .field select:focus, .field textarea:focus {
+    .field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):focus,
+    .field select:focus,
+    .field textarea:focus {
       outline: none;
       border-color: var(--amber-700);
       box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.14);
@@ -525,19 +532,56 @@
     }
     .studio-checks {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
     }
     .check-chip {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border: 1px solid var(--border);
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
       font-size: 0.8rem;
+      line-height: 1.25;
       background: #ffffff;
       cursor: pointer;
+      min-width: 0;
+      min-height: 46px;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .check-chip:has(input:checked) {
+      border-color: var(--amber-700);
+      background: var(--amber-50);
+    }
+    .check-chip input[type="checkbox"] {
+      width: 20px !important;
+      height: 20px !important;
+      min-width: 20px !important;
+      min-height: 20px !important;
+      max-width: 20px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      flex: 0 0 20px !important;
+      accent-color: var(--amber-700);
+      cursor: pointer;
+    }
+    .check-chip span {
+      flex: 1;
+      min-width: 0;
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+    .roles-matrix-table input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      accent-color: var(--amber-700);
+      cursor: pointer;
+      vertical-align: middle;
     }
     .gen-grid {
       display: grid;
@@ -687,8 +731,8 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 35;
+      background: rgba(0, 0, 0, 0.48);
+      z-index: 70;
     }
 
     @media (max-width: 1024px) {
@@ -707,7 +751,9 @@
       .login-card {
         padding: 24px 20px;
       }
-      .field input, .field select, .field textarea,
+      .field input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+      .field select,
+      .field textarea,
       table select {
         font-size: 16px !important;
         min-height: 44px;
@@ -729,7 +775,8 @@
         width: 272px !important;
         max-width: 84vw;
         height: 100dvh;
-        padding-bottom: env(safe-area-inset-bottom, 0px);
+        z-index: 80;
+        padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));
       }
       .sidebar.mobile-open { transform: translateX(0); }
       .sb-overlay.open { display: block; }
@@ -753,7 +800,7 @@
       .topbar-actions { gap: 6px; flex-shrink: 0; }
 
       .workspace {
-        padding: 16px 14px calc(92px + env(safe-area-inset-bottom, 0px));
+        padding: 16px 14px calc(116px + env(safe-area-inset-bottom, 0px));
       }
       .page-head {
         flex-direction: column;
@@ -763,7 +810,7 @@
       }
       .page-head h2 { font-size: 1.24rem; }
       .page-head p { font-size: 0.82rem; }
-      .page-head > div:last-child {
+      .page-head > div:not(:first-child) {
         display: grid !important;
         grid-template-columns: 1fr;
         gap: 8px;
@@ -782,8 +829,8 @@
       .panel { padding: 14px; margin-bottom: 14px; }
       .cards-grid { grid-template-columns: 1fr; gap: 12px; }
       .form-2col, .form-3col, .gen-grid { grid-template-columns: 1fr; }
-      .studio-checks { grid-template-columns: 1fr 1fr; gap: 8px; }
-      .check-chip { min-height: 44px; font-size: 0.76rem; }
+      .studio-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .check-chip { min-height: 46px; font-size: 0.78rem; padding: 9px 10px; }
 
       /* Mobile Card-Stack Tables (all Sundun tables except roles matrix) */
       .table-wrap { overflow-x: visible; }
@@ -833,6 +880,13 @@
         text-align: left;
         flex-shrink: 0;
       }
+      .table-wrap table:not(.roles-matrix-table) td[colspan] {
+        justify-content: center;
+        text-align: center;
+      }
+      .table-wrap table:not(.roles-matrix-table) td[colspan]::before {
+        display: none;
+      }
       .table-wrap table:not(.roles-matrix-table) td > .td-val {
         display: flex;
         flex-direction: column;
@@ -879,7 +933,7 @@
         grid-template-columns: 1fr 1.4fr;
       }
 
-      /* Persistent Sundun Mobile Bottom Tab Bar */
+      /* Persistent Sundun Mobile Bottom Tab Bar (iOS Safari hardened: no transform/backdrop-filter hit-test drift) */
       .mobile-bottom-nav {
         display: grid;
         grid-template-columns: repeat(5, 1fr);
@@ -888,23 +942,20 @@
         left: 0;
         right: 0;
         bottom: 0;
-        z-index: 34;
-        transform: translateZ(0);
-        -webkit-transform: translateZ(0);
-        background: rgba(43, 19, 6, 0.97);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-top: 1px solid rgba(245, 158, 11, 0.28);
-        padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
-        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+        z-index: 60;
+        background: #2b1306;
+        border-top: 1px solid rgba(245, 158, 11, 0.34);
+        padding: 6px 6px max(20px, calc(12px + env(safe-area-inset-bottom, 0px)));
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.28);
       }
       .mb-tab {
         appearance: none;
+        -webkit-appearance: none;
         border: 0;
         background: transparent;
-        color: rgba(253, 230, 138, 0.72);
+        color: rgba(253, 230, 138, 0.78);
         font-family: var(--font-sans);
-        font-size: 0.65rem;
+        font-size: 0.66rem;
         font-weight: 600;
         min-height: 48px;
         border-radius: 10px;
@@ -915,7 +966,12 @@
         gap: 3px;
         cursor: pointer;
         position: relative;
-        transition: background 0.14s ease, color 0.14s ease;
+        user-select: none;
+        -webkit-user-select: none;
+        transition: background 0.12s ease, color 0.12s ease;
+      }
+      .mb-tab:active {
+        background: rgba(217, 119, 6, 0.35);
       }
       .mb-tab svg,
       .mb-tab span { pointer-events: none; }
@@ -1055,31 +1111,31 @@
 
       <main id="workspace" class="workspace"></main>
     </div>
-
-    <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Sundun Mobile Navigation">
-      <button type="button" class="mb-tab active" data-mb-nav="dashboard">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-        <span>Home</span>
-      </button>
-      <button type="button" class="mb-tab" data-mb-nav="orders">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
-        <span>Orders</span>
-        <span id="mobOrdersBadge" class="mb-badge tabular hidden">0</span>
-      </button>
-      <button type="button" class="mb-tab" data-mb-nav="items">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
-        <span>Items</span>
-      </button>
-      <button type="button" class="mb-tab mb-ai" data-mb-nav="ai-studio">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
-        <span>AI Studio</span>
-      </button>
-      <button type="button" class="mb-tab" id="mobMoreMenuBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-        <span>All 16</span>
-      </button>
-    </nav>
   </div>
+
+  <nav id="mobileBottomNav" class="mobile-bottom-nav hidden" aria-label="Sundun Mobile Navigation">
+    <button type="button" class="mb-tab active" data-mb-nav="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="mb-tab" data-mb-nav="orders">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+      <span>Orders</span>
+      <span id="mobOrdersBadge" class="mb-badge tabular hidden">0</span>
+    </button>
+    <button type="button" class="mb-tab" data-mb-nav="items">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+      <span>Items</span>
+    </button>
+    <button type="button" class="mb-tab mb-ai" data-mb-nav="ai-studio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+      <span>AI Studio</span>
+    </button>
+    <button type="button" class="mb-tab" id="mobMoreMenuBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      <span>All 16</span>
+    </button>
+  </nav>
 
   <!-- Reusable In-App Mobile Sheet Modal (Replaces Browser prompt()) -->
   <div id="quickModalBackdrop" class="qmodal-backdrop" role="dialog" aria-modal="true" aria-labelledby="quickModalTitle">
@@ -1099,6 +1155,6 @@
     </div>
   </div>
 
-  <script src="./admin-app.js?v=20261205-4"></script>
+  <script src="./admin-app.js?v=20261205-5"></script>
 </body>
 </html>

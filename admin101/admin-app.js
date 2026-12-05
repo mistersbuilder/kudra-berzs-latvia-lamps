@@ -314,6 +314,7 @@
     } catch {}
     $("loginGate").classList.add("hidden");
     $("adminShell").classList.remove("hidden");
+    $("mobileBottomNav")?.classList.remove("hidden");
     $("sbUserName").textContent = `${user.name || "Atelier"} ${user.surname || "Director"}`.trim();
     $("sbUserEmail").textContent = user.email;
     $("sbAvatar").textContent = ((user.name || "A")[0] + (user.surname || "D")[0]).toUpperCase();
@@ -326,6 +327,9 @@
       sessionStorage.removeItem(SESSION_KEY);
     } catch {}
     $("adminShell").classList.add("hidden");
+    $("mobileBottomNav")?.classList.add("hidden");
+    $("sidebar")?.classList.remove("mobile-open");
+    $("sbOverlay")?.classList.remove("open");
     $("loginGate").classList.remove("hidden");
     $("loginPass").value = "";
   }
@@ -434,7 +438,7 @@
       if (!headers.length) return;
       tbl.querySelectorAll("tbody tr").forEach((tr) => {
         Array.from(tr.children).forEach((td, i) => {
-          if (td.tagName === "TD" && headers[i]) {
+          if (td.tagName === "TD" && !td.hasAttribute("colspan") && headers[i]) {
             if (!td.hasAttribute("data-label")) td.setAttribute("data-label", headers[i]);
             if (!td.querySelector(":scope > .td-val")) {
               const wrap = document.createElement("div");
@@ -482,6 +486,8 @@
     if (window.location.hash !== "#" + pageId) {
       window.location.hash = pageId;
     }
+    $("sidebar")?.classList.remove("mobile-open");
+    $("sbOverlay")?.classList.remove("open");
     const flat = NAV_GROUPS.flatMap((g) => g.items);
     const meta = flat.find((x) => x.id === pageId);
     $("topbarTitle").textContent = meta ? meta.label : "Dashboard";
@@ -1087,8 +1093,8 @@
             ${!hasServerGem ? `
               <div class="field">
                 <label for="stGeminiKey">Google Gemini API Key (saved locally in your browser, never committed)</label>
-                <div style="display:flex;gap:8px;">
-                  <input id="stGeminiKey" type="password" value="${esc(savedKey)}" placeholder="AIzaSy... (for Nano Banana / Gemini 3.1 Flash Image)" />
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <input id="stGeminiKey" type="password" style="flex:1;min-width:0;" value="${esc(savedKey)}" placeholder="AIzaSy... (for Nano Banana / Gemini 3.1 Flash Image)" />
                   <button type="button" class="btn btn-sm" id="saveGemKeyBtn">Save Key</button>
                 </div>
               </div>` : ""}
@@ -1165,11 +1171,11 @@
             </div>
 
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-amber" id="runGenBtn" ${state.studio.busy ? "disabled" : ""} style="flex:1;min-width:190px;">
+              <button type="button" class="btn btn-amber" id="runGenBtn" ${state.studio.busy ? "disabled" : ""} style="flex:1 1 100%;">
                 ${state.studio.busy ? "Generating Studio Images..." : "Generate Studio Photos (AI)"}
               </button>
-              <button type="button" class="btn btn-dark" id="runDemoGenBtn" ${state.studio.busy ? "disabled" : ""}>Demo Render (No Key)</button>
-              <button type="button" class="btn" id="runCopyBtn" ${state.studio.busy ? "disabled" : ""}>AI Draft Copy</button>
+              <button type="button" class="btn btn-dark" id="runDemoGenBtn" ${state.studio.busy ? "disabled" : ""} style="flex:1 1 140px;">Demo Render (No Key)</button>
+              <button type="button" class="btn" id="runCopyBtn" ${state.studio.busy ? "disabled" : ""} style="flex:1 1 120px;">AI Draft Copy</button>
             </div>
 
             ${state.studio.statusMsg ? `<div class="status-bar ${state.studio.statusKind}">${esc(state.studio.statusMsg)}</div>` : ""}
@@ -2095,24 +2101,55 @@
     renderPage();
   });
 
-  // Mobile Persistent Bottom Navigation Bar (delegated for reliable touch/click)
-  $("mobileBottomNav")?.addEventListener("click", (e) => {
-    const more = e.target.closest("#mobMoreMenuBtn");
+  // Mobile Persistent Bottom Navigation Bar (iOS Safari touchstart/touchend + click fallback)
+  let mbTouchStart = null;
+  let mbLastTrigger = 0;
+  function handleMobileBottomAction(targetEl) {
+    if (!targetEl || !targetEl.closest) return;
+    const now = Date.now();
+    if (now - mbLastTrigger < 280) return;
+    const more = targetEl.closest("#mobMoreMenuBtn");
     if (more) {
+      mbLastTrigger = now;
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
       $("sidebar").classList.toggle("mobile-open");
       $("sbOverlay").classList.toggle("open");
       return;
     }
-    const tab = e.target.closest("[data-mb-nav]");
+    const tab = targetEl.closest("[data-mb-nav]");
     if (!tab) return;
+    mbLastTrigger = now;
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     const target = tab.dataset.mbNav;
     if (target === "ai-studio" && state.page !== "ai-studio") {
       resetStudioForNew();
     }
     navigate(target);
-    $("sidebar").classList.remove("mobile-open");
-    $("sbOverlay").classList.remove("open");
-  });
+  }
+  const mobileBottomNavEl = $("mobileBottomNav");
+  if (mobileBottomNavEl) {
+    mobileBottomNavEl.addEventListener("touchstart", (e) => {
+      const t = e.touches && e.touches[0];
+      mbTouchStart = t ? { x: t.clientX, y: t.clientY } : null;
+    }, { passive: true });
+    mobileBottomNavEl.addEventListener("touchend", (e) => {
+      const t = e.changedTouches && e.changedTouches[0];
+      if (mbTouchStart && t) {
+        const dx = Math.abs(t.clientX - mbTouchStart.x);
+        const dy = Math.abs(t.clientY - mbTouchStart.y);
+        mbTouchStart = null;
+        if (dx > 14 || dy > 14) return;
+      }
+      const hit = t ? (document.elementFromPoint(t.clientX, t.clientY) || e.target) : e.target;
+      if (hit && hit.closest && hit.closest(".mb-tab")) {
+        e.preventDefault();
+        handleMobileBottomAction(hit);
+      }
+    }, { passive: false });
+    mobileBottomNavEl.addEventListener("click", (e) => {
+      handleMobileBottomAction(e.target);
+    });
+  }
 
   window.addEventListener("hashchange", () => {
     const h = (window.location.hash || "").replace(/^#/, "");
