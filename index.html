@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KŪDRA &amp; BĒRZS — Collection 1 of 1 · Mystery Forest Per Annum Luminaires</title>
+  <meta name="description" content="Nine singular 1-of-1 sculptural wood luminaires per annum from Latvia’s Mystery Forest. 3,200-year bog oak, silver birch &amp; spalted ash with CRI 98 LED and vintage Edison bulbs (€950–€4,400). Nordic &amp; EU insured delivery." />
+  <meta name="theme-color" content="#141210" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="KŪDRA &amp; BĒRZS — Collection 1 of 1 · Mystery Forest Luminaires" />
+  <meta property="og:description" content="Nine singular 1-of-1 architectural light sculptures per annum (€950–€4,400). Handcrafted in Riga for Nordic &amp; European residences and architects." />
+  <meta property="og:image" content="https://mistersbuilder.github.io/kudra-berzs-latvia-lamps/images/branch-ceiling-xl-edison.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1320,6 +1326,7 @@
       display: flex;
       flex-direction: column;
       gap: 18px;
+      overflow-y: auto;
       transform: translateX(102%);
       transition: transform 260ms var(--ease-out-expo);
     }
@@ -1603,6 +1610,213 @@
         grid-template-columns: 1fr;
       }
     }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .vote-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--fg-muted);
+      margin-bottom: 4px;
+    }
+
+    .vote-meta-row strong {
+      color: var(--fg-primary);
+      font-weight: 600;
+    }
+
+    .wood-card.voted .vote-btn {
+      background: var(--forest-pine);
+      color: #ffffff;
+      border-color: var(--forest-pine);
+    }
+
+    .dossier-nav-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dossier-trade-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent-amber);
+      background: var(--accent-amber-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+    }
+
+    .est-toggle-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .est-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--fg-secondary);
+      border-radius: var(--radius-btn);
+      padding: 10px 10px;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+    }
+
+    .est-btn.active {
+      background: var(--bg-dark);
+      color: #ffffff;
+      border-color: var(--bg-dark);
+    }
+
+    .est-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .cart-empty-state {
+      padding: 28px 18px;
+      text-align: center;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-card);
+      background: var(--bg-subtle);
+      color: var(--fg-secondary);
+      font-size: 0.88rem;
+      display: grid;
+      gap: 10px;
+    }
+
+    .cart-notice {
+      display: none;
+      padding: 9px 12px;
+      border-radius: var(--radius-btn);
+      background: var(--accent-gold-soft);
+      color: var(--fg-primary);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .cart-hold-form {
+      display: grid;
+      gap: 8px;
+      padding-top: 6px;
+    }
+
+    .cart-hold-form input,
+    .cart-hold-form select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-btn);
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+      background: #ffffff;
+      color: var(--fg-primary);
+    }
+
+    .cart-hold-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .cart-hold-confirm {
+      display: none;
+      padding: 12px;
+      border-radius: var(--radius-btn);
+      background: rgba(40, 59, 45, 0.08);
+      border: 1px solid rgba(40, 59, 45, 0.22);
+      font-size: 0.82rem;
+      color: var(--forest-pine);
+      gap: 8px;
+    }
+
+    .faq-band {
+      padding: 76px 0 84px;
+      background: var(--bg-canvas);
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 920px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      background: var(--bg-subtle);
+      overflow: hidden;
+      transition: border-color 0.16s ease;
+    }
+
+    .faq-item[open] {
+      border-color: var(--border-strong);
+      background: #ffffff;
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 22px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--fg-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      color: var(--accent-amber);
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-answer {
+      padding: 0 22px 18px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--fg-secondary);
+      margin: 0;
+    }
+
+    @media (max-width: 640px) {
+      .est-toggle-row {
+        grid-template-columns: 1fr;
+      }
+      .cart-hold-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body data-business-category="ecommerce">
@@ -1630,9 +1844,10 @@
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a href="#collection" class="active"><span>1-of-1 Vault (9)</span></a></li>
-          <li><a href="#free-table-models"><span>Private Viewing (LV)</span></a></li>
-          <li><a href="#rare-wood-vote"><span>Per Annum Harvest Vote</span></a></li>
-          <li><a href="#latvia-startup-guide"><span>Atelier Guide (LV)</span></a></li>
+          <li><a href="#free-table-models"><span>Viewing &amp; Samples</span></a></li>
+          <li><a href="#rare-wood-vote"><span>Solstice Vote</span></a></li>
+          <li><a href="#trade-spec"><span>Nordic Trade &amp; CE</span></a></li>
+          <li><a href="#faq"><span>FAQ</span></a></li>
         </ul>
       </nav>
 
@@ -1642,7 +1857,7 @@
         </a>
         <button class="btn btn-primary cart-btn" id="openCartBtn" type="button" aria-label="Open collector acquisition portfolio">
           <span>Portfolio</span>
-          <span class="cart-count-pill tabular" id="cartCount">1</span>
+          <span class="cart-count-pill tabular" id="cartCount">0</span>
         </button>
         <button class="burger-btn" id="burgerBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -1660,16 +1875,20 @@
         <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-amber);">01</span>
       </a>
       <a href="#free-table-models">
-        <span>Private In-Residence Viewing (Latvia)</span>
+        <span>Private Viewing (LV) &amp; Nordic Sample Coffer</span>
         <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-amber);">02</span>
       </a>
       <a href="#rare-wood-vote">
         <span>Mystery Forest Per Annum Timber Vote</span>
         <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-amber);">03</span>
       </a>
-      <a href="#latvia-startup-guide">
-        <span>Latvia Luxury Atelier Guide &amp; Economics</span>
+      <a href="#trade-spec">
+        <span>Nordic Architect Trade, CE &amp; Estimator</span>
         <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-amber);">04</span>
+      </a>
+      <a href="#faq">
+        <span>Collector &amp; Architect FAQ</span>
+        <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-amber);">05</span>
       </a>
     </div>
   </header>
@@ -1741,7 +1960,7 @@
               <button type="button" class="seg-btn active" data-size="xl">Scale XL (LED + Vintage Edison Bulbs)</button>
             </div>
 
-            <span class="control-label">3. Mystery Forest Timber Provenance</span>
+            <span class="control-label">3. Optional Bespoke Commission Timber Preference</span>
             <div class="wood-swatches" role="group" aria-label="Mystery Forest wood provenance">
               <button type="button" class="swatch-btn active" data-wood="Primeval Birch, 3,200-Yr Bog Oak &amp; Ash">
                 <span class="swatch-dot" style="background:linear-gradient(135deg,#e7d4b5 45%,#201b16 55%);"></span>
@@ -2056,9 +2275,9 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">02 · Private Collector Concierge (Latvia)</span>
-            <h2>Complimentary in-residence 1-of-1 viewing &amp; timber coffer — Latvia</h2>
-            <p class="lead">Because every Mystery Forest sculpture is a <strong>1-of-1 original</strong>, private collectors and architectural studios in Riga, Jūrmala, Sigulda, and Cēsis may request a complimentary 14-day in-residence placement or the signed Mystery Forest Timber &amp; Brass Coffer before final acquisition.</p>
+            <span class="eyebrow">02 · Baltic &amp; Nordic Collector Concierge</span>
+            <h2>Complimentary in-residence viewing (Latvia) &amp; Nordic timber coffer</h2>
+            <p class="lead">Because every Mystery Forest sculpture is a <strong>1-of-1 original</strong>, collectors in Riga, Jūrmala, Sigulda, and Cēsis may book a complimentary 14-day in-residence placement, while interior architects across <strong>Sweden, Denmark, Norway, and Finland</strong> receive our signed Mystery Forest Timber &amp; Dimmer Coffer via 48h express courier.</p>
           </div>
         </div>
 
@@ -2067,10 +2286,10 @@
             <table>
               <thead>
                 <tr>
-                  <th>Collector Privilege</th>
-                  <th>1-of-1 Piece / Coffer</th>
-                  <th>Latvia Private Terms</th>
-                  <th>White-Glove Delivery</th>
+                  <th>Collector &amp; Trade Privilege</th>
+                  <th>1-of-1 Piece / Sample Coffer</th>
+                  <th>Terms</th>
+                  <th>Delivery</th>
                 </tr>
               </thead>
               <tbody>
@@ -2078,47 +2297,58 @@
                   <td><strong>Lot VII/IX · Pierīga Root-Crown (Scale S)</strong></td>
                   <td>Silver Birch &amp; Oak Root Base<br /><span class="tabular">H 38 cm · Serial #MF-2026-07</span></td>
                   <td><span class="free-tag">Complimentary 14-Day Home Viewing</span><br />Private placement + 3D spatial CAD file</td>
-                  <td>White-glove Riga courier</td>
+                  <td>White-glove Riga / LV courier</td>
                 </tr>
                 <tr>
                   <td><strong>Lot VIII/IX · Ķemeri Bog Root-Arch (Scale M)</strong></td>
-                  <td>3,200-Yr Bog Oak &amp; Birch Roots<br /><span class="tabular">H 54 cm · Serial #MF-2026-08</span></td>
+                  <td>2,800-Yr Bog Oak &amp; Birch Roots<br /><span class="tabular">H 54 cm · Serial #MF-2026-08</span></td>
                   <td><span class="free-tag">Complimentary Architectural Loan</span><br />For private penthouses, estates &amp; galleries</td>
-                  <td>Master artisan installation</td>
+                  <td>Master artisan installation (LV)</td>
                 </tr>
                 <tr>
-                  <td><strong>Mystery Forest Collector Coffer</strong></td>
+                  <td><strong>Nordic &amp; Baltic Architect Coffer</strong></td>
                   <td>Bog Oak, Curly Birch &amp; Spalted Ash<br /><span class="tabular">3 cured branch cuts + engraved brass seal</span></td>
-                  <td><span class="free-tag">€0 Collector Timber &amp; Dimmer Coffer</span><br />Includes 2700K CRI 98 &amp; Edison filament test</td>
-                  <td>Riga atelier or Omniva LV</td>
+                  <td><span class="free-tag">€0 Timber &amp; CRI 98 Dimmer Coffer</span><br />Includes 2700K LED &amp; Edison filament warmth test</td>
+                  <td>DHL Express 48h (SE/DK/NO/FI/LV)</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <div class="free-claim-card">
-            <h3>Request Private 1-of-1 Viewing (Latvia)</h3>
+            <h3>Request Private Viewing or Nordic Sample Coffer</h3>
             <p style="font-size:0.88rem;color:var(--fg-secondary);margin-top:6px;">
-              White-glove placement for private residences and architectural practices across Latvia.
+              For private residences in Latvia and verified architectural studios across the Nordics &amp; EU.
             </p>
             <form id="freeSampleForm" class="form-grid">
               <div>
-                <label for="sampleModel">Select 1-of-1 Viewing or Collector Coffer</label>
+                <label for="sampleModel">Select Privilege or Timber Coffer</label>
                 <select id="sampleModel" name="sampleModel">
-                  <option value="Lot VII/IX · Pierīga Root-Crown (14-Day Private Viewing)">Lot VII/IX · Pierīga Root-Crown (14-Day Private Viewing · LV)</option>
-                  <option value="Lot VIII/IX · Ķemeri Bog Root-Arch (Architectural Estate Loan)">Lot VIII/IX · Ķemeri Bog Root-Arch (Architectural Estate Loan)</option>
-                  <option value="Mystery Forest Rare Timber &amp; Engraved Brass Coffer">Mystery Forest Rare Timber &amp; Engraved Brass Coffer (€0 LV)</option>
+                  <option value="Nordic &amp; Baltic Architect Timber &amp; Brass Coffer">Nordic &amp; Baltic Timber &amp; Engraved Brass Coffer (€0 · SE/DK/NO/FI/LV)</option>
+                  <option value="Lot VII/IX · Pierīga Root-Crown (14-Day Private Viewing · LV)">Lot VII/IX · Pierīga Root-Crown (14-Day Private Viewing · Latvia)</option>
+                  <option value="Lot VIII/IX · Ķemeri Bog Root-Arch (Architectural Estate Loan · LV)">Lot VIII/IX · Ķemeri Bog Root-Arch (Architectural Estate Loan · Latvia)</option>
                 </select>
               </div>
               <div>
-                <label for="lvCity">Residence Location / Architectural Studio (Latvia)</label>
-                <input id="lvCity" name="lvCity" type="text" placeholder="e.g. Rīga (Klusais centrs), Jūrmala (Bulduri), Sigulda" required />
+                <label for="lvCountry">Destination Country</label>
+                <select id="lvCountry" name="lvCountry">
+                  <option value="Latvia">Latvia (White-glove / Atelier)</option>
+                  <option value="Sweden">Sweden (DHL Express 48h)</option>
+                  <option value="Denmark">Denmark (DHL Express 48h)</option>
+                  <option value="Norway">Norway (DHL Express 48h)</option>
+                  <option value="Finland">Finland (DHL Express 48h)</option>
+                  <option value="Other EU">Other EU / International</option>
+                </select>
+              </div>
+              <div>
+                <label for="lvCity">City / Architectural Studio</label>
+                <input id="lvCity" name="lvCity" type="text" placeholder="e.g. Stockholm, Copenhagen, Oslo, Helsinki, Rīga" required />
               </div>
               <div>
                 <label for="buyerEmail">Private Collector or Architect Email</label>
-                <input id="buyerEmail" name="buyerEmail" type="email" placeholder="collector@domain.lv" required />
+                <input id="buyerEmail" name="buyerEmail" type="email" placeholder="studio@architects.se" required />
               </div>
-              <button class="btn btn-amber" type="submit">Request Private Latvia Placement</button>
+              <button class="btn btn-amber" type="submit">Request Viewing / Sample Coffer</button>
             </form>
             <div class="form-feedback" id="formFeedback" role="status"></div>
           </div>
@@ -2133,7 +2363,7 @@
           <div>
             <span class="eyebrow">03 · Next Per Annum Solstice Harvest</span>
             <h2>Vote the rare Mystery Forest timber near Riga for the next 1-of-1 annual cycle</h2>
-            <p class="lead">Each winter solstice, our master joiners enter a single sanctuary zone within 50 km of Riga to recover fallen timber for the coming year’s nine 1-of-1 commissions. Cast your collector vote below.</p>
+            <p class="lead">Each winter solstice, our master joiners enter a single sanctuary zone within 50 km of Riga to recover storm-felled timber for the coming year’s nine 1-of-1 commissions. Cast one collector vote below.</p>
           </div>
         </div>
 
@@ -2143,6 +2373,7 @@
             <span class="wood-origin">Mystery Forest · Ķemeri Peat Sanctuary</span>
             <h3>3,200-Yr Latvian Bog Oak (Kūdras ozols)</h3>
             <p style="font-size:0.86rem;color:var(--fg-secondary);flex:1;">Sub-fossilized oak limbs preserved in anaerobic peat bogs for over three millennia, naturally mineralized to jet-charcoal black.</p>
+            <div class="vote-meta-row"><span>Collector Share</span><strong class="tabular" id="pct-bog-oak">34%</strong></div>
             <div class="vote-bar-bg"><div class="vote-bar-fill" id="bar-bog-oak"></div></div>
             <button type="button" class="btn btn-outline vote-btn" data-vote="bog-oak">Vote Millennial Bog Oak</button>
           </div>
@@ -2152,6 +2383,7 @@
             <span class="wood-origin">Mystery Forest · Vidzeme Mist Ridge</span>
             <h3>Figured Silver &amp; Curly Birch (Bērzs)</h3>
             <p style="font-size:0.86rem;color:var(--fg-secondary);flex:1;">Wild white-bark silver birch and Karelian figured birch boughs with golden chatoyant ripples under warm 2700K LED light.</p>
+            <div class="vote-meta-row"><span>Collector Share</span><strong class="tabular" id="pct-curly-birch">28%</strong></div>
             <div class="vote-bar-bg"><div class="vote-bar-fill" id="bar-curly-birch"></div></div>
             <button type="button" class="btn btn-outline vote-btn" data-vote="curly-birch">Vote Figured Silver Birch</button>
           </div>
@@ -2161,6 +2393,7 @@
             <span class="wood-origin">Mystery Forest · Gauja Primeval Gorge</span>
             <h3>Spalted Gauja Ash (Marmorētais osis)</h3>
             <p style="font-size:0.86rem;color:var(--fg-secondary);flex:1;">Ancient gorge ash limbs etched with ink-black organic fungal zone lines—every root crown and fork is a natural ink painting.</p>
+            <div class="vote-meta-row"><span>Collector Share</span><strong class="tabular" id="pct-gauja-ash">22%</strong></div>
             <div class="vote-bar-bg"><div class="vote-bar-fill" id="bar-gauja-ash"></div></div>
             <button type="button" class="btn btn-outline vote-btn" data-vote="gauja-ash">Vote Spalted Gorge Ash</button>
           </div>
@@ -2170,6 +2403,7 @@
             <span class="wood-origin">Mystery Forest · Daugava Floodplain</span>
             <h3>Ancient River Wych Elm (Vīksna)</h3>
             <p style="font-size:0.86rem;color:var(--fg-secondary);flex:1;">Twisting, sinewy wych elm roots and limbs with deep amber-cinnamon interlocking grain that holds dramatic cantilevered spans.</p>
+            <div class="vote-meta-row"><span>Collector Share</span><strong class="tabular" id="pct-wych-elm">16%</strong></div>
             <div class="vote-bar-bg"><div class="vote-bar-fill" id="bar-wych-elm"></div></div>
             <button type="button" class="btn btn-outline vote-btn" data-vote="wych-elm">Vote Ancient Wych Elm</button>
           </div>
@@ -2177,94 +2411,164 @@
       </div>
     </section>
 
-    <!-- From-Zero Latvia Luxury Atelier Guide & Collector Economics Simulator -->
-    <section id="latvia-startup-guide" class="founder-band">
+    <!-- Nordic Trade, CE Engineering & Project Allocation Estimator -->
+    <section id="trade-spec" class="founder-band">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">04 · Latvia Luxury Atelier Roadmap &amp; Collector Economics</span>
-            <h2>Launching a 1-of-1 luxury lighting atelier in Latvia (UR, VID &amp; CE)</h2>
-            <p class="lead">Verified against official Uzņēmumu reģistrs (ur.gov.lv) and Valsts ieņēmumu dienests (vid.gov.lv) rules for operating a high-margin bespoke lighting gallery from Riga.</p>
+            <span class="eyebrow">04 · Nordic Trade, Architectural Engineering &amp; Insured Delivery</span>
+            <h2>Engineered for Nordic residences, galleries &amp; hospitality</h2>
+            <p class="lead">Every 1-of-1 sculpture ships from our Riga atelier with full EU electrical compliance, climate-stabilized Baltic timber, and dedicated support for Scandinavian interior architects.</p>
           </div>
         </div>
 
         <div class="roadmap-grid">
           <div class="roadmap-card">
             <div class="roadmap-top">
-              <span>STEP 01 · ATELIER ENTITY</span>
-              <span class="roadmap-fee tabular">€0 or €20</span>
+              <span>01 · ARCHITECT TRADE</span>
+              <span class="roadmap-fee tabular">20%–25% Trade</span>
             </div>
-            <h3>VID Self-Employed or Mazkapitāla SIA</h3>
+            <h3>Nordic Architect &amp; Gallery Program</h3>
             <p style="font-size:0.88rem;color:var(--fg-secondary);">
-              Start as a registered artisan in <strong>eds.vid.gov.lv</strong> (€0) or incorporate a <strong>Mazkapitāla SIA</strong> (€1–€2,799 capital, €20 state duty, NACE Rev. 2 code <strong>27.40</strong>) online at <strong>registrs.ur.gov.lv</strong> with eParaksts in 1–3 business days.
+              Verified interior architects, design galleries, and hospitality specifiers in <strong>Sweden, Denmark, Norway, Finland &amp; Latvia</strong> receive 20%–25% trade allocation, custom drop-height tailoring, 3D/CAD geometry, and priority Winter Solstice previews.
             </p>
           </div>
 
           <div class="roadmap-card">
             <div class="roadmap-top">
-              <span>STEP 02 · VID EDS &amp; €50K PVN</span>
-              <span class="roadmap-fee tabular">€0 Fee</span>
+              <span>02 · CE EN 60598-1</span>
+              <span class="roadmap-fee tabular">CRI 98 · DALI / Casambi</span>
             </div>
-            <h3>Website Unit &amp; Luxury Export VAT</h3>
+            <h3>Architectural Lighting &amp; Smart Dimming</h3>
             <p style="font-size:0.88rem;color:var(--fg-secondary);">
-              Register your gallery domain as a <strong>Tīmekļvietne</strong> structural unit in VID EDS. Domestic sales under <strong>€50,000 / calendar year</strong> are exempt from 21% PVN; file the free <strong>Article 139.2</strong> notification before running international collector ads.
+              Built with pre-certified 24V SELV 2700K <strong>CRI 98 (Ra ≥ 97)</strong> LED optics and Class II braided Riga linen E27 sockets. Delivered ready for <strong>Phase-Cut, DALI-2, 1–10V, or Casambi</strong> wireless lighting control with a signed EU Declaration of Conformity.
             </p>
           </div>
 
           <div class="roadmap-card">
             <div class="roadmap-top">
-              <span>STEP 03 · CE EN 60598-1 DOSSIER</span>
-              <span class="roadmap-fee tabular">Class II / SELV</span>
+              <span>03 · INSURED CRATING</span>
+              <span class="roadmap-fee tabular">7–14 Days · EU / NO</span>
             </div>
-            <h3>Engraved Brass Plaque &amp; CE Passport</h3>
+            <h3>Climate-Cured &amp; Insured Nordic Delivery</h3>
             <p style="font-size:0.88rem;color:var(--fg-secondary);">
-              Pair pre-certified CE Class II braided linen E27 sockets and 24V SELV CRI 98 LED drivers with an engraved Riga brass serial plaque (<strong>#MF-2026-01..09</strong>) and signed EU Declaration of Conformity.
+              Air- and kiln-stabilized for 18 months to <strong>7–9% moisture content</strong> to withstand dry Nordic winter heating. Shipped in custom ISPM-15 wooden crates with full transit insurance to Stockholm, Copenhagen, Oslo, Helsinki, and across Europe.
             </p>
           </div>
         </div>
 
         <div class="sim-box">
           <div>
-            <span class="eyebrow">Luxury 1-of-1 Collector Margin Simulator (Latvia)</span>
-            <h3 style="font-size:1.45rem;margin-bottom:10px;">Simulate 1-of-1 Per Annum &amp; Monthly Gallery Revenue</h3>
+            <span class="eyebrow">Interactive Specification &amp; Trade Allocation Estimator</span>
+            <h3 style="font-size:1.45rem;margin-bottom:10px;">Configure Dimming, Delivery &amp; Nordic Trade Pricing</h3>
             <p style="font-size:0.88rem;color:var(--fg-secondary);margin-bottom:18px;">
-              In the luxury 1-of-1 collector segment, crafting just 1 to 3 commissioned Mystery Forest pieces per month yields exceptional studio margins while keeping wood harvesting strictly limited.
+              Estimate total collector or architect-trade allocation for any of the nine 1-of-1 lots, including optional DALI-2 / Casambi control gear and insured wooden crating.
             </p>
 
             <div class="form-grid">
               <div>
-                <label for="simUnits">1-of-1 Commissions Acquired per Month: <strong id="simUnitsVal" class="tabular">2 pieces</strong></label>
-                <input type="range" id="simUnits" min="1" max="9" value="2" />
+                <label for="estLot">Select 1-of-1 Piece from Current Annual Cycle</label>
+                <select id="estLot">
+                  <option value="ceiling-s">Lot I · Daugava Mist Limb (75 cm Canopy · €1,450)</option>
+                  <option value="ceiling-m" selected>Lot II · Gauja Ravine Arch (115 cm Canopy · €2,450)</option>
+                  <option value="ceiling-xl">Lot III · Vidzeme Mystery Canopy XL (165 cm · €4,400)</option>
+                  <option value="wall-s">Lot IV · Sigulda Hollow Halo (45 cm Wall · €950)</option>
+                  <option value="wall-m">Lot V · Jūrmala Solstice Drift (70 cm Wall · €1,650)</option>
+                  <option value="wall-xl">Lot VI · Cēsis Sanctuary Limb XL (110 cm Wall · €2,600)</option>
+                  <option value="table-s">Lot VII · Pierīga Root-Crown (H 38 cm · €1,250)</option>
+                  <option value="table-m">Lot VIII · Ķemeri Bog Root-Arch (H 54 cm · €2,100)</option>
+                  <option value="table-xl">Lot IX · Kurzeme Primeval Root-Tree XL (H 78 cm · €3,400)</option>
+                </select>
               </div>
               <div>
-                <label for="simPrice">Average 1-of-1 Collector Price (EUR): <strong id="simPriceVal" class="tabular">€2,450</strong></label>
-                <input type="range" id="simPrice" min="950" max="4400" step="50" value="2450" />
+                <label>Buyer / Specifier Tier</label>
+                <div class="est-toggle-row" role="group" aria-label="Buyer tier">
+                  <button type="button" class="est-btn active" data-est-tier="collector">Private Collector</button>
+                  <button type="button" class="est-btn" data-est-tier="architect">Nordic Architect (-20%)</button>
+                  <button type="button" class="est-btn" data-est-tier="hospitality">Hospitality / 2+ (-25%)</button>
+                </div>
               </div>
-              <div>
-                <label for="simFixed">Monthly Riga Atelier &amp; Curing Vault Overhead: <strong id="simFixedVal" class="tabular">€650</strong></label>
-                <input type="range" id="simFixed" min="250" max="2500" step="50" value="650" />
+              <div class="cart-hold-grid">
+                <div>
+                  <label for="estDimming">Dimming Protocol</label>
+                  <select id="estDimming">
+                    <option value="0">Standard Phase-Cut (Included)</option>
+                    <option value="140">DALI-2 Architectural Driver (+€140)</option>
+                    <option value="180">Casambi Wireless Bluetooth (+€180)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="estRegion">Delivery Region</label>
+                  <select id="estRegion">
+                    <option value="lv">Latvia — White-Glove (€0)</option>
+                    <option value="nordic" selected>Nordics (SE / DK / FI / NO · €160 crate)</option>
+                    <option value="eu">Continental EU (€210 crate)</option>
+                  </select>
+                </div>
               </div>
             </div>
+
+            <div class="est-actions">
+              <button type="button" class="btn btn-amber" id="estAddPortfolioBtn">Reserve Configured Lot</button>
+              <button type="button" class="btn btn-outline" id="estCopySpecBtn">Copy Spec Sheet</button>
+            </div>
+            <div class="form-feedback" id="estFeedback" role="status"></div>
           </div>
 
           <div class="sim-KPIs">
             <div class="sim-kpi-card">
-              <span>Monthly Collector Revenue</span>
-              <strong id="kpiRev" class="tabular">€4,900</strong>
+              <span>Piece Allocation</span>
+              <strong id="estBasePrice" class="tabular">€2,450</strong>
             </div>
             <div class="sim-kpi-card">
-              <span>Net Atelier Profit / Mo</span>
-              <strong id="kpiProfit" class="tabular" style="color:var(--forest-pine);">€3,416</strong>
+              <span>Total incl. Dimming &amp; Crate</span>
+              <strong id="estTotal" class="tabular" style="color:var(--forest-pine);">€2,610</strong>
             </div>
             <div class="sim-kpi-card">
-              <span>Break-Even Commissions</span>
-              <strong id="kpiBreakeven" class="tabular">1 piece / mo</strong>
+              <span>Trade / Spec Tier</span>
+              <strong id="estTierNote" class="tabular" style="font-size:1.05rem;">Retail 1-of-1 Edition</strong>
             </div>
             <div class="sim-kpi-card">
-              <span>Latvia €50k PVN Threshold</span>
-              <strong id="kpiPvn" class="tabular" style="font-size:1.02rem;">€58,800/yr · Above €50k (Register PVN)</strong>
+              <span>Crating &amp; Insured Transit</span>
+              <strong id="estLead" class="tabular" style="font-size:1.02rem;">7–10 business days · ISPM-15</strong>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collector & Nordic Architect FAQ -->
+    <section id="faq" class="faq-band">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">05 · Collector &amp; Architect Assurance</span>
+            <h2>Frequently asked questions</h2>
+            <p class="lead">Practical details on timber stability, European electrical compliance, insured Nordic shipping, and trade specification.</p>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How is the forest wood stabilized for dry Nordic winter interiors?</summary>
+            <p class="faq-answer">Every storm-felled limb and sub-fossilized bog-oak branch undergoes slow air-drying followed by controlled kiln stabilization down to 7–9% equilibrium moisture content over 18 months. Pieces are finished with matte natural Baltic linseed and hard-wax oil that protects against seasonal indoor humidity shifts without leaving a glossy plastic film.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Are the luminaires CE-certified and compatible with DALI-2 or Casambi?</summary>
+            <p class="faq-answer">Yes. All nine pieces are assembled in Riga using pre-certified CE Class II textile cords, porcelain/brass E27 lampholders, and 24V SELV 2700K CRI 98 (Ra ≥ 97) LED channels. Each fixture ships with a signed EU Declaration of Conformity (EN 60598-1) and can be supplied with standard phase-cut, DALI-2, 1–10V, or Casambi wireless drivers for Nordic electrical installations.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do insured shipping and customs work for Sweden, Denmark, Finland, and Norway?</summary>
+            <p class="faq-answer">Each sculpture is suspended inside a bespoke foam-lined ISPM-15 timber crate and dispatched via insured courier from Riga (7–10 business days to Stockholm, Copenhagen, Gothenburg, Helsinki, and Oslo). Deliveries within Sweden, Denmark, Finland, and the EU carry zero customs duties; for Norway we prepare full commercial export documentation and EORI/HS codes so import clearance is seamless.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do you offer trade pricing, custom drop lengths, and CAD files for interior architects?</summary>
+            <p class="faq-answer">Yes. Registered interior architects, lighting designers, and galleries receive a 20% trade allocation on single pieces and 25% on multi-piece residential or hospitality projects. We adjust suspension cable lengths to your ceiling height free of charge and provide dimensional drawings plus complimentary timber &amp; brass sample coffers.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What does “1 of 1 Per Annum” guarantee—can a sold sculpture be reproduced?</summary>
+            <p class="faq-answer">Never. Because each branch, fork, and natural root tripod is shaped by decades or millennia in Latvia’s forests, no two pieces can physically repeat. Every sculpture carries a unique engraved Riga brass serial plaque (#MF-2026-01 to #MF-2026-09) and a signed provenance passport; once acquired, that lot is permanently retired from the archive.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -2297,12 +2601,19 @@
             <span class="eyebrow" style="margin-bottom:6px;">1-of-1 Collector Provenance Review</span>
             <h3 id="dossierTitle" style="font-size:1.65rem;margin:0;">Vidzeme Mystery Canopy · III</h3>
           </div>
-          <button type="button" class="btn btn-outline" id="closeDossierBtn" style="padding:6px 11px;">Close</button>
+          <div class="dossier-nav-row">
+            <button type="button" class="btn btn-outline" id="prevDossierBtn" style="padding:6px 10px;" aria-label="Previous 1-of-1 piece">←</button>
+            <button type="button" class="btn btn-outline" id="nextDossierBtn" style="padding:6px 10px;" aria-label="Next 1-of-1 piece">→</button>
+            <button type="button" class="btn btn-outline" id="closeDossierBtn" style="padding:6px 11px;">Close</button>
+          </div>
         </div>
 
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border-hairline);padding-bottom:12px;">
-          <strong id="dossierPrice" class="tabular" style="font-family:var(--font-mono);font-size:1.35rem;">€4,400</strong>
-          <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--forest-pine);font-weight:600;"> AVAILABLE · SOLE 1-OF-1 ARCHIVAL PIECE</span>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--border-hairline);padding-bottom:12px;">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong id="dossierPrice" class="tabular" style="font-family:var(--font-mono);font-size:1.35rem;">€4,400</strong>
+            <span class="dossier-trade-chip tabular" id="dossierTradePrice">Trade (-20%): €3,520</span>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--forest-pine);font-weight:600;">AVAILABLE · SOLE 1-OF-1 PIECE</span>
         </div>
 
         <div class="dossier-grid-kv">
@@ -2328,10 +2639,11 @@
           “Curator Review: Recovered after a winter storm along a hidden Vidzeme sandstone ravine, these three naturally interlocking limbs were air-cured for 18 months. The upper bark conceals a seamless 2700K CRI 98 indirect LED channel, while five hand-blown vintage squirrel-cage Edison filament bulbs hang from braided Riga linen cords.”
         </div>
 
-        <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--fg-muted);display:flex;flex-wrap:wrap;gap:12px;">
-          <span>• Signed Solid Brass Plaque</span>
-          <span>• Numbered Timber Passport</span>
-          <span>• CE EN 60598-1 Class II Certified</span>
+        <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--fg-muted);display:flex;flex-wrap:wrap;gap:10px;">
+          <span>• 230V AC / 24V SELV</span>
+          <span>• DALI-2 / Casambi Ready</span>
+          <span>• 7–9% MC Nordic-Cured</span>
+          <span>• CE EN 60598-1</span>
         </div>
 
         <div style="display:flex;gap:10px;margin-top:auto;padding-top:8px;">
@@ -2343,7 +2655,7 @@
 
   <!-- Slide-over Collector Portfolio Drawer -->
   <div class="cart-backdrop" id="cartBackdrop"></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="1-of-1 Collector Acquisition Portfolio">
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="1-of-1 Collector Acquisition Portfolio">
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border-hairline);padding-bottom:14px;">
       <div>
         <h3 style="font-size:1.22rem;margin:0;">1-of-1 Acquisition Portfolio</h3>
@@ -2351,16 +2663,39 @@
       </div>
       <button type="button" class="btn btn-outline" id="closeCartBtn" style="padding:6px 11px;">Close</button>
     </div>
+    <div class="cart-notice" id="cartNotice" role="status"></div>
     <div class="cart-items-list" id="cartItemsList"></div>
-    <div style="border-top:1px solid var(--border-hairline);padding-top:14px;display:grid;gap:12px;">
+    <div style="border-top:1px solid var(--border-hairline);padding-top:14px;display:grid;gap:10px;">
       <div style="display:flex;justify-content:space-between;font-weight:600;font-size:1rem;">
         <span>Total Collector Allocation</span>
-        <span id="cartTotal" class="tabular">€4,400</span>
+        <span id="cartTotal" class="tabular">€0</span>
       </div>
-      <p style="font-size:0.78rem;color:var(--fg-muted);margin:0;">
-        Includes engraved Riga brass provenance plaque, signed 1-of-1 Mystery Forest passport, custom crating, and white-glove delivery across Latvia &amp; EU.
+      <p style="font-size:0.76rem;color:var(--fg-muted);margin:0;">
+        Includes engraved Riga brass plaque, signed 1-of-1 passport, CE declaration &amp; insured Nordic/EU crating options.
       </p>
-      <button type="button" class="btn btn-amber" id="checkoutDemoBtn">Request 1-of-1 Private Invoice &amp; Hold</button>
+      <form id="cartHoldForm" class="cart-hold-form">
+        <div class="cart-hold-grid">
+          <input id="holdName" type="text" placeholder="Your name / Studio" required />
+          <input id="holdEmail" type="email" placeholder="Email for invoice &amp; hold" required />
+        </div>
+        <div class="cart-hold-grid">
+          <select id="holdRole" aria-label="Buyer type">
+            <option value="Private Collector">Private Collector</option>
+            <option value="Nordic Interior Architect (-20% Trade)">Nordic Architect (-20%)</option>
+            <option value="Gallery / Hospitality (-25% Trade)">Gallery / Hospitality (-25%)</option>
+          </select>
+          <select id="holdCountry" aria-label="Destination country">
+            <option value="Latvia">Latvia</option>
+            <option value="Sweden">Sweden</option>
+            <option value="Denmark">Denmark</option>
+            <option value="Norway">Norway</option>
+            <option value="Finland">Finland</option>
+            <option value="Other EU">Other EU</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-amber" id="checkoutDemoBtn">Request 48h Private Hold &amp; Invoice</button>
+      </form>
+      <div class="cart-hold-confirm" id="cartHoldConfirm" role="status"></div>
     </div>
   </aside>
 
@@ -2431,7 +2766,7 @@
           harvest: "Winter Solstice · Piece 2 of 9 Per Annum",
           timber: "2,100-Yr Dark Peat Bog Oak & White Silver Birch",
           lighting: "Continuous Curved 2700K CRI 98 DALI Dimmable LED",
-          critique: "Curator Review: Two naturally sweeping boughs—one sub-fossilized dark bog oak, one pale silver birch—Follow a dramatic 115 cm catenary curve, housing an unbroken warm LED seam along the lower arch."
+          critique: "Curator Review: Two naturally sweeping boughs—one sub-fossilized dark bog oak, one pale silver birch—follow a dramatic 115 cm catenary curve, housing an unbroken warm LED seam along the lower arch."
         },
         "ceiling-xl": {
           id: "ceiling-xl",
@@ -2608,6 +2943,7 @@
       const dossierPhotoStage = document.getElementById("dossierPhotoStage");
       const dossierTitle = document.getElementById("dossierTitle");
       const dossierPrice = document.getElementById("dossierPrice");
+      const dossierTradePrice = document.getElementById("dossierTradePrice");
       const dossierForest = document.getElementById("dossierForest");
       const dossierHarvest = document.getElementById("dossierHarvest");
       const dossierTimber = document.getElementById("dossierTimber");
@@ -2615,6 +2951,11 @@
       const dossierCritique = document.getElementById("dossierCritique");
       const dossierAcquireBtn = document.getElementById("dossierAcquireBtn");
       let activeDossierPiece = piecesById["ceiling-xl"];
+
+      function syncBodyLock() {
+        const anyOpen = dossierBackdrop.classList.contains("open") || cartDrawer.classList.contains("open");
+        document.body.classList.toggle("modal-open", anyOpen);
+      }
 
       function openDossier(pieceId) {
         const p = piecesById[pieceId] || currentStagePiece();
@@ -2648,19 +2989,32 @@
           }
         }
         dossierTitle.textContent = p.name;
-        dossierPrice.textContent = "€" + p.price.toLocaleString() + " · 1 of 1";
+        dossierPrice.textContent = "€" + Number(p.price).toLocaleString() + " · 1 of 1";
+        if (dossierTradePrice) {
+          dossierTradePrice.textContent = "Nordic Trade (-20%): €" + Math.round(Number(p.price) * 0.8).toLocaleString();
+        }
         dossierForest.textContent = p.forest;
         dossierHarvest.textContent = p.harvest;
         dossierTimber.textContent = p.timber;
         dossierLighting.textContent = p.lighting;
         dossierCritique.textContent = "“" + p.critique + "”";
-        dossierAcquireBtn.textContent = "Acquire " + p.name + " (1 of 1) · €" + p.price.toLocaleString();
+        dossierAcquireBtn.textContent = "Reserve " + p.name + " (1 of 1) · €" + Number(p.price).toLocaleString();
         dossierBackdrop.classList.add("open");
+        syncBodyLock();
+      }
+
+      function stepDossier(delta) {
+        const ids = Object.keys(piecesById);
+        if (!ids.length) return;
+        const idx = Math.max(0, ids.indexOf(activeDossierPiece && activeDossierPiece.id));
+        const nextIdx = (idx + delta + ids.length) % ids.length;
+        openDossier(ids[nextIdx]);
       }
 
       function closeDossier() {
         dossierBackdrop.classList.remove("open");
         dossierPhotoStage.classList.remove("zoomed");
+        syncBodyLock();
       }
 
       document.querySelectorAll("[data-open-dossier]").forEach((el) => {
@@ -2677,6 +3031,8 @@
         openDossier(curMount + "-" + curSize);
       });
       document.getElementById("closeDossierBtn").addEventListener("click", closeDossier);
+      document.getElementById("prevDossierBtn").addEventListener("click", () => stepDossier(-1));
+      document.getElementById("nextDossierBtn").addEventListener("click", () => stepDossier(1));
       dossierBackdrop.addEventListener("click", (e) => {
         if (e.target === dossierBackdrop) closeDossier();
       });
@@ -2699,23 +3055,61 @@
         });
       });
 
-      // 1-of-1 Collector Acquisition Portfolio Drawer
-      const cart = [
-        { title: "Lot III/IX · Vidzeme Mystery Canopy XL (1 of 1 · #MF-2026-03)", price: 4400 }
-      ];
+      // 1-of-1 Collector Acquisition Portfolio Drawer (starts empty, deduplicates 1-of-1 lots, persists)
+      let cart = [];
+      try {
+        const savedPortfolio = localStorage.getItem("kb_portfolio_v1");
+        if (savedPortfolio) {
+          const parsed = JSON.parse(savedPortfolio);
+          if (Array.isArray(parsed)) cart = parsed;
+        }
+      } catch {}
+
       const cartDrawer = document.getElementById("cartDrawer");
       const cartBackdrop = document.getElementById("cartBackdrop");
       const cartItemsList = document.getElementById("cartItemsList");
+      const cartNotice = document.getElementById("cartNotice");
       const cartCount = document.getElementById("cartCount");
       const cartTotal = document.getElementById("cartTotal");
+      const cartHoldForm = document.getElementById("cartHoldForm");
+      const cartHoldConfirm = document.getElementById("cartHoldConfirm");
+      const checkoutDemoBtn = document.getElementById("checkoutDemoBtn");
+
+      function persistCart() {
+        try { localStorage.setItem("kb_portfolio_v1", JSON.stringify(cart)); } catch {}
+      }
+
+      function showCartNotice(msg) {
+        if (!cartNotice) return;
+        cartNotice.textContent = msg;
+        cartNotice.style.display = "block";
+        clearTimeout(showCartNotice._t);
+        showCartNotice._t = setTimeout(() => { cartNotice.style.display = "none"; }, 3600);
+      }
+
+      function addToPortfolio(entry) {
+        const key = entry.id || entry.title;
+        const exists = cart.some((item) => (item.id || item.title) === key);
+        if (exists) {
+          showCartNotice("Already in your portfolio — each Mystery Forest sculpture is strictly 1 of 1.");
+        } else {
+          cart.push({ id: key, title: entry.title, price: Number(entry.price) || 0 });
+          persistCart();
+          renderCart();
+          showCartNotice("Added 1-of-1 lot to your private acquisition portfolio.");
+        }
+        openCart();
+      }
 
       function openCart() {
         cartDrawer.classList.add("open");
         cartBackdrop.classList.add("open");
+        syncBodyLock();
       }
       function closeCart() {
         cartDrawer.classList.remove("open");
         cartBackdrop.classList.remove("open");
+        syncBodyLock();
       }
 
       function renderCart() {
@@ -2728,20 +3122,33 @@
         }
         let sum = 0;
         cartItemsList.innerHTML = "";
-        cart.forEach((item, idx) => {
-          sum += item.price;
-          const row = document.createElement("div");
-          row.className = "cart-line";
-          row.innerHTML =
-            '<div><strong style="display:block;">' + item.title + '</strong>' +
-            '<span class="tabular" style="color:var(--fg-muted);font-family:var(--font-mono);font-size:0.76rem;">1 of 1 Edition · €' + item.price.toLocaleString() + '</span></div>' +
-            '<button type="button" class="btn btn-outline" style="padding:4px 9px;font-size:0.75rem;" data-rm="' + idx + '">Remove</button>';
-          cartItemsList.appendChild(row);
-        });
+        if (!cart.length) {
+          cartItemsList.innerHTML =
+            '<div class="cart-empty-state">' +
+            '<strong>Your 1-of-1 portfolio is currently empty.</strong>' +
+            '<span>Select any singular piece from the vault to request a complimentary 48-hour private hold or Nordic trade quote.</span>' +
+            '</div>';
+        } else {
+          cart.forEach((item, idx) => {
+            sum += item.price;
+            const row = document.createElement("div");
+            row.className = "cart-line";
+            row.innerHTML =
+              '<div><strong style="display:block;">' + item.title + '</strong>' +
+              '<span class="tabular" style="color:var(--fg-muted);font-family:var(--font-mono);font-size:0.76rem;">1 of 1 Edition · €' + item.price.toLocaleString() + '</span></div>' +
+              '<button type="button" class="btn btn-outline" style="padding:4px 9px;font-size:0.75rem;" data-rm="' + idx + '">Remove</button>';
+            cartItemsList.appendChild(row);
+          });
+        }
         cartTotal.textContent = "€" + sum.toLocaleString();
+        if (checkoutDemoBtn) {
+          checkoutDemoBtn.disabled = cart.length === 0;
+          checkoutDemoBtn.style.opacity = cart.length === 0 ? "0.5" : "1";
+        }
         cartItemsList.querySelectorAll("[data-rm]").forEach((btn) => {
           btn.addEventListener("click", () => {
             cart.splice(Number(btn.dataset.rm), 1);
+            persistCart();
             renderCart();
           });
         });
@@ -2751,110 +3158,275 @@
       document.getElementById("closeCartBtn").addEventListener("click", closeCart);
       cartBackdrop.addEventListener("click", closeCart);
 
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (dossierBackdrop.classList.contains("open")) closeDossier();
+          if (cartDrawer.classList.contains("open")) closeCart();
+        } else if (dossierBackdrop.classList.contains("open")) {
+          if (e.key === "ArrowLeft") stepDossier(-1);
+          if (e.key === "ArrowRight") stepDossier(1);
+        }
+      });
+
       document.querySelectorAll(".add-to-cart").forEach((btn) => {
         btn.addEventListener("click", () => {
-          cart.push({ title: btn.dataset.title, price: Number(btn.dataset.price) });
-          renderCart();
-          openCart();
+          const card = btn.closest(".lamp-card");
+          addToPortfolio({
+            id: card ? card.dataset.pieceId : btn.dataset.title,
+            title: btn.dataset.title,
+            price: Number(btn.dataset.price)
+          });
         });
       });
 
       document.getElementById("addConfiguredBtn").addEventListener("click", () => {
         const item = currentStagePiece();
-        cart.push({
-          title: item.name + " (1 of 1 · " + item.serial + " · " + curWood + ")",
+        addToPortfolio({
+          id: item.id,
+          title: item.name + " (1 of 1 · " + item.serial + ")",
           price: item.price
         });
-        renderCart();
-        openCart();
       });
 
       dossierAcquireBtn.addEventListener("click", () => {
         if (!activeDossierPiece) return;
-        cart.push({
+        closeDossier();
+        addToPortfolio({
+          id: activeDossierPiece.id,
           title: activeDossierPiece.name + " (1 of 1 · " + activeDossierPiece.serial + ")",
           price: activeDossierPiece.price
         });
-        closeDossier();
-        renderCart();
-        openCart();
       });
 
-      document.getElementById("checkoutDemoBtn").addEventListener("click", () => {
-        const btn = document.getElementById("checkoutDemoBtn");
-        btn.textContent = "1-of-1 Provenance Hold Reserved · Concierge Notified";
-        btn.style.background = "var(--forest-pine)";
-      });
+      if (cartHoldForm) {
+        cartHoldForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!cart.length) {
+            showCartNotice("Add at least one 1-of-1 piece before requesting a hold.");
+            return;
+          }
+          const name = document.getElementById("holdName").value.trim();
+          const email = document.getElementById("holdEmail").value.trim();
+          const role = document.getElementById("holdRole").value;
+          const country = document.getElementById("holdCountry").value;
+          const refCode = "KB-HOLD-2026-" + Math.floor(1000 + Math.random() * 9000);
+          const totalEur = cart.reduce((acc, i) => acc + i.price, 0);
+          const summaryText =
+            "KŪDRA & BĒRZS · 48h Private Hold Request (" + refCode + ")\n" +
+            "Client: " + name + " <" + email + ">\n" +
+            "Tier: " + role + " · Destination: " + country + "\n" +
+            "Selected 1-of-1 Pieces:\n" +
+            cart.map((i) => "- " + i.title + " (€" + i.price.toLocaleString() + ")").join("\n") +
+            "\nTotal Retail Allocation: €" + totalEur.toLocaleString();
+
+          cartHoldConfirm.style.display = "grid";
+          cartHoldConfirm.innerHTML =
+            '<strong>48h Hold Recorded · Ref ' + refCode + '</strong>' +
+            '<span>Prepared for ' + name + ' (' + country + '). Copy your dossier brief or email the Riga atelier directly.</span>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">' +
+            '<button type="button" class="btn btn-outline" id="copyHoldBriefBtn" style="padding:6px 10px;font-size:0.75rem;">Copy Brief</button>' +
+            '<a class="btn btn-primary" style="padding:6px 10px;font-size:0.75rem;" href="mailto:atelier@kudraberzs.lv?subject=' +
+            encodeURIComponent("48h Private Hold " + refCode + " · KŪDRA & BĒRZS") +
+            '&body=' + encodeURIComponent(summaryText) + '">Open in Mail</a></div>';
+
+          const copyBtn = document.getElementById("copyHoldBriefBtn");
+          if (copyBtn) {
+            copyBtn.addEventListener("click", () => {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(summaryText).then(() => {
+                  copyBtn.textContent = "Copied";
+                }).catch(() => {});
+              }
+            });
+          }
+          checkoutDemoBtn.textContent = "Hold Reference " + refCode + " Created";
+          checkoutDemoBtn.style.background = "var(--forest-pine)";
+        });
+      }
 
       renderCart();
 
-      // Private Latvia In-Residence Viewing Form
+      // Private Viewing & Nordic Sample Coffer Form
       const freeSampleForm = document.getElementById("freeSampleForm");
       const formFeedback = document.getElementById("formFeedback");
       freeSampleForm.addEventListener("submit", (e) => {
         e.preventDefault();
         const model = document.getElementById("sampleModel").value;
-        const city = document.getElementById("lvCity").value;
+        const country = document.getElementById("lvCountry") ? document.getElementById("lvCountry").value : "Latvia";
+        const city = document.getElementById("lvCity").value.trim();
+        const email = document.getElementById("buyerEmail").value.trim();
+        const reqRef = "KB-COFFER-" + Math.floor(1000 + Math.random() * 9000);
         formFeedback.style.display = "block";
-        formFeedback.textContent = "Private Collector Request Recorded: " + model + " reserved for white-glove viewing in " + city + ".";
+        formFeedback.textContent =
+          "Concierge Request " + reqRef + " recorded: " + model + " for " + city + ", " + country + " (" + email + "). Our Riga studio will reply within 24 hours.";
         freeSampleForm.reset();
       });
 
-      // Mystery Forest Per Annum Timber Poll
-      const votes = { "bog-oak": 48, "curly-birch": 39, "gauja-ash": 31, "wych-elm": 22 };
+      // Mystery Forest Per Annum Timber Poll (persisted single vote + visible percentages)
+      const baseVotes = { "bog-oak": 48, "curly-birch": 39, "gauja-ash": 31, "wych-elm": 22 };
+      let userVote = null;
+      try { userVote = localStorage.getItem("kb_timber_vote_2026"); } catch {}
+      if (userVote && !Object.prototype.hasOwnProperty.call(baseVotes, userVote)) userVote = null;
+
       function updateVoteBars() {
-        const total = Object.values(votes).reduce((a, b) => a + b, 0);
-        Object.keys(votes).forEach((k) => {
-          const pct = Math.round((votes[k] / total) * 100);
+        const current = Object.assign({}, baseVotes);
+        if (userVote) current[userVote] += 1;
+        const total = Object.values(current).reduce((a, b) => a + b, 0);
+        Object.keys(current).forEach((k) => {
+          const pct = Math.round((current[k] / total) * 100);
           const bar = document.getElementById("bar-" + k);
+          const pctEl = document.getElementById("pct-" + k);
           if (bar) bar.style.width = pct + "%";
+          if (pctEl) pctEl.textContent = pct + "% (" + current[k] + ")";
+        });
+        document.querySelectorAll(".wood-card").forEach((c) => {
+          const sp = c.dataset.species;
+          const isVoted = sp === userVote;
+          c.classList.toggle("voted", isVoted);
+          const btn = c.querySelector(".vote-btn");
+          if (btn) {
+            if (!btn.dataset.defaultLabel) btn.dataset.defaultLabel = btn.textContent;
+            btn.textContent = isVoted ? "Voted · Selected for Next Cycle" : btn.dataset.defaultLabel;
+          }
         });
       }
       updateVoteBars();
       document.querySelectorAll("[data-vote]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const sp = btn.dataset.vote;
-          votes[sp] += 1;
-          document.querySelectorAll(".wood-card").forEach((c) => c.classList.remove("voted"));
-          btn.closest(".wood-card").classList.add("voted");
+          userVote = btn.dataset.vote;
+          try { localStorage.setItem("kb_timber_vote_2026", userVote); } catch {}
           updateVoteBars();
         });
       });
 
-      // Luxury 1-of-1 Collector Economics Simulator
-      const simUnits = document.getElementById("simUnits");
-      const simPrice = document.getElementById("simPrice");
-      const simFixed = document.getElementById("simFixed");
+      // Nordic Project & Trade Allocation Estimator
+      const estLot = document.getElementById("estLot");
+      const estDimming = document.getElementById("estDimming");
+      const estRegion = document.getElementById("estRegion");
+      const estBasePrice = document.getElementById("estBasePrice");
+      const estTotal = document.getElementById("estTotal");
+      const estTierNote = document.getElementById("estTierNote");
+      const estLead = document.getElementById("estLead");
+      const estFeedback = document.getElementById("estFeedback");
+      let estTier = "collector";
 
-      function updateSimulator() {
-        const units = Number(simUnits.value);
-        const price = Number(simPrice.value);
-        const fixed = Number(simFixed.value);
-        const unitCost = Math.round(price * 0.17);
-        const marginPerUnit = price - unitCost;
-        const monthlyRev = units * price;
-        const monthlyProfit = units * marginPerUnit - fixed;
-        const breakEvenUnits = Math.max(1, Math.ceil(fixed / marginPerUnit));
-        const annualRev = monthlyRev * 12;
-
-        document.getElementById("simUnitsVal").textContent = units + (units === 1 ? " piece (1 of 1)" : " pieces (1 of 1)");
-        document.getElementById("simPriceVal").textContent = "€" + price.toLocaleString();
-        document.getElementById("simFixedVal").textContent = "€" + fixed.toLocaleString();
-        document.getElementById("kpiRev").textContent = "€" + monthlyRev.toLocaleString();
-        document.getElementById("kpiProfit").textContent = (monthlyProfit >= 0 ? "€" : "-€") + Math.abs(monthlyProfit).toLocaleString();
-        document.getElementById("kpiBreakeven").textContent = breakEvenUnits + (breakEvenUnits === 1 ? " piece / mo" : " pieces / mo");
-        const pvnEl = document.getElementById("kpiPvn");
-        if (annualRev <= 50000) {
-          pvnEl.textContent = "€" + annualRev.toLocaleString() + "/yr · Under €50k (No PVN)";
-          pvnEl.style.color = "var(--forest-pine)";
-        } else {
-          pvnEl.textContent = "€" + annualRev.toLocaleString() + "/yr · Above €50k (Register PVN)";
-          pvnEl.style.color = "var(--accent-amber)";
-        }
+      function syncEstimatorLots() {
+        if (!estLot) return;
+        const prevVal = estLot.value || "ceiling-m";
+        const ids = Object.keys(piecesById);
+        if (!ids.length) return;
+        estLot.innerHTML = ids.map((id) => {
+          const p = piecesById[id];
+          return '<option value="' + id + '">' + p.name + ' (€' + Number(p.price).toLocaleString() + ')</option>';
+        }).join("");
+        estLot.value = piecesById[prevVal] ? prevVal : ids[0];
       }
 
-      [simUnits, simPrice, simFixed].forEach((el) => el.addEventListener("input", updateSimulator));
-      updateSimulator();
+      function computeEstimator() {
+        if (!estLot) return null;
+        const piece = piecesById[estLot.value] || currentStagePiece();
+        if (!piece) return null;
+        const retail = Number(piece.price) || 0;
+        const discountRate = estTier === "architect" ? 0.20 : estTier === "hospitality" ? 0.25 : 0;
+        const netPiece = Math.round(retail * (1 - discountRate));
+        const dimmingCost = Number(estDimming ? estDimming.value : 0) || 0;
+        const region = estRegion ? estRegion.value : "nordic";
+        const shippingCost = region === "lv" ? 0 : region === "nordic" ? 160 : 210;
+        const total = netPiece + dimmingCost + shippingCost;
+
+        if (estBasePrice) {
+          estBasePrice.textContent = discountRate > 0
+            ? "€" + netPiece.toLocaleString() + " (was €" + retail.toLocaleString() + ")"
+            : "€" + retail.toLocaleString();
+        }
+        if (estTotal) estTotal.textContent = "€" + total.toLocaleString();
+        if (estTierNote) {
+          estTierNote.textContent = estTier === "architect"
+            ? "Architect Trade (-20% · Save €" + (retail - netPiece).toLocaleString() + ")"
+            : estTier === "hospitality"
+              ? "Hospitality Trade (-25% · Save €" + (retail - netPiece).toLocaleString() + ")"
+              : "Private Collector · Retail 1-of-1";
+        }
+        if (estLead) {
+          estLead.textContent = region === "lv"
+            ? "2–4 days · Riga White-Glove (€0)"
+            : region === "nordic"
+              ? "7–10 business days · ISPM-15 Crate"
+              : "10–14 business days · Insured EU";
+        }
+        return { piece, retail, netPiece, dimmingCost, shippingCost, total, region };
+      }
+
+      document.querySelectorAll("[data-est-tier]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-est-tier]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          estTier = btn.dataset.estTier;
+          computeEstimator();
+        });
+      });
+      [estLot, estDimming, estRegion].forEach((el) => {
+        if (el) el.addEventListener("change", computeEstimator);
+      });
+      syncEstimatorLots();
+      computeEstimator();
+
+      const estAddBtn = document.getElementById("estAddPortfolioBtn");
+      if (estAddBtn) {
+        estAddBtn.addEventListener("click", () => {
+          const calc = computeEstimator();
+          if (!calc) return;
+          const dimLabel = estDimming.options[estDimming.selectedIndex].text.split(" (")[0];
+          addToPortfolio({
+            id: calc.piece.id,
+            title: calc.piece.name + " (" + dimLabel + ")",
+            price: calc.netPiece + calc.dimmingCost
+          });
+        });
+      }
+
+      const estCopyBtn = document.getElementById("estCopySpecBtn");
+      if (estCopyBtn) {
+        estCopyBtn.addEventListener("click", () => {
+          const calc = computeEstimator();
+          if (!calc) return;
+          const dimLabel = estDimming.options[estDimming.selectedIndex].text;
+          const regLabel = estRegion.options[estRegion.selectedIndex].text;
+          const text =
+            "KŪDRA & BĒRZS · Architectural Spec Estimate\n" +
+            "Piece: " + calc.piece.name + " (" + calc.piece.serial + ")\n" +
+            "Specs: " + calc.piece.specs + "\n" +
+            "Tier: " + estTierNote.textContent + "\n" +
+            "Dimming: " + dimLabel + "\n" +
+            "Delivery: " + regLabel + "\n" +
+            "Estimated Total: €" + calc.total.toLocaleString();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+              if (estFeedback) {
+                estFeedback.style.display = "block";
+                estFeedback.textContent = "Architectural spec summary copied to clipboard.";
+              }
+            }).catch(() => {});
+          }
+        });
+      }
+
+      // Active Header Nav Highlight on Scroll
+      const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
+      if ("IntersectionObserver" in window && navLinks.length) {
+        const observedSections = navLinks
+          .map((a) => document.querySelector(a.getAttribute("href")))
+          .filter(Boolean);
+        const navObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = "#" + entry.target.id;
+              navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === id));
+            }
+          });
+        }, { rootMargin: "-35% 0px -55% 0px", threshold: 0.01 });
+        observedSections.forEach((sec) => navObserver.observe(sec));
+      }
 
       // Live Catalog Sync — prioritizes Sundun-ecom Supabase backend (direct or via /api/catalog),
       // then seamlessly falls back to catalog.json and embedded 1-of-1 pieces.
@@ -2943,6 +3515,7 @@
               const specs = Array.isArray(p.cardSpecs) && p.cardSpecs.length
                 ? p.cardSpecs.map((s) => `<span>${s}</span>`).join("<span>·</span>")
                 : `<span>Edition 1/1</span><span>·</span><span>${p.lighting || p.specs || ""}</span>`;
+              const btnClass = String(p.size || "").toLowerCase() === "xl" ? "btn-amber" : "btn-primary";
               return `
                 <article class="lamp-card" data-category="${p.mount}" data-piece-id="${p.id}">
                   <div class="lamp-card-meta-top">
@@ -2965,7 +3538,7 @@
                     <div class="lamp-specs">${specs}</div>
                     <div class="lamp-card-footer">
                       <button type="button" class="btn btn-outline" data-open-dossier="${p.id}">Review 1 of 1</button>
-                      <button type="button" class="btn btn-primary add-to-cart" data-title="${p.name} (1 of 1)" data-price="${p.price}">Acquire · €${Number(p.price || 0).toLocaleString()}</button>
+                      <button type="button" class="btn ${btnClass} add-to-cart" data-piece-id="${p.id}" data-title="${p.name} (1 of 1)" data-price="${p.price}">Acquire · €${Number(p.price || 0).toLocaleString()}</button>
                     </div>
                   </div>
                 </article>
@@ -2977,9 +3550,11 @@
             });
             grid.querySelectorAll(".add-to-cart").forEach((btn) => {
               btn.addEventListener("click", () => {
-                cart.push({ title: btn.dataset.title, price: Number(btn.dataset.price) });
-                renderCart();
-                openCart();
+                addToPortfolio({
+                  id: btn.dataset.pieceId || btn.dataset.title,
+                  title: btn.dataset.title,
+                  price: Number(btn.dataset.price)
+                });
               });
             });
           }
@@ -2988,11 +3563,13 @@
           data.pieces.forEach((p) => { if (counts[p.mount] !== undefined) counts[p.mount]++; });
           document.querySelectorAll("[data-filter]").forEach((pill) => {
             const f = pill.dataset.filter;
-            if (f === "all") pill.textContent = `All 1-of-1 Pieces (${counts.all})`;
+            if (f === "all") pill.textContent = `All ${counts.all} Pieces (1 of 1)`;
             else if (f === "ceiling") pill.textContent = `Ceiling Branches (${counts.ceiling})`;
             else if (f === "wall") pill.textContent = `Wall Sconces (${counts.wall})`;
             else if (f === "table") pill.textContent = `Root-Standing Sculptures (${counts.table})`;
           });
+          syncEstimatorLots();
+          computeEstimator();
           renderStage();
         } catch {
           // Fallback silently to static embedded pieces
