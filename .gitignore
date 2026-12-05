@@ -1,0 +1,10 @@
+# Environment & credentials (never commit)
+.env
+.env.local
+.env.*.local
+
+# Dependencies & build caches
+node_modules/
+.vercel/
+.DS_Store
+*.log

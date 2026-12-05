@@ -2710,7 +2710,6 @@
         <a href="#terms" data-open-doc="terms">1-of-1 Acquisition Terms</a>
         <a href="#cookies" data-open-doc="cookies">Cookies</a>
         <a href="#warranty" data-open-doc="warranty">CE &amp; Lifetime Provenance</a>
-        <a href="admin.html" style="color:var(--accent-amber);font-weight:600;">Atelier Studio</a>
       </div>
     </div>
   </footer>
@@ -3211,6 +3210,23 @@
           const country = document.getElementById("holdCountry").value;
           const refCode = "KB-HOLD-2026-" + Math.floor(1000 + Math.random() * 9000);
           const totalEur = cart.reduce((acc, i) => acc + i.price, 0);
+          try {
+            const existingOrders = JSON.parse(localStorage.getItem("kb_admin_orders_v1") || "[]");
+            if (Array.isArray(existingOrders)) {
+              existingOrders.unshift({
+                id: refCode,
+                client: name,
+                email,
+                country,
+                tier: role,
+                item: cart.map((i) => i.title).join(" + "),
+                total: totalEur,
+                status: "48h Hold",
+                date: new Date().toISOString().slice(0, 10)
+              });
+              localStorage.setItem("kb_admin_orders_v1", JSON.stringify(existingOrders));
+            }
+          } catch {}
           const summaryText =
             "KŪDRA & BĒRZS · 48h Private Hold Request (" + refCode + ")\n" +
             "Client: " + name + " <" + email + ">\n" +
@@ -3256,6 +3272,22 @@
         const city = document.getElementById("lvCity").value.trim();
         const email = document.getElementById("buyerEmail").value.trim();
         const reqRef = "KB-COFFER-" + Math.floor(1000 + Math.random() * 9000);
+        try {
+          const existingViewings = JSON.parse(localStorage.getItem("kb_admin_viewings_v1") || "[]");
+          if (Array.isArray(existingViewings)) {
+            existingViewings.unshift({
+              id: reqRef,
+              client: email.split("@")[0],
+              email,
+              country,
+              city,
+              item: model,
+              status: "Requested",
+              date: new Date().toISOString().slice(0, 10)
+            });
+            localStorage.setItem("kb_admin_viewings_v1", JSON.stringify(existingViewings));
+          }
+        } catch {}
         formFeedback.style.display = "block";
         formFeedback.textContent =
           "Concierge Request " + reqRef + " recorded: " + model + " for " + city + ", " + country + " (" + email + "). Our Riga studio will reply within 24 hours.";

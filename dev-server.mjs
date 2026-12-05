@@ -1,12 +1,34 @@
 import http from "node:http";
 import fs from "node:fs/promises";
+import fsSync from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+
+const ROOT = process.cwd();
+
+// Load .env locally without external dependencies (never overwrites existing env)
+try {
+  const envFile = path.join(ROOT, ".env");
+  if (fsSync.existsSync(envFile)) {
+    const raw = fsSync.readFileSync(envFile, "utf8");
+    for (const line of raw.split(/\r?\n/)) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith("#")) continue;
+      const eq = trimmed.indexOf("=");
+      if (eq <= 0) continue;
+      const k = trimmed.slice(0, eq).trim();
+      let v = trimmed.slice(eq + 1).trim();
+      if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+        v = v.slice(1, -1);
+      }
+      if (!(k in process.env)) process.env[k] = v;
+    }
+  }
+} catch {}
 
 process.env.LOCAL_DEV_FS = process.env.LOCAL_DEV_FS || "1";
 
 const PORT = Number(process.env.PORT || 4173);
-const ROOT = process.cwd();
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -71,12 +93,29 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  if (pathname === "/admin101") {
+    res.statusCode = 302;
+    res.setHeader("Location", "/admin101/" + (url.search || ""));
+    res.end();
+    return;
+  }
+
   let rel = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
+  if (rel === "admin101/") {
+    rel = "admin101/index.html";
+  }
   let fullPath = path.join(ROOT, rel);
   try {
     let stat = await fs.stat(fullPath).catch(() => null);
-    if (!stat && !path.extname(fullPath)) {
-      fullPath += ".html";
+    if (stat && stat.isDirectory()) {
+      fullPath = path.join(fullPath, "index.html");
+      stat = await fs.stat(fullPath).catch(() => null);
+    } else if (!stat && !path.extname(fullPath)) {
+      if (rel.startsWith("admin101/")) {
+        fullPath = path.join(ROOT, "admin101", "index.html");
+      } else {
+        fullPath += ".html";
+      }
       stat = await fs.stat(fullPath).catch(() => null);
     }
     if (!stat || stat.isDirectory()) {
@@ -97,5 +136,5 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, "127.0.0.1", () => {
   console.log(`KŪDRA & BĒRZS Studio running at http://127.0.0.1:${PORT}`);
   console.log(`  Storefront: http://127.0.0.1:${PORT}/`);
-  console.log(`  Admin Studio: http://127.0.0.1:${PORT}/admin`);
+  console.log(`  Admin Panel: http://127.0.0.1:${PORT}/admin101`);
 });

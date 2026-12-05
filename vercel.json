@@ -1,7 +1,16 @@
 {
   "name": "kudra-berzs-latvia-lamps",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/admin101", "destination": "/admin101/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/admin101/(.*)", "destination": "/admin101/index.html" }
+  ],
   "functions": {
+    "api/admin-auth.js": {
+      "maxDuration": 15
+    },
     "api/generate-lamp.js": {
       "maxDuration": 60
     },

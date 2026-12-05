@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node dev-server.mjs"
+    "dev": "node dev-server.mjs",
+    "sync-auth": "node scripts/sync-admin-auth.mjs"
   },
   "engines": {
     "node": ">=18.0.0"
