@@ -4082,7 +4082,7 @@
             }
           } catch {}
 
-          if (!sbCfg || !sbCfg.supabaseUrl || !sbCfg.supabaseAnonKey) {
+          if (!data && (!sbCfg || !sbCfg.supabaseUrl || !sbCfg.supabaseAnonKey)) {
             try {
               const cfgRes = await fetch("backend-config.json?t=" + Date.now());
               if (cfgRes.ok) {
@@ -4097,7 +4097,7 @@
             } catch {}
           }
 
-          if (sbCfg && sbCfg.supabaseUrl && sbCfg.supabaseAnonKey) {
+          if (!data && sbCfg && sbCfg.supabaseUrl && sbCfg.supabaseAnonKey) {
             try {
               const { fetchSupabaseProducts } = await import("./supabase-bridge.js");
               const sbData = await fetchSupabaseProducts({
