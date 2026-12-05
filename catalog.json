@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T15:00:00Z",
+  "updatedAt": "2026-12-05T16:00:00Z",
   "pieces": [
     {
       "id": "ceiling-s",
@@ -10,7 +10,7 @@
       "cardLot": "1 OF 1 · LOT I / IX PER ANNUM",
       "serial": "#MF-2026-01",
       "name": "Daugava Mist Limb · I",
-      "price": 2400,
+      "price": 1450,
       "img": "images/branch-ceiling-s-led.jpg",
       "gallery": [
         { "angle": "hero", "label": "Studio Front", "src": "images/branch-ceiling-s-led.jpg" }
@@ -38,7 +38,7 @@
       "cardLot": "1 OF 1 · LOT II / IX PER ANNUM",
       "serial": "#MF-2026-02",
       "name": "Gauja Ravine Arch · II",
-      "price": 4200,
+      "price": 2450,
       "img": "images/branch-ceiling-m-led.jpg",
       "gallery": [
         { "angle": "hero", "label": "Studio Front", "src": "images/branch-ceiling-m-led.jpg" }
@@ -66,7 +66,7 @@
       "cardLot": "1 OF 1 · LOT III / IX PER ANNUM",
       "serial": "#MF-2026-03",
       "name": "Vidzeme Mystery Canopy · III",
-      "price": 8900,
+      "price": 4400,
       "img": "images/branch-ceiling-xl-edison.jpg",
       "gallery": [
         { "angle": "hero", "label": "Studio Front", "src": "images/branch-ceiling-xl-edison.jpg" }
@@ -94,7 +94,7 @@
       "cardLot": "1 OF 1 · LOT IV / IX PER ANNUM",
       "serial": "#MF-2026-04",
       "name": "Sigulda Hollow Halo · IV",
-      "price": 1850,
+      "price": 950,
       "img": "images/branch-wall-s-led.jpg",
       "gallery": [
         { "angle": "hero", "label": "Studio Front", "src": "images/branch-wall-s-led.jpg" }
@@ -122,7 +122,7 @@
       "cardLot": "1 OF 1 · LOT V / IX PER ANNUM",
       "serial": "#MF-2026-05",
       "name": "Jūrmala Solstice Drift · V",
-      "price": 3100,
+      "price": 1650,
       "img": "images/branch-wall-m-edison.jpg",
       "gallery": [
         { "angle": "hero", "label": "Studio Front", "src": "images/branch-wall-m-edison.jpg" }
@@ -150,7 +150,7 @@
       "cardLot": "1 OF 1 · LOT VI / IX PER ANNUM",
       "serial": "#MF-2026-06",
       "name": "Cēsis Sanctuary Limb · VI",
-      "price": 5600,
+      "price": 2600,
       "img": "images/branch-wall-xl-edison.jpg",
       "gallery": [
         { "angle": "hero", "label": "Studio Front", "src": "images/branch-wall-xl-edison.jpg" }
@@ -178,7 +178,7 @@
       "cardLot": "1 OF 1 · LOT VII / IX PER ANNUM",
       "serial": "#MF-2026-07",
       "name": "Pierīga Root-Crown · VII",
-      "price": 2200,
+      "price": 1250,
       "img": "images/branch-table-roots-s-led.jpg",
       "gallery": [
         { "angle": "hero", "label": "Studio Front", "src": "images/branch-table-roots-s-led.jpg" }
@@ -206,7 +206,7 @@
       "cardLot": "1 OF 1 · LOT VIII / IX PER ANNUM",
       "serial": "#MF-2026-08",
       "name": "Ķemeri Bog Root-Arch · VIII",
-      "price": 3650,
+      "price": 2100,
       "img": "images/branch-table-roots-m.jpg",
       "gallery": [
         { "angle": "hero", "label": "Studio Front", "src": "images/branch-table-roots-m.jpg" }
@@ -234,7 +234,7 @@
       "cardLot": "1 OF 1 · LOT IX / IX PER ANNUM",
       "serial": "#MF-2026-09",
       "name": "Kurzeme Primeval Root-Tree · IX",
-      "price": 6800,
+      "price": 3400,
       "img": "images/branch-table-roots-xl-edison.jpg",
       "gallery": [
         { "angle": "hero", "label": "Studio Front", "src": "images/branch-table-roots-xl-edison.jpg" }
