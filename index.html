@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf8f5" />
   <title>KŪDRA &amp; BĒRZS — Collection 1 of 1 · Mystery Forest Per Annum Luminaires</title>
   <meta name="description" content="Nine singular 1-of-1 sculptural wood luminaires per annum from Latvia’s Mystery Forest. 3,200-year bog oak, silver birch &amp; spalted ash with CRI 98 LED and vintage Edison bulbs (€950–€4,400). Nordic &amp; EU insured delivery." />
   <meta name="theme-color" content="#141210" />
@@ -1811,10 +1812,346 @@
 
     @media (max-width: 640px) {
       .est-toggle-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .cart-hold-grid {
         grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── Mobile-First UI/UX Ergonomics (390px–768px E2E Polish) ── */
+    button, a, input, select, summary {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .dossier-sheet-handle {
+      display: none;
+    }
+
+    .mobile-bottom-bar {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .burger-btn {
+        width: 44px;
+        height: 44px;
+      }
+      .cart-btn {
+        min-height: 44px;
+        height: 44px;
+        padding: 0 14px;
+      }
+      .mobile-menu-panel a {
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+      }
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+      input:not([type="range"]):not([type="checkbox"]),
+      select {
+        min-height: 44px;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        width: 26px;
+        height: 26px;
+      }
+      input[type="range"]::-moz-range-thumb {
+        width: 26px;
+        height: 26px;
+      }
+      .btn,
+      .faq-item summary,
+      .vote-btn,
+      .est-btn {
+        min-height: 44px;
+      }
+      .faq-item summary {
+        padding: 16px 18px;
+        font-size: 0.94rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* Compact top ribbon — zero text clipping on 390px */
+      .luxury-ribbon {
+        padding: 7px 0;
+        font-size: 0.62rem;
+      }
+      .luxury-ribbon-inner {
+        justify-content: center;
+      }
+      .ribbon-tag {
+        letter-spacing: 0.05em;
+        line-height: 1.35;
+        white-space: normal;
+        text-align: center;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      /* Bottom-sheet Dossier Modal on Mobile */
+      .dossier-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .dossier-modal {
+        width: 100%;
+        max-height: 92dvh;
+        border-radius: 22px 22px 0 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .dossier-sheet-handle {
+        display: block;
+        width: 42px;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--border-strong);
+        margin: 10px auto 2px;
+        grid-column: 1 / -1;
+      }
+      .dossier-visual-col {
+        padding: 14px 18px 18px;
+        gap: 12px;
+      }
+      .dossier-photo-stage {
+        height: 236px;
+        padding: 12px;
+      }
+      .dossier-photo-stage img {
+        max-height: 210px;
+      }
+      .dossier-info-col {
+        padding: 18px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+        gap: 12px;
+      }
+      .dossier-title-row {
+        flex-direction: column-reverse !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+      }
+      .dossier-nav-row {
+        display: flex;
+        justify-content: flex-end;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .dossier-nav-row .btn {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 12px !important;
+      }
+      .dossier-mobile-cta {
+        position: sticky;
+        bottom: 0;
+        background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #ffffff 22%);
+        padding: 16px 0 calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+        margin-top: 4px !important;
+      }
+
+      /* Full-screen touch Cart Drawer */
+      .cart-drawer {
+        width: 100%;
+        height: 100dvh;
+        padding: 20px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+      }
+      #closeCartBtn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0 14px !important;
+      }
+
+      /* Fixed Mobile Quick-Action Bottom Bar */
+      .mobile-bottom-bar {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 80;
+        background: rgba(250, 248, 245, 0.96);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border-strong);
+        padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -8px 24px rgba(20, 18, 16, 0.08);
+        transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+      body.modal-open .mobile-bottom-bar {
+        transform: translateY(110%);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .mob-bar-btn {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: var(--fg-secondary);
+        font-family: var(--font-ui);
+        font-size: 0.68rem;
+        font-weight: 600;
+        min-height: 48px;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        text-decoration: none;
+        cursor: pointer;
+        position: relative;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+      .mob-bar-btn:active,
+      .mob-bar-btn.active {
+        color: var(--fg-primary);
+        background: rgba(180, 83, 9, 0.08);
+      }
+      .mob-bar-btn svg {
+        width: 19px;
+        height: 19px;
+      }
+      .mob-bar-badge {
+        position: absolute;
+        top: 4px;
+        right: calc(50% - 20px);
+        min-width: 17px;
+        height: 17px;
+        padding: 0 5px;
+        border-radius: 999px;
+        background: var(--accent-amber);
+        color: #ffffff;
+        font-family: var(--font-mono);
+        font-size: 0.64rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      footer {
+        padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    @media (max-width: 640px) {
+      /* Keep Hero Inspector compact and thumb-reachable on mobile */
+      .segmented-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .seg-btn {
+        min-height: 44px;
+        padding: 8px 6px;
+        font-size: 0.75rem;
+        line-height: 1.2;
+      }
+      .wood-swatches {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .swatch-btn {
+        min-height: 44px;
+        padding: 8px 6px;
+        font-size: 0.72rem;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 5px;
+      }
+
+      /* Single-row horizontally scrollable Collection Filter Bar */
+      .filter-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 16px;
+        padding-bottom: 6px;
+        margin: 0 -18px;
+        padding-left: 18px;
+        padding-right: 18px;
+        scrollbar-width: none;
+      }
+      .filter-tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .filter-tab {
+        flex-shrink: 0;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+      }
+
+      /* Mobile Card-Stack Table for Section 02 Viewing & Samples */
+      .latvia-free-band .table-wrap {
+        border: none;
+        background: transparent;
+        overflow: visible;
+      }
+      .latvia-free-band table,
+      .latvia-free-band tbody,
+      .latvia-free-band tr,
+      .latvia-free-band td {
+        display: block;
+        width: 100%;
+      }
+      .latvia-free-band thead {
+        display: none;
+      }
+      .latvia-free-band tbody {
+        display: grid;
+        gap: 12px;
+      }
+      .latvia-free-band tr {
+        background: #ffffff;
+        border: 1px solid var(--border-hairline);
+        border-radius: 14px;
+        padding: 14px 16px;
+        box-shadow: 0 4px 14px rgba(20, 18, 16, 0.03);
+      }
+      .latvia-free-band td {
+        padding: 7px 0;
+        border-bottom: 1px solid var(--border-hairline);
+        font-size: 0.86rem;
+      }
+      .latvia-free-band td:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .latvia-free-band td::before {
+        content: attr(data-label);
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--fg-muted);
+        margin-bottom: 3px;
+      }
+
+      /* Estimator actions full-width stack on phones */
+      .est-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+      .est-actions .btn {
+        width: 100%;
+      }
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
       }
     }
   </style>
@@ -2294,22 +2631,22 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Lot VII/IX · Pierīga Root-Crown (Scale S)</strong></td>
-                  <td>Silver Birch &amp; Oak Root Base<br /><span class="tabular">H 38 cm · Serial #MF-2026-07</span></td>
-                  <td><span class="free-tag">Complimentary 14-Day Home Viewing</span><br />Private placement + 3D spatial CAD file</td>
-                  <td>White-glove Riga / LV courier</td>
+                  <td data-label="Collector &amp; Trade Privilege"><strong>Lot VII/IX · Pierīga Root-Crown (Scale S)</strong></td>
+                  <td data-label="1-of-1 Piece / Sample Coffer">Silver Birch &amp; Oak Root Base<br /><span class="tabular">H 38 cm · Serial #MF-2026-07</span></td>
+                  <td data-label="Terms"><span class="free-tag">Complimentary 14-Day Home Viewing</span><br />Private placement + 3D spatial CAD file</td>
+                  <td data-label="Delivery">White-glove Riga / LV courier</td>
                 </tr>
                 <tr>
-                  <td><strong>Lot VIII/IX · Ķemeri Bog Root-Arch (Scale M)</strong></td>
-                  <td>2,800-Yr Bog Oak &amp; Birch Roots<br /><span class="tabular">H 54 cm · Serial #MF-2026-08</span></td>
-                  <td><span class="free-tag">Complimentary Architectural Loan</span><br />For private penthouses, estates &amp; galleries</td>
-                  <td>Master artisan installation (LV)</td>
+                  <td data-label="Collector &amp; Trade Privilege"><strong>Lot VIII/IX · Ķemeri Bog Root-Arch (Scale M)</strong></td>
+                  <td data-label="1-of-1 Piece / Sample Coffer">2,800-Yr Bog Oak &amp; Birch Roots<br /><span class="tabular">H 54 cm · Serial #MF-2026-08</span></td>
+                  <td data-label="Terms"><span class="free-tag">Complimentary Architectural Loan</span><br />For private penthouses, estates &amp; galleries</td>
+                  <td data-label="Delivery">Master artisan installation (LV)</td>
                 </tr>
                 <tr>
-                  <td><strong>Nordic &amp; Baltic Architect Coffer</strong></td>
-                  <td>Bog Oak, Curly Birch &amp; Spalted Ash<br /><span class="tabular">3 cured branch cuts + engraved brass seal</span></td>
-                  <td><span class="free-tag">€0 Timber &amp; CRI 98 Dimmer Coffer</span><br />Includes 2700K LED &amp; Edison filament warmth test</td>
-                  <td>DHL Express 48h (SE/DK/NO/FI/LV)</td>
+                  <td data-label="Collector &amp; Trade Privilege"><strong>Nordic &amp; Baltic Architect Coffer</strong></td>
+                  <td data-label="1-of-1 Piece / Sample Coffer">Bog Oak, Curly Birch &amp; Spalted Ash<br /><span class="tabular">3 cured branch cuts + engraved brass seal</span></td>
+                  <td data-label="Terms"><span class="free-tag">€0 Timber &amp; CRI 98 Dimmer Coffer</span><br />Includes 2700K LED &amp; Edison filament warmth test</td>
+                  <td data-label="Delivery">DHL Express 48h (SE/DK/NO/FI/LV)</td>
                 </tr>
               </tbody>
             </table>
@@ -2577,6 +2914,7 @@
   <!-- 1-of-1 Collector Provenance & Review Modal -->
   <div class="dossier-backdrop" id="dossierBackdrop" role="dialog" aria-modal="true" aria-labelledby="dossierTitle">
     <div class="dossier-modal">
+      <div class="dossier-sheet-handle" aria-hidden="true"></div>
       <div class="dossier-visual-col">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <span class="edition-one-badge" id="dossierLotBadge">EDITION 1 OF 1 · LOT III / IX PER ANNUM</span>
@@ -2596,7 +2934,7 @@
       </div>
 
       <div class="dossier-info-col">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div class="dossier-title-row" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
           <div>
             <span class="eyebrow" style="margin-bottom:6px;">1-of-1 Collector Provenance Review</span>
             <h3 id="dossierTitle" style="font-size:1.65rem;margin:0;">Vidzeme Mystery Canopy · III</h3>
@@ -2646,7 +2984,7 @@
           <span>• CE EN 60598-1</span>
         </div>
 
-        <div style="display:flex;gap:10px;margin-top:auto;padding-top:8px;">
+        <div class="dossier-mobile-cta" style="display:flex;gap:10px;margin-top:auto;padding-top:8px;">
           <button type="button" class="btn btn-amber" id="dossierAcquireBtn" style="flex:1;">Acquire This 1-of-1 Piece</button>
         </div>
       </div>
@@ -2699,6 +3037,26 @@
     </div>
   </aside>
 
+  <nav class="mobile-bottom-bar" id="mobileBottomBar" aria-label="Mobile quick navigation">
+    <a class="mob-bar-btn" href="#collection">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Vault (9)</span>
+    </a>
+    <a class="mob-bar-btn" href="#free-table-models">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      <span>Samples</span>
+    </a>
+    <a class="mob-bar-btn" href="#trade-spec">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+      <span>Trade</span>
+    </a>
+    <button type="button" class="mob-bar-btn" id="mobBarCartBtn" aria-label="Open collector acquisition portfolio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span>Portfolio</span>
+      <span class="mob-bar-badge tabular" id="mobCartCount">0</span>
+    </button>
+  </nav>
+
   <footer>
     <div class="container footer-inner">
       <div>
@@ -2721,7 +3079,8 @@
       const burgerBtn = document.getElementById("burgerBtn");
       const mobileMenu = document.getElementById("mobileMenu");
       if (burgerBtn && mobileMenu) {
-        burgerBtn.addEventListener("click", () => {
+        burgerBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
           const isOpen = mobileMenu.classList.toggle("open");
           burgerBtn.setAttribute("aria-expanded", String(isOpen));
         });
@@ -2730,6 +3089,12 @@
             mobileMenu.classList.remove("open");
             burgerBtn.setAttribute("aria-expanded", "false");
           });
+        });
+        document.addEventListener("click", (e) => {
+          if (mobileMenu.classList.contains("open") && !mobileMenu.contains(e.target) && !burgerBtn.contains(e.target)) {
+            mobileMenu.classList.remove("open");
+            burgerBtn.setAttribute("aria-expanded", "false");
+          }
         });
       }
 
@@ -3042,6 +3407,23 @@
       dossierPhotoStage.addEventListener("click", toggleDossierZoom);
       document.getElementById("toggleZoomBtn").addEventListener("click", toggleDossierZoom);
 
+      // Mobile touch swipe left/right on Dossier photo to browse 1-of-1 lots
+      let swipeStartX = 0;
+      let swipeStartY = 0;
+      dossierPhotoStage.addEventListener("touchstart", (e) => {
+        if (!e.touches || !e.touches.length) return;
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+      }, { passive: true });
+      dossierPhotoStage.addEventListener("touchend", (e) => {
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - swipeStartX;
+        const dy = e.changedTouches[0].clientY - swipeStartY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          stepDossier(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+
       // Catalog Filter Pills
       document.querySelectorAll("[data-filter]").forEach((pill) => {
         pill.addEventListener("click", () => {
@@ -3113,6 +3495,8 @@
 
       function renderCart() {
         cartCount.textContent = String(cart.length);
+        const mobCartCount = document.getElementById("mobCartCount");
+        if (mobCartCount) mobCartCount.textContent = String(cart.length);
         const openBtn = document.getElementById("openCartBtn");
         if (openBtn) {
           openBtn.classList.remove("pop");
@@ -3154,6 +3538,8 @@
       }
 
       document.getElementById("openCartBtn").addEventListener("click", openCart);
+      const mobBarCartBtn = document.getElementById("mobBarCartBtn");
+      if (mobBarCartBtn) mobBarCartBtn.addEventListener("click", openCart);
       document.getElementById("closeCartBtn").addEventListener("click", closeCart);
       cartBackdrop.addEventListener("click", closeCart);
 
@@ -3161,6 +3547,10 @@
         if (e.key === "Escape") {
           if (dossierBackdrop.classList.contains("open")) closeDossier();
           if (cartDrawer.classList.contains("open")) closeCart();
+          if (mobileMenu && mobileMenu.classList.contains("open")) {
+            mobileMenu.classList.remove("open");
+            if (burgerBtn) burgerBtn.setAttribute("aria-expanded", "false");
+          }
         } else if (dossierBackdrop.classList.contains("open")) {
           if (e.key === "ArrowLeft") stepDossier(-1);
           if (e.key === "ArrowRight") stepDossier(1);

@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2b1306" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Sundun · KŪDRA &amp; BĒRZS Admin Panel</title>
   <script>if(!location.pathname.endsWith("/")&&!location.pathname.endsWith(".html"))location.replace(location.pathname+"/"+location.search+location.hash);</script>
@@ -579,6 +580,109 @@
     .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .form-3col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
+    /* ── Mobile Search Bar, Bottom Nav & In-App Quick Modal ────── */
+    button, a, input, select, textarea, label {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pass-wrap input {
+      padding-right: 48px;
+    }
+    .pass-toggle {
+      position: absolute;
+      right: 4px;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 6px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    .mobile-only { display: none !important; }
+    .mob-search-bar {
+      display: none;
+      padding: 10px 14px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+      align-items: center;
+    }
+    .mob-search-bar.open { display: flex; }
+    .mob-search-bar input {
+      flex: 1;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background: var(--surface-soft);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    /* Reusable In-App Form Modal (replaces native browser prompts) */
+    .qmodal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 14, 8, 0.56);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 95;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .qmodal-backdrop.open { display: flex; }
+    .qmodal-card {
+      width: min(460px, 100%);
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      padding: 20px;
+    }
+    .qmodal-handle {
+      display: none;
+    }
+    .qmodal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .qmodal-head h3 { margin: 0; font-size: 1.05rem; }
+    .qmodal-foot {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
     .sb-overlay {
       display: none;
       position: fixed;
@@ -593,18 +697,253 @@
       .two-col, .studio-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 820px) {
+      .mobile-only { display: inline-flex !important; }
+      .desktop-label { display: none; }
+
+      .login-shell {
+        min-height: 100dvh;
+        padding: 16px;
+      }
+      .login-card {
+        padding: 24px 20px;
+      }
+      .field input, .field select, .field textarea,
+      table select {
+        font-size: 16px !important;
+        min-height: 44px;
+      }
+      .btn, .sb-link {
+        min-height: 44px;
+      }
+      .btn-sm {
+        min-height: 40px;
+        padding: 7px 12px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
       .sidebar {
         position: fixed;
         inset: 0 auto 0 0;
         transform: translateX(-100%);
-        width: 256px !important;
+        width: 272px !important;
+        max-width: 84vw;
+        height: 100dvh;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
       }
       .sidebar.mobile-open { transform: translateX(0); }
       .sb-overlay.open { display: block; }
-      .cards-grid { grid-template-columns: 1fr; }
-      .form-2col, .form-3col, .studio-checks, .gen-grid { grid-template-columns: 1fr; }
+
+      .topbar {
+        height: 58px;
+        padding: 0 12px;
+        gap: 8px;
+      }
+      .topbar-left {
+        gap: 8px;
+        flex: 1;
+        min-width: 0;
+      }
+      .topbar-title {
+        font-size: 0.94rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
       .topbar-search { display: none; }
-      .workspace { padding: 18px 14px 44px; }
+      .topbar-actions { gap: 6px; flex-shrink: 0; }
+
+      .workspace {
+        padding: 16px 14px calc(92px + env(safe-area-inset-bottom, 0px));
+      }
+      .page-head {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .page-head h2 { font-size: 1.24rem; }
+      .page-head p { font-size: 0.82rem; }
+      .page-head > div:last-child {
+        display: grid !important;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .page-head > .btn { width: 100%; }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .kpi-card { padding: 13px 12px; }
+      .kpi-val { font-size: 1.32rem; }
+      .kpi-sub { font-size: 0.72rem; }
+
+      .panel { padding: 14px; margin-bottom: 14px; }
+      .cards-grid { grid-template-columns: 1fr; gap: 12px; }
+      .form-2col, .form-3col, .gen-grid { grid-template-columns: 1fr; }
+      .studio-checks { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .check-chip { min-height: 44px; font-size: 0.76rem; }
+
+      /* Mobile Card-Stack Tables (all Sundun tables except roles matrix) */
+      .table-wrap { overflow-x: visible; }
+      .table-wrap table:not(.roles-matrix-table),
+      .table-wrap table:not(.roles-matrix-table) tbody,
+      .table-wrap table:not(.roles-matrix-table) tr,
+      .table-wrap table:not(.roles-matrix-table) td {
+        display: block;
+        width: 100%;
+      }
+      .table-wrap table:not(.roles-matrix-table) thead {
+        display: none;
+      }
+      .table-wrap table:not(.roles-matrix-table) tbody {
+        display: grid;
+        gap: 10px;
+      }
+      .table-wrap table:not(.roles-matrix-table) tr {
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px 12px;
+      }
+      .table-wrap table:not(.roles-matrix-table) td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 7px 0;
+        border-bottom: 1px solid rgba(212, 201, 186, 0.55);
+        text-align: right;
+        font-size: 0.84rem;
+        max-width: none !important;
+      }
+      .table-wrap table:not(.roles-matrix-table) td:last-child {
+        border-bottom: none;
+        padding-bottom: 2px;
+      }
+      .table-wrap table:not(.roles-matrix-table) td::before {
+        content: attr(data-label);
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        text-align: left;
+        flex-shrink: 0;
+      }
+      .table-wrap table:not(.roles-matrix-table) td > .td-val {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        text-align: right;
+        min-width: 0;
+        word-break: break-word;
+      }
+
+      /* Roles matrix stays horizontally scrollable with sticky first column */
+      .roles-matrix-wrap {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      .roles-matrix-table th:first-child,
+      .roles-matrix-table td:first-child {
+        position: sticky;
+        left: 0;
+        background: #ffffff;
+        z-index: 2;
+        box-shadow: 2px 0 6px rgba(0, 0, 0, 0.05);
+      }
+
+      /* Bottom-sheet quick modal on mobile */
+      .qmodal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .qmodal-card {
+        width: 100%;
+        border-radius: 20px 20px 0 0;
+        padding: 12px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+      }
+      .qmodal-handle {
+        display: block;
+        width: 40px;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--border-strong);
+        margin: 0 auto 12px;
+      }
+      .qmodal-foot {
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+      }
+
+      /* Persistent Sundun Mobile Bottom Tab Bar */
+      .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 2px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 32;
+        background: rgba(43, 19, 6, 0.97);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid rgba(245, 158, 11, 0.28);
+        padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+      }
+      .mb-tab {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: rgba(253, 230, 138, 0.72);
+        font-family: var(--font-sans);
+        font-size: 0.65rem;
+        font-weight: 600;
+        min-height: 48px;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        cursor: pointer;
+        position: relative;
+        transition: background 0.14s ease, color 0.14s ease;
+      }
+      .mb-tab svg { width: 18px; height: 18px; }
+      .mb-tab.active {
+        background: rgba(180, 83, 9, 0.55);
+        color: #ffffff;
+      }
+      .mb-tab.mb-ai {
+        color: #fcd34d;
+      }
+      .mb-tab.mb-ai.active {
+        background: linear-gradient(180deg, #b45309, #92400e);
+        color: #ffffff;
+      }
+      .mb-badge {
+        position: absolute;
+        top: 3px;
+        right: calc(50% - 19px);
+        min-width: 17px;
+        height: 17px;
+        padding: 0 5px;
+        border-radius: 999px;
+        background: #d97706;
+        color: #ffffff;
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
     }
   </style>
 </head>
@@ -637,7 +976,10 @@
         </div>
         <div class="field">
           <label for="loginPass">Password</label>
-          <input id="loginPass" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+          <div class="pass-wrap">
+            <input id="loginPass" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+            <button type="button" class="pass-toggle" id="togglePassVisBtn" aria-label="Show password">SHOW</button>
+          </div>
         </div>
         <button id="loginSubmitBtn" type="submit" class="btn btn-amber" style="width:100%;padding:11px;">Sign In</button>
       </form>
@@ -694,12 +1036,62 @@
           <input type="search" id="globalSearch" class="topbar-search" placeholder="Search items, orders, clients..." />
         </div>
         <div class="topbar-actions">
-          <button type="button" class="btn btn-amber btn-sm" id="quickAiBtn">+ New Item &amp; AI Photo</button>
-          <a href="../index.html" target="_blank" rel="noopener" class="btn btn-sm">Open Landing Page ↗</a>
+          <button type="button" class="btn btn-sm mobile-only" id="mobileSearchToggleBtn" aria-label="Search admin" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </button>
+          <button type="button" class="btn btn-amber btn-sm" id="quickAiBtn">+ <span class="desktop-label">New Item &amp; </span>AI Photo</button>
+          <a href="../index.html" target="_blank" rel="noopener" class="btn btn-sm" aria-label="Open Landing Page"><span class="desktop-label">Open Landing Page </span>↗</a>
         </div>
       </header>
 
+      <div id="mobileSearchBar" class="mob-search-bar" role="search">
+        <input type="search" id="mobileGlobalSearch" placeholder="Search items, orders, stock, clients..." />
+        <button type="button" class="btn btn-sm" id="mobileSearchClearBtn">Clear</button>
+      </div>
+
       <main id="workspace" class="workspace"></main>
+    </div>
+
+    <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Sundun Mobile Navigation">
+      <button type="button" class="mb-tab active" data-mb-nav="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="mb-tab" data-mb-nav="orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+        <span>Orders</span>
+        <span id="mobOrdersBadge" class="mb-badge tabular hidden">0</span>
+      </button>
+      <button type="button" class="mb-tab" data-mb-nav="items">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+        <span>Items</span>
+      </button>
+      <button type="button" class="mb-tab mb-ai" data-mb-nav="ai-studio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+        <span>AI Studio</span>
+      </button>
+      <button type="button" class="mb-tab" id="mobMoreMenuBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <span>All 16</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Reusable In-App Mobile Sheet Modal (Replaces Browser prompt()) -->
+  <div id="quickModalBackdrop" class="qmodal-backdrop" role="dialog" aria-modal="true" aria-labelledby="quickModalTitle">
+    <div class="qmodal-card">
+      <div class="qmodal-handle" aria-hidden="true"></div>
+      <div class="qmodal-head">
+        <h3 id="quickModalTitle">Add Record</h3>
+        <button type="button" class="btn btn-sm" id="quickModalCloseBtn" aria-label="Close modal">Close</button>
+      </div>
+      <form id="quickModalForm">
+        <div id="quickModalFields"></div>
+        <div class="qmodal-foot">
+          <button type="button" class="btn" id="quickModalCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-amber" id="quickModalSubmitBtn">Save</button>
+        </div>
+      </form>
     </div>
   </div>
 

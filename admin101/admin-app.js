@@ -403,6 +403,78 @@
         $("sbOverlay").classList.remove("open");
       });
     });
+
+    syncMobileBottomNav();
+  }
+
+  function syncMobileBottomNav() {
+    const bar = $("mobileBottomNav");
+    if (!bar) return;
+    const primaryTabs = ["dashboard", "orders", "items", "ai-studio"];
+    bar.querySelectorAll("[data-mb-nav]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.mbNav === state.page);
+    });
+    const moreBtn = $("mobMoreMenuBtn");
+    if (moreBtn) {
+      moreBtn.classList.toggle("active", !primaryTabs.includes(state.page));
+    }
+    const badge = $("mobOrdersBadge");
+    if (badge) {
+      const openCount = state.orders.filter((o) => o.status !== "Delivered").length;
+      badge.textContent = String(openCount);
+      badge.classList.toggle("hidden", openCount === 0);
+    }
+  }
+
+  function enhanceResponsiveTables(root) {
+    if (!root) return;
+    root.querySelectorAll(".table-wrap table").forEach((tbl) => {
+      if (tbl.classList.contains("roles-matrix-table")) return;
+      const headers = Array.from(tbl.querySelectorAll("thead th")).map((th) => th.textContent.trim());
+      if (!headers.length) return;
+      tbl.querySelectorAll("tbody tr").forEach((tr) => {
+        Array.from(tr.children).forEach((td, i) => {
+          if (td.tagName === "TD" && headers[i]) {
+            if (!td.hasAttribute("data-label")) td.setAttribute("data-label", headers[i]);
+            if (!td.querySelector(":scope > .td-val")) {
+              const wrap = document.createElement("div");
+              wrap.className = "td-val";
+              while (td.firstChild) wrap.appendChild(td.firstChild);
+              td.appendChild(wrap);
+            }
+          }
+        });
+      });
+    });
+  }
+
+  let activeQuickModalSubmit = null;
+  function closeQuickFormModal() {
+    $("quickModalBackdrop")?.classList.remove("open");
+    activeQuickModalSubmit = null;
+  }
+
+  function openQuickFormModal({ title, submitLabel = "Save", fields = [], onSubmit }) {
+    const backdrop = $("quickModalBackdrop");
+    const fieldsHost = $("quickModalFields");
+    if (!backdrop || !fieldsHost) return;
+    $("quickModalTitle").textContent = title || "Add Record";
+    $("quickModalSubmitBtn").textContent = submitLabel;
+    fieldsHost.innerHTML = fields.map((f) => {
+      const id = "qm_" + f.name;
+      if (f.type === "select") {
+        return `<div class="field"><label for="${id}">${esc(f.label)}</label><select id="${id}" name="${esc(f.name)}">${(f.options || []).map((opt) => {
+          const val = typeof opt === "object" ? opt.value : opt;
+          const lbl = typeof opt === "object" ? opt.label : opt;
+          return `<option value="${esc(val)}" ${String(val) === String(f.value ?? "") ? "selected" : ""}>${esc(lbl)}</option>`;
+        }).join("")}</select></div>`;
+      }
+      return `<div class="field"><label for="${id}">${esc(f.label)}</label><input id="${id}" name="${esc(f.name)}" type="${esc(f.type || "text")}" value="${esc(f.value ?? "")}" placeholder="${esc(f.placeholder || "")}" ${f.required ? "required" : ""} /></div>`;
+    }).join("");
+    activeQuickModalSubmit = onSubmit;
+    backdrop.classList.add("open");
+    const firstInput = fieldsHost.querySelector("input, select");
+    if (firstInput) setTimeout(() => firstInput.focus(), 60);
   }
 
   function navigate(pageId) {
@@ -413,6 +485,7 @@
     $("topbarTitle").textContent = meta ? meta.label : "Dashboard";
     renderSidebar();
     renderPage();
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   function renderAll() {
@@ -788,7 +861,12 @@
   function renderPage() {
     const ws = $("workspace");
     const q = state.search.trim().toLowerCase();
+    renderPageInner(ws, q);
+    enhanceResponsiveTables(ws);
+    syncMobileBottomNav();
+  }
 
+  function renderPageInner(ws, q) {
     if (state.page === "dashboard") {
       const totalValue = state.pieces.reduce((s, p) => s + (Number(p.price) || 0), 0);
       const avgPrice = state.pieces.length ? Math.round(totalValue / state.pieces.length) : 0;
@@ -1249,7 +1327,7 @@
             <table>
               <thead><tr><th>Order Ref</th><th>Client</th><th>Country / Tier</th><th>Piece</th><th>Allocation</th><th>Status</th><th>Date</th></tr></thead>
               <tbody>
-                ${rows.map((o, idx) => `
+                ${rows.map((o) => `
                   <tr>
                     <td class="tabular"><strong>${esc(o.id)}</strong></td>
                     <td>${esc(o.client)}<div style="font-size:0.74rem;color:var(--muted);">${esc(o.email)}</div></td>
@@ -1257,7 +1335,7 @@
                     <td>${esc(o.item)}</td>
                     <td class="tabular"><strong>${eur(o.total)}</strong></td>
                     <td>
-                      <select data-ord-st="${idx}" style="padding:5px 8px;border:1px solid var(--border);border-radius:6px;font-size:0.78rem;">
+                      <select data-ord-id="${esc(o.id)}" style="padding:5px 8px;border:1px solid var(--border);border-radius:6px;font-size:0.78rem;">
                         ${["48h Hold", "Quoted", "In Production", "Crated", "Delivered"].map((st) => `<option ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
                       </select>
                     </td>
@@ -1267,30 +1345,42 @@
             </table>
           </div>
         </div>`;
-      ws.querySelectorAll("[data-ord-st]").forEach((sel) =>
+      ws.querySelectorAll("[data-ord-id]").forEach((sel) =>
         sel.addEventListener("change", () => {
-          state.orders[Number(sel.dataset.ordSt)].status = sel.value;
+          const target = state.orders.find((x) => x.id === sel.dataset.ordId);
+          if (target) target.status = sel.value;
           saveStore(STORAGE.orders, state.orders);
           renderSidebar();
         })
       );
       $("newOrderBtn")?.addEventListener("click", () => {
-        const client = prompt("Client or studio name:");
-        if (!client) return;
-        const item = state.pieces[0]?.name || "Gauja Ravine Arch · II";
-        state.orders.unshift({
-          id: "KB-HOLD-2026-" + Math.floor(1000 + Math.random() * 9000),
-          client,
-          email: "client@studio.eu",
-          country: "Sweden",
-          tier: "Nordic Architect (-20%)",
-          item,
-          total: 1960,
-          status: "Quoted",
-          date: new Date().toISOString().slice(0, 10)
+        openQuickFormModal({
+          title: "Add Manual Collector / Trade Order",
+          submitLabel: "Create Order",
+          fields: [
+            { name: "client", label: "Client or Studio Name", placeholder: "e.g. Studio Nord Stockholm", required: true },
+            { name: "email", label: "Client Email", type: "email", placeholder: "spec@studionord.se" },
+            { name: "country", label: "Country", type: "select", value: "Sweden", options: ["Latvia", "Sweden", "Denmark", "Norway", "Finland", "Other EU"] },
+            { name: "tier", label: "Pricing Tier", type: "select", value: "Nordic Architect (-20%)", options: ["Private Collector", "Nordic Architect (-20%)", "Gallery / Hospitality (-25%)"] },
+            { name: "item", label: "1-of-1 Piece", type: "select", value: state.pieces[0]?.name || "Gauja Ravine Arch · II", options: state.pieces.map((p) => p.name) },
+            { name: "total", label: "Total Allocation (EUR)", type: "number", value: 1960, required: true }
+          ],
+          onSubmit(vals) {
+            state.orders.unshift({
+              id: "KB-HOLD-2026-" + Math.floor(1000 + Math.random() * 9000),
+              client: vals.client.trim(),
+              email: (vals.email || "client@studio.eu").trim(),
+              country: vals.country || "Sweden",
+              tier: vals.tier || "Nordic Architect (-20%)",
+              item: vals.item || (state.pieces[0]?.name || "Gauja Ravine Arch · II"),
+              total: Number(vals.total) || 1960,
+              status: "Quoted",
+              date: new Date().toISOString().slice(0, 10)
+            });
+            saveStore(STORAGE.orders, state.orders);
+            renderAll();
+          }
         });
-        saveStore(STORAGE.orders, state.orders);
-        renderAll();
       });
       return;
     }
@@ -1305,7 +1395,7 @@
         <div class="panel"><div class="table-wrap"><table>
           <thead><tr><th>SKU</th><th>Material / Component</th><th>Category</th><th>In Stock</th><th>Unit Cost</th><th>Health</th><th>Adjust</th></tr></thead>
           <tbody>
-            ${rows.map((it, idx) => `
+            ${rows.map((it) => `
               <tr>
                 <td class="tabular"><code>${esc(it.sku)}</code></td>
                 <td><strong>${esc(it.name)}</strong></td>
@@ -1314,26 +1404,46 @@
                 <td class="tabular">${eur(it.cost)}</td>
                 <td><span class="badge ${it.qty <= it.min ? "badge-danger" : "badge-ok"}">${it.qty <= it.min ? "Low Stock" : "Healthy"}</span></td>
                 <td>
-                  <button type="button" class="btn btn-sm" data-inv-d="${idx}:-1">−</button>
-                  <button type="button" class="btn btn-sm" data-inv-d="${idx}:1">+</button>
+                  <div style="display:inline-flex;gap:6px;">
+                    <button type="button" class="btn btn-sm" data-inv-sku="${esc(it.sku)}" data-inv-delta="-1" aria-label="Decrease stock">−</button>
+                    <button type="button" class="btn btn-sm" data-inv-sku="${esc(it.sku)}" data-inv-delta="1" aria-label="Increase stock">+</button>
+                  </div>
                 </td>
               </tr>`).join("")}
           </tbody>
         </table></div></div>`;
-      ws.querySelectorAll("[data-inv-d]").forEach((b) =>
+      ws.querySelectorAll("[data-inv-sku]").forEach((b) =>
         b.addEventListener("click", () => {
-          const [i, d] = b.dataset.invD.split(":").map(Number);
-          state.inventory[i].qty = Math.max(0, state.inventory[i].qty + d);
+          const item = state.inventory.find((x) => x.sku === b.dataset.invSku);
+          if (item) item.qty = Math.max(0, item.qty + Number(b.dataset.invDelta));
           saveStore(STORAGE.inventory, state.inventory);
           renderPage();
         })
       );
       $("addInvBtn")?.addEventListener("click", () => {
-        const name = prompt("Material or component name:");
-        if (!name) return;
-        state.inventory.push({ sku: "MAT-" + Math.floor(100 + Math.random() * 900), name, category: "Timber", qty: 5, unit: "pcs", min: 2, cost: 80 });
-        saveStore(STORAGE.inventory, state.inventory);
-        renderPage();
+        openQuickFormModal({
+          title: "Add Timber or Electrical Stock",
+          submitLabel: "Add Stock",
+          fields: [
+            { name: "name", label: "Material / Component Name", placeholder: "e.g. Cured Vidzeme Bog Oak Limb", required: true },
+            { name: "category", label: "Category", type: "select", value: "Timber", options: ["Timber", "Electrical", "Hardware", "Packaging"] },
+            { name: "qty", label: "Initial Quantity", type: "number", value: 5, required: true },
+            { name: "cost", label: "Unit Cost (EUR)", type: "number", value: 80, required: true }
+          ],
+          onSubmit(vals) {
+            state.inventory.push({
+              sku: "MAT-" + Math.floor(100 + Math.random() * 900),
+              name: vals.name.trim(),
+              category: vals.category || "Timber",
+              qty: Math.max(0, Number(vals.qty) || 1),
+              unit: "pcs",
+              min: 2,
+              cost: Math.max(0, Number(vals.cost) || 0)
+            });
+            saveStore(STORAGE.inventory, state.inventory);
+            renderPage();
+          }
+        });
       });
       return;
     }
@@ -1390,21 +1500,32 @@
         })
       );
       $("addInvDocBtn")?.addEventListener("click", () => {
-        const client = prompt("Client name:");
-        const total = Number(prompt("Total amount in EUR:", "2450"));
-        if (!client || !total) return;
-        state.invoices.unshift({
-          no: "INV-2026-0" + (20 + state.invoices.length),
-          client,
-          country: "Sweden",
-          net: total,
-          vat: 0,
-          total,
-          status: "Draft",
-          date: new Date().toISOString().slice(0, 10)
+        openQuickFormModal({
+          title: "Create Collector or Nordic Trade Invoice",
+          submitLabel: "Create Invoice",
+          fields: [
+            { name: "client", label: "Client / Studio Name", placeholder: "e.g. Snøhetta Interiors", required: true },
+            { name: "country", label: "Country", type: "select", value: "Sweden", options: ["Latvia", "Sweden", "Denmark", "Norway", "Finland", "Other EU"] },
+            { name: "total", label: "Net Amount (EUR)", type: "number", value: 2450, required: true }
+          ],
+          onSubmit(vals) {
+            const net = Math.max(0, Number(vals.total) || 0);
+            const isLv = vals.country === "Latvia";
+            const vat = isLv ? Math.round(net * 0.21) : 0;
+            state.invoices.unshift({
+              no: "INV-2026-0" + (20 + state.invoices.length),
+              client: vals.client.trim(),
+              country: vals.country || "Sweden",
+              net,
+              vat,
+              total: net + vat,
+              status: "Draft",
+              date: new Date().toISOString().slice(0, 10)
+            });
+            saveStore(STORAGE.invoices, state.invoices);
+            renderAll();
+          }
         });
-        saveStore(STORAGE.invoices, state.invoices);
-        renderAll();
       });
       return;
     }
@@ -1487,12 +1608,28 @@
           </tbody>
         </table></div></div>`;
       $("addClientBtn")?.addEventListener("click", () => {
-        const name = prompt("Client or architect studio name:");
-        const email = prompt("Email:");
-        if (!name) return;
-        state.clients.unshift({ name, email: email || "studio@nordic.eu", country: "Sweden", tier: "Architect (-20%)", spend: 0, notes: "Added via Sundun Admin" });
-        saveStore(STORAGE.clients, state.clients);
-        renderPage();
+        openQuickFormModal({
+          title: "Add Collector or Nordic Trade Studio",
+          submitLabel: "Add Client",
+          fields: [
+            { name: "name", label: "Client or Architect Studio", placeholder: "e.g. Norm Architects", required: true },
+            { name: "email", label: "Email", type: "email", placeholder: "spec@norm.dk" },
+            { name: "country", label: "Country", type: "select", value: "Sweden", options: ["Latvia", "Sweden", "Denmark", "Norway", "Finland", "Other EU"] },
+            { name: "tier", label: "Tier", type: "select", value: "Architect (-20%)", options: ["Private Collector", "Architect (-20%)", "Gallery / Hospitality (-25%)"] }
+          ],
+          onSubmit(vals) {
+            state.clients.unshift({
+              name: vals.name.trim(),
+              email: (vals.email || "studio@nordic.eu").trim(),
+              country: vals.country || "Sweden",
+              tier: vals.tier || "Architect (-20%)",
+              spend: 0,
+              notes: "Added via Sundun Admin"
+            });
+            saveStore(STORAGE.clients, state.clients);
+            renderPage();
+          }
+        });
       });
       return;
     }
@@ -1526,13 +1663,27 @@
         })
       );
       $("addPoBtn")?.addEventListener("click", () => {
-        const supplier = prompt("Supplier name:");
-        const item = prompt("Items ordered:");
-        const amount = Number(prompt("Cost (EUR):", "450"));
-        if (!supplier || !item) return;
-        state.purchases.unshift({ po: "PO-2026-0" + (44 + state.purchases.length), supplier, item, amount: amount || 0, status: "Ordered", date: new Date().toISOString().slice(0, 10) });
-        saveStore(STORAGE.purchases, state.purchases);
-        renderAll();
+        openQuickFormModal({
+          title: "New Atelier Purchase Order",
+          submitLabel: "Create PO",
+          fields: [
+            { name: "supplier", label: "Supplier Name", placeholder: "e.g. Vidzeme Forestry Collective", required: true },
+            { name: "item", label: "Materials / Components", placeholder: "e.g. Kiln-cured bog oak & brass sleeves", required: true },
+            { name: "amount", label: "Cost (EUR)", type: "number", value: 450, required: true }
+          ],
+          onSubmit(vals) {
+            state.purchases.unshift({
+              po: "PO-2026-0" + (44 + state.purchases.length),
+              supplier: vals.supplier.trim(),
+              item: vals.item.trim(),
+              amount: Math.max(0, Number(vals.amount) || 0),
+              status: "Ordered",
+              date: new Date().toISOString().slice(0, 10)
+            });
+            saveStore(STORAGE.purchases, state.purchases);
+            renderAll();
+          }
+        });
       });
       return;
     }
@@ -1565,11 +1716,27 @@
         })
       );
       $("addPostBtn")?.addEventListener("click", () => {
-        const title = prompt("Article title:");
-        if (!title) return;
-        state.blog.unshift({ id: "post-" + Date.now(), title, slug: title.toLowerCase().replace(/[^a-z0-9]+/g, "-"), status: "Draft", date: new Date().toISOString().slice(0, 10), excerpt: "Drafted in Sundun Admin Panel." });
-        saveStore(STORAGE.blog, state.blog);
-        renderPage();
+        openQuickFormModal({
+          title: "New Provenance Journal Article",
+          submitLabel: "Create Draft",
+          fields: [
+            { name: "title", label: "Article Title", placeholder: "e.g. Curing 3,200-Year Bog Oak for Dry Nordic Winters", required: true },
+            { name: "excerpt", label: "Short Summary", placeholder: "Behind the 18-month kiln protocol in Vidzeme..." }
+          ],
+          onSubmit(vals) {
+            const title = vals.title.trim();
+            state.blog.unshift({
+              id: "post-" + Date.now(),
+              title,
+              slug: title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+              status: "Draft",
+              date: new Date().toISOString().slice(0, 10),
+              excerpt: (vals.excerpt || "Drafted in Sundun Admin Panel.").trim()
+            });
+            saveStore(STORAGE.blog, state.blog);
+            renderPage();
+          }
+        });
       });
       return;
     }
@@ -1653,7 +1820,7 @@
       const keys = ["orders", "inventory", "invoices", "viewings", "items", "aiStudio", "clients", "roles"];
       ws.innerHTML = `
         <div class="page-head"><div><h2>Roles &amp; Access Matrix</h2><p>Configure Sundun page-level permissions for atelier staff and Nordic sales partners.</p></div></div>
-        <div class="panel"><div class="table-wrap"><table>
+        <div class="panel"><div class="table-wrap roles-matrix-wrap"><table class="roles-matrix-table">
           <thead><tr><th>Role</th><th>Users</th>${keys.map((k) => `<th>${k}</th>`).join("")}</tr></thead>
           <tbody>
             ${state.roles.map((r, rIdx) => `
@@ -1779,7 +1946,84 @@
 
   $("globalSearch").addEventListener("input", (e) => {
     state.search = e.target.value || "";
+    const mobIn = $("mobileGlobalSearch");
+    if (mobIn && mobIn.value !== state.search) mobIn.value = state.search;
     renderPage();
+  });
+
+  // Mobile Password Visibility Toggle
+  $("togglePassVisBtn")?.addEventListener("click", () => {
+    const inp = $("loginPass");
+    if (!inp) return;
+    const showing = inp.type === "text";
+    inp.type = showing ? "password" : "text";
+    $("togglePassVisBtn").textContent = showing ? "SHOW" : "HIDE";
+    $("togglePassVisBtn").setAttribute("aria-label", showing ? "Show password" : "Hide password");
+  });
+
+  // Mobile Expandable Search Bar
+  $("mobileSearchToggleBtn")?.addEventListener("click", () => {
+    const bar = $("mobileSearchBar");
+    if (!bar) return;
+    const isOpen = bar.classList.toggle("open");
+    $("mobileSearchToggleBtn").setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) $("mobileGlobalSearch")?.focus();
+  });
+  $("mobileGlobalSearch")?.addEventListener("input", (e) => {
+    state.search = e.target.value || "";
+    if ($("globalSearch") && $("globalSearch").value !== state.search) $("globalSearch").value = state.search;
+    renderPage();
+  });
+  $("mobileSearchClearBtn")?.addEventListener("click", () => {
+    state.search = "";
+    if ($("globalSearch")) $("globalSearch").value = "";
+    if ($("mobileGlobalSearch")) $("mobileGlobalSearch").value = "";
+    $("mobileSearchBar")?.classList.remove("open");
+    $("mobileSearchToggleBtn")?.setAttribute("aria-expanded", "false");
+    renderPage();
+  });
+
+  // Mobile Persistent Bottom Navigation Bar
+  $("mobileBottomNav")?.querySelectorAll("[data-mb-nav]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.mbNav;
+      if (target === "ai-studio" && state.page !== "ai-studio") {
+        resetStudioForNew();
+      }
+      navigate(target);
+      $("sidebar").classList.remove("mobile-open");
+      $("sbOverlay").classList.remove("open");
+    });
+  });
+  $("mobMoreMenuBtn")?.addEventListener("click", () => {
+    $("sidebar").classList.toggle("mobile-open");
+    $("sbOverlay").classList.toggle("open");
+  });
+
+  // Reusable In-App Quick Form Modal
+  $("quickModalCloseBtn")?.addEventListener("click", closeQuickFormModal);
+  $("quickModalCancelBtn")?.addEventListener("click", closeQuickFormModal);
+  $("quickModalBackdrop")?.addEventListener("click", (e) => {
+    if (e.target === $("quickModalBackdrop")) closeQuickFormModal();
+  });
+  $("quickModalForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const vals = {};
+    fd.forEach((v, k) => { vals[k] = String(v); });
+    const fn = activeQuickModalSubmit;
+    closeQuickFormModal();
+    if (typeof fn === "function") fn(vals);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if ($("quickModalBackdrop")?.classList.contains("open")) closeQuickFormModal();
+      if ($("sidebar")?.classList.contains("mobile-open")) {
+        $("sidebar").classList.remove("mobile-open");
+        $("sbOverlay").classList.remove("open");
+      }
+    }
   });
 
   // Auto-restore active session
