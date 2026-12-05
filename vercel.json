@@ -1,4 +1,15 @@
 {
   "name": "kudra-berzs-latvia-lamps",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "functions": {
+    "api/generate-lamp.js": {
+      "maxDuration": 60
+    },
+    "api/generate-copy.js": {
+      "maxDuration": 30
+    },
+    "api/catalog.js": {
+      "maxDuration": 60
+    }
+  }
 }

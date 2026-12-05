@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KŪDRA &amp; BĒRZS — Atelier Studio &amp; AI Lamp Pipeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --surface-soft: #f2eee7;
+      --ink: #171614;
+      --muted: #686259;
+      --border: #e5dfd5;
+      --amber: #a86b28;
+      --amber-soft: #f6ecde;
+      --ok: #1f7a4c;
+      --warn: #b45309;
+      --danger: #b42318;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(248, 246, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--ink); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .btn-primary:hover:not(:disabled) { background: #2c2925; }
+    .btn-amber {
+      background: var(--amber);
+      color: #fff;
+      border-color: var(--amber);
+    }
+    .btn-amber:hover:not(:disabled) { background: #8f581e; border-color: #8f581e; }
+    .btn-danger {
+      color: var(--danger);
+      border-color: #f3c6c3;
+      background: #fff8f7;
+    }
+    .btn-sm { padding: 7px 12px; font-size: 0.78rem; }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 22px;
+      font-size: 0.8rem;
+    }
+    .status-pills { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .status-dot i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      background: #bbb;
+    }
+    .status-dot.ok i { background: var(--ok); }
+    .status-dot.warn i { background: var(--warn); }
+
+    .pin-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pin-box input {
+      width: 120px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .section-head h1 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.1;
+    }
+    .section-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover {
+      box-shadow: 0 10px 28px rgba(23, 22, 20, 0.07);
+      transform: translateY(-2px);
+    }
+    .card-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 10px;
+    }
+    .pencil-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(23, 22, 20, 0.14);
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .pencil-btn:hover {
+      background: var(--ink);
+      color: #fff;
+      transform: scale(1.06);
+    }
+    .angle-count {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: var(--muted);
+    }
+    .card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .card-price {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--amber);
+      white-space: nowrap;
+    }
+    .card-specs {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .card-actions {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      gap: 8px;
+    }
+    .card-actions .btn { flex: 1; }
+
+    .add-card {
+      border: 2px dashed #cfc6b8;
+      background: transparent;
+      min-height: 320px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      cursor: pointer;
+      gap: 10px;
+      color: var(--muted);
+    }
+    .add-card:hover {
+      border-color: var(--amber);
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.55);
+    }
+    .add-plus {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: var(--amber);
+    }
+
+    /* Studio Modal / Fullscreen Drawer */
+    .studio-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(23, 22, 20, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      overflow-y: auto;
+      padding: 20px 14px 48px;
+    }
+    .studio-backdrop.open { display: flex; }
+
+    .studio-modal {
+      width: 100%;
+      max-width: 1080px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+    }
+    .studio-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .studio-header h2 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      margin: 0;
+      line-height: 1.1;
+    }
+    .studio-body {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .studio-body { grid-template-columns: 1fr; }
+      .studio-backdrop { padding: 0; }
+      .studio-modal { border-radius: 0; min-height: 100vh; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      font-weight: 500;
+    }
+
+    .upload-drop {
+      border: 1.5px dashed #cfc6b8;
+      border-radius: var(--radius);
+      background: var(--surface-soft);
+      padding: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .upload-preview {
+      width: 100%;
+      max-height: 230px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .upload-preview.has-img { display: block; }
+    .upload-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+    .upload-btns .btn { flex: 1; min-width: 140px; }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 8px;
+    }
+    .opt-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: var(--surface);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .opt-card strong { font-size: 0.8rem; }
+    .opt-card span { font-size: 0.7rem; color: var(--muted); }
+    .opt-card.active {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .range-row input[type="range"] { flex: 1; accent-color: var(--amber); }
+    .range-val {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      min-width: 64px;
+      text-align: right;
+    }
+
+    .angle-checks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .angle-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .angle-check input { margin-top: 3px; accent-color: var(--amber); }
+
+    .generated-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .generated-grid { grid-template-columns: 1fr; }
+    }
+    .gen-slot {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+    .gen-slot.primary { border-color: var(--amber); box-shadow: 0 0 0 2px rgba(168, 107, 40, 0.18); }
+    .gen-thumb {
+      aspect-ratio: 4 / 3;
+      background: repeating-conic-gradient(#f4f4f4 0% 25%, #ffffff 0% 50%) 50% / 16px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .gen-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .gen-slot-foot {
+      padding: 8px 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+    }
+    .gen-slot-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .gen-slot-btns {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .gen-slot-btns button {
+      font-size: 0.68rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .gen-slot-btns button:hover { border-color: var(--ink); }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      background: #fff;
+      color: var(--ink);
+    }
+    .field textarea { min-height: 70px; resize: vertical; }
+
+    .progress-bar {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--amber-soft);
+      border: 1px solid #e7cfb0;
+      font-size: 0.8rem;
+      color: #6b4114;
+      display: none;
+    }
+    .progress-bar.show { display: block; }
+    .progress-bar.err { background: #fef3f2; border-color: #fecdca; color: var(--danger); }
+    .progress-bar.ok { background: #ecfdf3; border-color: #abefc6; color: var(--ok); }
+
+    .studio-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-title">KŪDRA &amp; BĒRZS</span>
+        <span class="brand-sub">Atelier Studio · Gemini Nano Banana Pipeline</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="btn" href="index.html">← View Live Storefront</a>
+        <button type="button" class="btn btn-amber" id="topAddBtn">+ Add New Piece</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="status-strip">
+      <div class="status-pills">
+        <span class="status-dot" id="stGemini"><i></i>Gemini Image: checking…</span>
+        <span class="status-dot" id="stGithub"><i></i>Publish Target: checking…</span>
+      </div>
+      <div class="pin-box" id="pinBox" style="display:none;">
+        <label for="adminPinInput" style="font-size:0.74rem;color:var(--muted);">Admin PIN:</label>
+        <input id="adminPinInput" type="password" placeholder="Enter PIN" autocomplete="off" />
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h1>Collection Catalog &amp; Photo Studio</h1>
+        <p>Tap the pencil icon on any piece to upload a raw wood branch photo, select antique bulbs + LED &amp; cord length, and generate studio angles.</p>
+      </div>
+    </div>
+
+    <div class="filter-row" id="filterRow">
+      <button type="button" class="chip active" data-filter="all">All Pieces</button>
+      <button type="button" class="chip" data-filter="ceiling">Ceiling Branches</button>
+      <button type="button" class="chip" data-filter="wall">Wall Sconces</button>
+      <button type="button" class="chip" data-filter="table">Root-Standing Table</button>
+    </div>
+
+    <div class="grid" id="piecesGrid"></div>
+  </main>
+
+  <!-- Branch-to-Lamp Studio Modal -->
+  <div class="studio-backdrop" id="studioBackdrop">
+    <div class="studio-modal" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
+      <div class="studio-header">
+        <div>
+          <span class="panel-label" id="studioModeLabel">EDIT PIECE</span>
+          <h2 id="studioTitle">Branch-to-Lamp AI Studio</h2>
+        </div>
+        <button type="button" class="btn btn-sm" id="closeStudioBtn">Close ✕</button>
+      </div>
+
+      <div class="studio-body">
+        <!-- LEFT COLUMN: Photo + AI Pipeline Controls -->
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <section class="panel">
+            <span class="panel-label">1. Wood Branch Photo</span>
+            <div class="upload-drop" id="uploadDrop">
+              <img id="branchPreview" class="upload-preview" alt="Selected raw wood branch" />
+              <div id="uploadHint" style="font-size:0.82rem;color:var(--muted);">
+                Take a photo of your raw wood branch or choose one from your library. Background will be removed and the wood polished automatically.
+              </div>
+              <div class="upload-btns">
+                <button type="button" class="btn btn-primary" id="takePhotoBtn">Take Photo</button>
+                <button type="button" class="btn" id="chooseLibraryBtn">Choose from Library</button>
+              </div>
+              <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden />
+              <input type="file" id="libraryInput" accept="image/*" hidden />
+            </div>
+          </section>
+
+          <section class="panel">
+            <span class="panel-label">2. Antique Lightbulbs</span>
+            <div class="option-grid" id="bulbStyleGrid">
+              <button type="button" class="opt-card active" data-bulb="st64-amber">
+                <strong>ST64 Amber Edison</strong>
+                <span>Teardrop spiral · 2200K</span>
+              </button>
+              <button type="button" class="opt-card" data-bulb="g95-smoked">
+                <strong>G95 Smoked Globe</strong>
+                <span>Oversized vintage glass</span>
+              </button>
+              <button type="button" class="opt-card" data-bulb="t45-tubular">
+                <strong>T45 Brass Cage</strong>
+                <span>Tubular antique filament</span>
+              </button>
+              <button type="button" class="opt-card" data-bulb="g125-spiral">
+                <strong>G125 Spiral Globe</strong>
+                <span>Sculptural amber globe</span>
+              </button>
+              <button type="button" class="opt-card" data-bulb="none">
+                <strong>Pure LED Only</strong>
+                <span>No hanging bulbs</span>
+              </button>
+            </div>
+            <div>
+              <div style="font-size:0.75rem;color:var(--muted);margin-bottom:6px;font-weight:600;">Number of Antique Bulbs</div>
+              <div class="pill-row" id="bulbCountRow">
+                <button type="button" class="pill" data-bcount="0">0</button>
+                <button type="button" class="pill" data-bcount="1">1</button>
+                <button type="button" class="pill" data-bcount="2">2</button>
+                <button type="button" class="pill active" data-bcount="3">3</button>
+                <button type="button" class="pill" data-bcount="4">4</button>
+                <button type="button" class="pill" data-bcount="5">5</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <span class="panel-label">3. LED Strip Length &amp; Suspension Cord Length</span>
+            <div>
+              <div style="font-size:0.76rem;font-weight:600;color:var(--muted);margin-bottom:6px;">Recessed Warm LED Strip Length</div>
+              <div class="pill-row" id="ledPresetRow" style="margin-bottom:8px;">
+                <button type="button" class="pill" data-led="0">0 cm (None)</button>
+                <button type="button" class="pill" data-led="40">40 cm</button>
+                <button type="button" class="pill active" data-led="80">80 cm</button>
+                <button type="button" class="pill" data-led="120">120 cm</button>
+                <button type="button" class="pill" data-led="160">160 cm</button>
+                <button type="button" class="pill" data-led="200">200 cm</button>
+              </div>
+              <div class="range-row">
+                <input type="range" id="ledSlider" min="0" max="240" step="10" value="80" />
+                <span class="range-val" id="ledSliderVal">80 cm</span>
+              </div>
+            </div>
+
+            <div style="border-top:1px solid var(--border);padding-top:12px;">
+              <div style="font-size:0.76rem;font-weight:600;color:var(--muted);margin-bottom:6px;">Braided Suspension Cord Length</div>
+              <div class="pill-row" id="cordPresetRow" style="margin-bottom:8px;">
+                <button type="button" class="pill" data-cord="0">None</button>
+                <button type="button" class="pill" data-cord="60">60 cm</button>
+                <button type="button" class="pill" data-cord="100">100 cm</button>
+                <button type="button" class="pill active" data-cord="150">150 cm</button>
+                <button type="button" class="pill" data-cord="220">220 cm</button>
+              </div>
+              <div class="range-row">
+                <input type="range" id="cordSlider" min="0" max="260" step="10" value="150" />
+                <span class="range-val" id="cordSliderVal">150 cm</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <span class="panel-label">4. Background &amp; Angles to Generate</span>
+            <div class="pill-row" id="bgStyleRow">
+              <button type="button" class="pill active" data-bg="white">Pure White Studio (#FFFFFF)</button>
+              <button type="button" class="pill" data-bg="cutout">Cutout / Transparent PNG</button>
+            </div>
+            <div class="angle-checks">
+              <label class="angle-check"><input type="checkbox" value="hero" checked disabled /> <span><strong>Studio Front (Hero)</strong><br><small style="color:var(--muted)">Polished, bg removed</small></span></label>
+              <label class="angle-check"><input type="checkbox" value="three-quarter" checked /> <span><strong>45° Three-Quarter</strong><br><small style="color:var(--muted)">Depth &amp; bulb glow</small></span></label>
+              <label class="angle-check"><input type="checkbox" value="detail" checked /> <span><strong>Craftsmanship Macro</strong><br><small style="color:var(--muted)">Brass, cord &amp; grain</small></span></label>
+              <label class="angle-check"><input type="checkbox" value="profile" /> <span><strong>Side / Spec Profile</strong><br><small style="color:var(--muted)">Full silhouette view</small></span></label>
+            </div>
+            <div class="field">
+              <label for="customNotesInput">Optional Studio Notes (wood finish, bulb drop asymmetry, etc.)</label>
+              <input id="customNotesInput" type="text" placeholder="e.g. Keep natural moss texture on left fork, oil-rubbed dark walnut finish" />
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-amber" id="generateBtn" style="flex:1;">Generate Studio Photos (Nano Banana)</button>
+              <button type="button" class="btn" id="generateCopyBtn">AI Write Description</button>
+            </div>
+            <div class="progress-bar" id="studioProgress"></div>
+          </section>
+        </div>
+
+        <!-- RIGHT COLUMN: Generated Gallery + Item Listing Fields -->
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <section class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="panel-label">Generated &amp; Saved Studio Angles</span>
+              <span style="font-size:0.72rem;color:var(--muted);">Click ★ to set primary card photo</span>
+            </div>
+            <div class="generated-grid" id="generatedGrid"></div>
+          </section>
+
+          <section class="panel">
+            <span class="panel-label">Website Listing Details</span>
+            <div class="field-grid">
+              <div class="field full">
+                <label for="fName">Piece Name</label>
+                <input id="fName" type="text" placeholder="e.g. Gauja Amber Limb · X" />
+              </div>
+              <div class="field">
+                <label for="fMount">Category / Mount</label>
+                <select id="fMount">
+                  <option value="ceiling">Ceiling Branch</option>
+                  <option value="wall">Wall Sconce</option>
+                  <option value="table">Root-Standing Table</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fSize">Scale</label>
+                <select id="fSize">
+                  <option value="s">Scale S</option>
+                  <option value="m">Scale M</option>
+                  <option value="xl">Scale XL</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fPrice">Price (EUR)</label>
+                <input id="fPrice" type="number" min="100" step="50" value="3200" />
+              </div>
+              <div class="field">
+                <label for="fSizeBadge">Size Badge</label>
+                <input id="fSizeBadge" type="text" placeholder="SCALE M · 115 CM" />
+              </div>
+              <div class="field">
+                <label for="fSerial">Serial Number</label>
+                <input id="fSerial" type="text" placeholder="#MF-2026-10" />
+              </div>
+              <div class="field">
+                <label for="fForest">Mystery Forest Origin</label>
+                <input id="fForest" type="text" placeholder="Gauja Primeval Ravine (44 km NE of Riga)" />
+              </div>
+              <div class="field full">
+                <label for="fTimber">Botanical Timber</label>
+                <input id="fTimber" type="text" placeholder="2,100-Yr Dark Peat Bog Oak &amp; Silver Birch" />
+              </div>
+              <div class="field full">
+                <label for="fLighting">Lighting Architecture</label>
+                <input id="fLighting" type="text" placeholder="80 cm Recessed 2700K LED + 3× ST64 Antique Edison Bulbs · 150 cm Braided Cord" />
+              </div>
+              <div class="field full">
+                <label for="fDesc">Card Description</label>
+                <textarea id="fDesc" placeholder="Concise architectural description displayed on the website card…"></textarea>
+              </div>
+              <div class="field full">
+                <label for="fCritique">Curator Provenance Review (Dossier)</label>
+                <textarea id="fCritique" placeholder="Editorial provenance note shown inside the 1-of-1 dossier…"></textarea>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="studio-footer">
+        <button type="button" class="btn btn-danger btn-sm" id="deletePieceBtn" style="display:none;">Delete Piece</button>
+        <div style="display:flex;gap:10px;margin-left:auto;">
+          <button type="button" class="btn" id="cancelStudioBtn">Cancel</button>
+          <button type="button" class="btn btn-primary" id="savePublishBtn">Save &amp; Publish to Website</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ANGLE_LABELS = {
+      hero: "Studio Front",
+      "three-quarter": "45° Three-Quarter",
+      detail: "Craftsmanship Detail",
+      profile: "Side / Spec Profile"
+    };
+
+    const state = {
+      pieces: [],
+      filter: "all",
+      editingId: null,
+      rawBranchDataUrl: "",
+      rawBranchMime: "image/jpeg",
+      bulbStyle: "st64-amber",
+      bulbCount: 3,
+      ledLengthCm: 80,
+      cordLengthCm: 150,
+      backgroundStyle: "white",
+      gallery: [], // [{ angle, label, src?, dataUrl? }]
+      primaryAngle: "hero",
+      health: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function getPin() {
+      return $("adminPinInput").value.trim() || sessionStorage.getItem("kb_admin_pin") || "";
+    }
+
+    function apiHeaders() {
+      const h = { "Content-Type": "application/json" };
+      const pin = getPin();
+      if (pin) h["x-admin-pin"] = pin;
+      return h;
+    }
+
+    function setProgress(msg, kind = "") {
+      const el = $("studioProgress");
+      if (!msg) {
+        el.className = "progress-bar";
+        el.textContent = "";
+        return;
+      }
+      el.className = "progress-bar show" + (kind ? " " + kind : "");
+      el.textContent = msg;
+    }
+
+    async function checkHealth() {
+      try {
+        const res = await fetch("/api/health");
+        if (!res.ok) throw new Error("No API");
+        const data = await res.json();
+        state.health = data;
+        $("stGemini").className = "status-dot " + (data.geminiConfigured ? "ok" : "warn");
+        $("stGemini").innerHTML = `<i></i>Gemini Image (${data.imageModel}): ${data.geminiConfigured ? "Ready" : "Add GEMINI_API_KEY in Vercel"}`;
+        $("stGithub").className = "status-dot " + (data.githubConfigured || data.localFsMode ? "ok" : "warn");
+        $("stGithub").innerHTML = `<i></i>Publish: ${data.localFsMode ? "Local Dev Filesystem" : data.githubConfigured ? data.repo : "Add GITHUB_TOKEN in Vercel"}`;
+        if (data.pinRequired) {
+          $("pinBox").style.display = "flex";
+          const saved = sessionStorage.getItem("kb_admin_pin");
+          if (saved) $("adminPinInput").value = saved;
+        }
+      } catch {
+        $("stGemini").className = "status-dot warn";
+        $("stGemini").innerHTML = "<i></i>Static Preview Mode (Deploy on Vercel or run npm run dev for AI API)";
+        $("stGithub").className = "status-dot warn";
+        $("stGithub").innerHTML = "<i></i>Publish API offline";
+      }
+    }
+
+    $("adminPinInput").addEventListener("input", (e) => {
+      sessionStorage.setItem("kb_admin_pin", e.target.value.trim());
+    });
+
+    async function loadCatalog() {
+      try {
+        let res = await fetch("/api/catalog").catch(() => null);
+        if (!res || !res.ok) res = await fetch("catalog.json?t=" + Date.now());
+        const data = await res.json();
+        state.pieces = Array.isArray(data.pieces) ? data.pieces : [];
+      } catch (err) {
+        console.error("Failed to load catalog", err);
+        state.pieces = [];
+      }
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const grid = $("piecesGrid");
+      const items = state.filter === "all"
+        ? state.pieces
+        : state.pieces.filter((p) => p.mount === state.filter);
+
+      const cardsHtml = items.map((p) => {
+        const angles = Array.isArray(p.gallery) ? p.gallery.length : 1;
+        return `
+          <article class="card">
+            <div class="card-media">
+              <img src="${p.img}" alt="${escapeHtml(p.name)}" loading="lazy" />
+              <button type="button" class="pencil-btn" data-edit="${p.id}" title="Edit photo &amp; details" aria-label="Edit ${escapeHtml(p.name)}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"></path>
+                </svg>
+              </button>
+              <span class="angle-count">${angles} ${angles === 1 ? "angle" : "angles"}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span>${escapeHtml(p.serial || "1 OF 1")}</span>
+                <span>${escapeHtml(p.sizeBadge || p.mount.toUpperCase())}</span>
+              </div>
+              <div class="card-title-row">
+                <h3 class="card-title">${escapeHtml(p.name)}</h3>
+                <span class="card-price">€${Number(p.price || 0).toLocaleString()}</span>
+              </div>
+              <p class="card-specs">${escapeHtml(p.lighting || p.specs || "")}</p>
+              <div class="card-actions">
+                <button type="button" class="btn btn-sm" data-edit="${p.id}">✎ Edit Photo &amp; Lighting</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      const addCardHtml = `
+        <button type="button" class="card add-card" id="gridAddBtn">
+          <span class="add-plus">+</span>
+          <strong style="font-size:1rem;color:var(--ink);">Add New Wood Branch Piece</strong>
+          <span style="font-size:0.8rem;">Snap a branch photo, pick antique bulbs + LED &amp; cord length, and generate all studio angles.</span>
+        </button>
+      `;
+
+      grid.innerHTML = cardsHtml + addCardHtml;
+
+      grid.querySelectorAll("[data-edit]").forEach((btn) => {
+        btn.addEventListener("click", () => openStudio(btn.getAttribute("data-edit")));
+      });
+      $("gridAddBtn").addEventListener("click", () => openStudio(null));
+    }
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    $("filterRow").querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        $("filterRow").querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.filter = chip.dataset.filter;
+        renderGrid();
+      });
+    });
+
+    function syncLightingControls() {
+      $("bulbStyleGrid").querySelectorAll(".opt-card").forEach((el) => {
+        el.classList.toggle("active", el.dataset.bulb === state.bulbStyle);
+      });
+      $("bulbCountRow").querySelectorAll(".pill").forEach((el) => {
+        el.classList.toggle("active", Number(el.dataset.bcount) === state.bulbCount);
+      });
+      $("ledSlider").value = state.ledLengthCm;
+      $("ledSliderVal").textContent = state.ledLengthCm > 0 ? `${state.ledLengthCm} cm` : "None";
+      $("ledPresetRow").querySelectorAll(".pill").forEach((el) => {
+        el.classList.toggle("active", Number(el.dataset.led) === state.ledLengthCm);
+      });
+      $("cordSlider").value = state.cordLengthCm;
+      $("cordSliderVal").textContent = state.cordLengthCm > 0 ? `${state.cordLengthCm} cm` : "None";
+      $("cordPresetRow").querySelectorAll(".pill").forEach((el) => {
+        el.classList.toggle("active", Number(el.dataset.cord) === state.cordLengthCm);
+      });
+      $("bgStyleRow").querySelectorAll(".pill").forEach((el) => {
+        el.classList.toggle("active", el.dataset.bg === state.backgroundStyle);
+      });
+    }
+
+    function openStudio(pieceId) {
+      state.editingId = pieceId;
+      state.rawBranchDataUrl = "";
+      $("branchPreview").src = "";
+      $("branchPreview").classList.remove("has-img");
+      $("uploadHint").textContent = "Take a photo of your raw wood branch or choose one from your library. Background will be removed and the wood polished automatically.";
+      $("customNotesInput").value = "";
+      setProgress("");
+
+      if (pieceId) {
+        const p = state.pieces.find((x) => x.id === pieceId);
+        if (!p) return;
+        $("studioModeLabel").textContent = `EDIT PIECE · ${p.serial || p.id}`;
+        $("studioTitle").textContent = p.name;
+        $("deletePieceBtn").style.display = "inline-flex";
+        $("fName").value = p.name || "";
+        $("fMount").value = p.mount || "ceiling";
+        $("fSize").value = p.size || "m";
+        $("fPrice").value = p.price || 3200;
+        $("fSizeBadge").value = p.sizeBadge || "";
+        $("fSerial").value = p.serial || "";
+        $("fForest").value = p.forest || "";
+        $("fTimber").value = p.timber || "";
+        $("fLighting").value = p.lighting || "";
+        $("fDesc").value = p.desc || "";
+        $("fCritique").value = p.critique || "";
+        state.bulbStyle = p.bulbStyle || "st64-amber";
+        state.bulbCount = typeof p.bulbCount === "number" ? p.bulbCount : 3;
+        state.ledLengthCm = typeof p.ledLengthCm === "number" ? p.ledLengthCm : 80;
+        state.cordLengthCm = typeof p.cordLengthCm === "number" ? p.cordLengthCm : 150;
+        state.gallery = Array.isArray(p.gallery) && p.gallery.length
+          ? p.gallery.map((g) => ({ ...g }))
+          : [{ angle: "hero", label: "Studio Front", src: p.img }];
+        state.primaryAngle = state.gallery[0]?.angle || "hero";
+      } else {
+        const nextNum = state.pieces.length + 1;
+        $("studioModeLabel").textContent = "NEW 1-OF-1 PIECE";
+        $("studioTitle").textContent = "Create New Wood Branch Lamp";
+        $("deletePieceBtn").style.display = "none";
+        $("fName").value = "";
+        $("fMount").value = "ceiling";
+        $("fSize").value = "m";
+        $("fPrice").value = 3400;
+        $("fSizeBadge").value = "SCALE M · 110 CM";
+        $("fSerial").value = `#MF-2026-${String(nextNum).padStart(2, "0")}`;
+        $("fForest").value = "Gauja Primeval Ravine (44 km NE of Riga)";
+        $("fTimber").value = "Silver Birch & Primeval Latvian Bog Oak";
+        $("fLighting").value = "";
+        $("fDesc").value = "";
+        $("fCritique").value = "";
+        state.bulbStyle = "st64-amber";
+        state.bulbCount = 3;
+        state.ledLengthCm = 80;
+        state.cordLengthCm = 150;
+        state.gallery = [];
+        state.primaryAngle = "hero";
+      }
+
+      syncLightingControls();
+      renderGeneratedGrid();
+      $("studioBackdrop").classList.add("open");
+    }
+
+    function closeStudio() {
+      $("studioBackdrop").classList.remove("open");
+    }
+
+    $("topAddBtn").addEventListener("click", () => openStudio(null));
+    $("closeStudioBtn").addEventListener("click", closeStudio);
+    $("cancelStudioBtn").addEventListener("click", closeStudio);
+    $("studioBackdrop").addEventListener("click", (e) => {
+      if (e.target === $("studioBackdrop")) closeStudio();
+    });
+
+    // Camera & Library inputs with client-side resize so mobile 12MP photos stay fast & under Vercel 4.5MB limit
+    $("takePhotoBtn").addEventListener("click", () => $("cameraInput").click());
+    $("chooseLibraryBtn").addEventListener("click", () => $("libraryInput").click());
+
+    function handleSelectedFile(file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 1600;
+          let { width, height } = img;
+          if (width > maxSide || height > maxSide) {
+            const scale = maxSide / Math.max(width, height);
+            width = Math.round(width * scale);
+            height = Math.round(height * scale);
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+          state.rawBranchDataUrl = canvas.toDataURL("image/jpeg", 0.88);
+          state.rawBranchMime = "image/jpeg";
+          $("branchPreview").src = state.rawBranchDataUrl;
+          $("branchPreview").classList.add("has-img");
+          $("uploadHint").textContent = `Loaded: ${file.name} (${width}×${height}px) — ready for Nano Banana studio pipeline.`;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    $("cameraInput").addEventListener("change", (e) => handleSelectedFile(e.target.files[0]));
+    $("libraryInput").addEventListener("change", (e) => handleSelectedFile(e.target.files[0]));
+
+    // Drag & drop support
+    const drop = $("uploadDrop");
+    drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.style.borderColor = "var(--amber)"; });
+    drop.addEventListener("dragleave", () => { drop.style.borderColor = ""; });
+    drop.addEventListener("drop", (e) => {
+      e.preventDefault();
+      drop.style.borderColor = "";
+      if (e.dataTransfer.files?.[0]) handleSelectedFile(e.dataTransfer.files[0]);
+    });
+
+    // Option controls
+    $("bulbStyleGrid").querySelectorAll(".opt-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.bulbStyle = btn.dataset.bulb;
+        if (state.bulbStyle === "none") state.bulbCount = 0;
+        else if (state.bulbCount === 0) state.bulbCount = 3;
+        syncLightingControls();
+      });
+    });
+
+    $("bulbCountRow").querySelectorAll(".pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.bulbCount = Number(btn.dataset.bcount);
+        if (state.bulbCount === 0) state.bulbStyle = "none";
+        else if (state.bulbStyle === "none") state.bulbStyle = "st64-amber";
+        syncLightingControls();
+      });
+    });
+
+    $("ledPresetRow").querySelectorAll(".pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.ledLengthCm = Number(btn.dataset.led);
+        syncLightingControls();
+      });
+    });
+    $("ledSlider").addEventListener("input", (e) => {
+      state.ledLengthCm = Number(e.target.value);
+      syncLightingControls();
+    });
+
+    $("cordPresetRow").querySelectorAll(".pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.cordLengthCm = Number(btn.dataset.cord);
+        syncLightingControls();
+      });
+    });
+    $("cordSlider").addEventListener("input", (e) => {
+      state.cordLengthCm = Number(e.target.value);
+      syncLightingControls();
+    });
+
+    $("bgStyleRow").querySelectorAll(".pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.backgroundStyle = btn.dataset.bg;
+        syncLightingControls();
+      });
+    });
+
+    // Fast white-studio-to-transparent PNG matte converter for Cutout mode
+    function convertWhiteToTransparent(dataUrl) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          const c = document.createElement("canvas");
+          c.width = img.width;
+          c.height = img.height;
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          const idata = ctx.getImageData(0, 0, c.width, c.height);
+          const d = idata.data;
+          for (let i = 0; i < d.length; i += 4) {
+            const r = d[i], g = d[i + 1], b = d[i + 2];
+            const minC = Math.min(r, g, b);
+            const maxC = Math.max(r, g, b);
+            const sat = maxC - minC;
+            // Pure/near-white studio backdrop pixels become smoothly transparent
+            if (minC > 240 && sat < 18) {
+              d[i + 3] = 0;
+            } else if (minC > 224 && sat < 22) {
+              const t = (240 - minC) / 16;
+              d[i + 3] = Math.round(d[i + 3] * Math.max(0, Math.min(1, t)));
+            }
+          }
+          ctx.putImageData(idata, 0, 0);
+          resolve(c.toDataURL("image/png"));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    function renderGeneratedGrid() {
+      const wrap = $("generatedGrid");
+      if (!state.gallery.length) {
+        wrap.innerHTML = `<div style="grid-column:1/-1;padding:28px 14px;text-align:center;color:var(--muted);font-size:0.82rem;border:1px dashed var(--border);border-radius:10px;">Upload a wood branch photo and click <strong>Generate Studio Photos</strong> to render polished angles here.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = state.gallery.map((g, idx) => {
+        const imgUrl = g.dataUrl || g.src;
+        const isPrimary = g.angle === state.primaryAngle;
+        return `
+          <div class="gen-slot ${isPrimary ? "primary" : ""}">
+            <div class="gen-thumb">
+              <img src="${imgUrl}" alt="${escapeHtml(g.label || g.angle)}" />
+            </div>
+            <div class="gen-slot-foot">
+              <div class="gen-slot-title">
+                <span>${escapeHtml(g.label || ANGLE_LABELS[g.angle] || g.angle)}</span>
+                <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--amber);">${isPrimary ? "★ Primary" : ""}</span>
+              </div>
+              <div class="gen-slot-btns">
+                <button type="button" data-primary="${g.angle}">★ Main</button>
+                <button type="button" data-regen="${g.angle}">↻ Regen</button>
+                <button type="button" data-cutout="${idx}">Cutout PNG</button>
+                <button type="button" data-dl="${idx}">↓ Save</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      wrap.querySelectorAll("[data-primary]").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.primaryAngle = b.dataset.primary;
+          renderGeneratedGrid();
+        });
+      });
+      wrap.querySelectorAll("[data-regen]").forEach((b) => {
+        b.addEventListener("click", () => generateAngles([b.dataset.regen]));
+      });
+      wrap.querySelectorAll("[data-cutout]").forEach((b) => {
+        b.addEventListener("click", async () => {
+          const item = state.gallery[Number(b.dataset.cutout)];
+          if (!item) return;
+          setProgress("Removing white studio background to transparent PNG…");
+          const out = await convertWhiteToTransparent(item.dataUrl || item.src);
+          item.dataUrl = out;
+          renderGeneratedGrid();
+          setProgress("Converted to transparent PNG cutout.", "ok");
+        });
+      });
+      wrap.querySelectorAll("[data-dl]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const item = state.gallery[Number(b.dataset.dl)];
+          if (!item) return;
+          const a = document.createElement("a");
+          a.href = item.dataUrl || item.src;
+          a.download = `kudra-berzs-${item.angle}.png`;
+          a.click();
+        });
+      });
+    }
+
+    async function callGenerateSingleAngle(angle, heroRefDataUrl) {
+      const resp = await fetch("/api/generate-lamp", {
+        method: "POST",
+        headers: apiHeaders(),
+        body: JSON.stringify({
+          imageBase64: state.rawBranchDataUrl,
+          mimeType: state.rawBranchMime,
+          heroReferenceBase64: heroRefDataUrl || undefined,
+          angle,
+          mount: $("fMount").value,
+          bulbStyle: state.bulbStyle,
+          bulbCount: state.bulbCount,
+          ledLengthCm: state.ledLengthCm,
+          cordLengthCm: state.cordLengthCm,
+          backgroundStyle: state.backgroundStyle,
+          customNotes: $("customNotesInput").value
+        })
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+      let finalDataUrl = data.imageDataUrl;
+      if (state.backgroundStyle === "cutout") {
+        finalDataUrl = await convertWhiteToTransparent(finalDataUrl);
+      }
+      return { angle, label: ANGLE_LABELS[angle] || angle, dataUrl: finalDataUrl };
+    }
+
+    async function generateAngles(anglesOverride) {
+      if (!state.rawBranchDataUrl) {
+        setProgress("Please take a photo of the wood branch or choose one from your library first.", "err");
+        return;
+      }
+      const checkedAngles = anglesOverride || Array.from(document.querySelectorAll(".angle-checks input:checked")).map((i) => i.value);
+      if (!checkedAngles.length) return;
+
+      $("generateBtn").disabled = true;
+      try {
+        let heroItem = state.gallery.find((g) => g.angle === "hero");
+        let heroRef = heroItem?.dataUrl || "";
+
+        for (let i = 0; i < checkedAngles.length; i++) {
+          const ang = checkedAngles[i];
+          setProgress(`Generating ${ANGLE_LABELS[ang] || ang} (${i + 1}/${checkedAngles.length}) with Gemini Image (Nano Banana)…`);
+          const generated = await callGenerateSingleAngle(ang, ang === "hero" ? "" : heroRef);
+          if (ang === "hero") heroRef = generated.dataUrl;
+
+          const existingIdx = state.gallery.findIndex((g) => g.angle === ang);
+          if (existingIdx >= 0) state.gallery[existingIdx] = generated;
+          else state.gallery.push(generated);
+          renderGeneratedGrid();
+        }
+        setProgress(`Done — generated ${checkedAngles.length} studio ${checkedAngles.length === 1 ? "angle" : "angles"}. Review and click Save & Publish.`, "ok");
+      } catch (err) {
+        setProgress(err.message || "Generation failed", "err");
+      } finally {
+        $("generateBtn").disabled = false;
+      }
+    }
+
+    $("generateBtn").addEventListener("click", () => generateAngles(null));
+
+    $("generateCopyBtn").addEventListener("click", async () => {
+      $("generateCopyBtn").disabled = true;
+      setProgress("Drafting 1-of-1 luxury description & specs with Gemini…");
+      try {
+        const resp = await fetch("/api/generate-copy", {
+          method: "POST",
+          headers: apiHeaders(),
+          body: JSON.stringify({
+            imageBase64: state.rawBranchDataUrl || state.gallery[0]?.dataUrl || "",
+            mimeType: state.rawBranchMime,
+            mount: $("fMount").value,
+            size: $("fSize").value,
+            bulbStyle: state.bulbStyle,
+            bulbCount: state.bulbCount,
+            ledLengthCm: state.ledLengthCm,
+            cordLengthCm: state.cordLengthCm
+          })
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+        const c = data.copy || {};
+        if (c.name && !$("fName").value.trim()) $("fName").value = c.name;
+        if (c.desc) $("fDesc").value = c.desc;
+        if (c.timber) $("fTimber").value = c.timber;
+        if (c.lighting) $("fLighting").value = c.lighting;
+        if (c.critique) $("fCritique").value = c.critique;
+        setProgress("Description & specs drafted. You can edit any field before publishing.", "ok");
+      } catch (err) {
+        setProgress(err.message || "Copy generation failed", "err");
+      } finally {
+        $("generateCopyBtn").disabled = false;
+      }
+    });
+
+    $("savePublishBtn").addEventListener("click", async () => {
+      const name = $("fName").value.trim();
+      if (!name) {
+        setProgress("Please enter a Piece Name before saving.", "err");
+        return;
+      }
+
+      const primaryEntry = state.gallery.find((g) => g.angle === state.primaryAngle) || state.gallery[0];
+      const existing = state.editingId ? state.pieces.find((p) => p.id === state.editingId) : null;
+      const mount = $("fMount").value;
+      const size = $("fSize").value;
+      const lightingSummary =
+        $("fLighting").value.trim() ||
+        `${state.ledLengthCm > 0 ? state.ledLengthCm + " cm 2700K LED" : "Pure Filament"}${state.bulbCount > 0 ? " + " + state.bulbCount + "× Antique Edison Bulbs" : ""}${state.cordLengthCm > 0 ? " · " + state.cordLengthCm + " cm Braided Cord" : ""}`;
+
+      const piecePayload = {
+        ...(existing || {}),
+        id: state.editingId || `${mount}-${size}-${Date.now().toString(36)}`,
+        mount,
+        size,
+        sizeBadge: $("fSizeBadge").value.trim() || `SCALE ${size.toUpperCase()}`,
+        lot: existing?.lot || "EDITION 1 OF 1 · MYSTERY FOREST PER ANNUM",
+        cardLot: existing?.cardLot || "1 OF 1 · MYSTERY FOREST PER ANNUM",
+        serial: $("fSerial").value.trim() || `#MF-2026-${state.pieces.length + 1}`,
+        name,
+        price: Number($("fPrice").value) || 2400,
+        img: primaryEntry?.dataUrl || primaryEntry?.src || existing?.img || "images/branch-ceiling-s-led.jpg",
+        gallery: state.gallery,
+        desc: $("fDesc").value.trim(),
+        cardSpecs: existing?.cardSpecs || ["Edition 1/1", $("fSizeBadge").value.trim() || size.toUpperCase(), $("fTimber").value.trim().slice(0, 18) || "Latvian Wood", lightingSummary.slice(0, 20)],
+        specs: existing?.specs || lightingSummary,
+        forestShort: existing?.forestShort || "Mystery Forest · Latvia",
+        forest: $("fForest").value.trim() || "Mystery Forest Sanctuary, Latvia",
+        harvest: existing?.harvest || "Winter Solstice · 1 of 1 Collector Edition",
+        timber: $("fTimber").value.trim() || "Primeval Latvian Birch & Bog Oak",
+        lighting: lightingSummary,
+        bulbStyle: state.bulbStyle,
+        bulbCount: state.bulbCount,
+        ledLengthCm: state.ledLengthCm,
+        cordLengthCm: state.cordLengthCm,
+        critique: $("fCritique").value.trim() || $("fDesc").value.trim()
+      };
+
+      const imagesToUpload = state.gallery
+        .filter((g) => g.dataUrl && g.dataUrl.startsWith("data:"))
+        .map((g) => ({ angle: g.angle, label: g.label, dataUrl: g.dataUrl }));
+
+      $("savePublishBtn").disabled = true;
+      setProgress(imagesToUpload.length ? `Uploading ${imagesToUpload.length} studio images & publishing catalog.json…` : "Publishing updated catalog.json…");
+
+      try {
+        const resp = await fetch("/api/catalog", {
+          method: "POST",
+          headers: apiHeaders(),
+          body: JSON.stringify({ piece: piecePayload, images: imagesToUpload })
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+        state.pieces = data.catalog?.pieces || state.pieces;
+        renderGrid();
+        setProgress(
+          data.mode === "github"
+            ? "Published live to GitHub! Both Vercel and GitHub Pages will reflect your changes shortly."
+            : "Saved locally to catalog.json and images/.",
+          "ok"
+        );
+        setTimeout(() => closeStudio(), 1100);
+      } catch (err) {
+        setProgress(err.message || "Failed to publish", "err");
+      } finally {
+        $("savePublishBtn").disabled = false;
+      }
+    });
+
+    $("deletePieceBtn").addEventListener("click", async () => {
+      if (!state.editingId) return;
+      if (!confirm("Remove this piece from the live website catalog?")) return;
+      try {
+        const resp = await fetch(`/api/catalog?id=${encodeURIComponent(state.editingId)}`, {
+          method: "DELETE",
+          headers: apiHeaders()
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+        state.pieces = data.catalog?.pieces || state.pieces.filter((p) => p.id !== state.editingId);
+        renderGrid();
+        closeStudio();
+      } catch (err) {
+        setProgress(err.message || "Delete failed", "err");
+      }
+    });
+
+    checkHealth();
+    loadCatalog();
+  </script>
+</body>
+</html>

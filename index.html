@@ -2283,6 +2283,8 @@
           <img id="dossierImg" src="images/branch-ceiling-xl-edison.jpg" alt="1 of 1 luminaire high-resolution studio review" />
         </div>
 
+        <div id="dossierGalleryThumbs" style="display:none;gap:8px;flex-wrap:wrap;margin-top:8px;"></div>
+
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
           <span style="font-family:var(--font-mono);font-size:0.71rem;color:var(--fg-muted);">Pure-White Archival Cutout · Click photo to toggle detail zoom</span>
           <button type="button" class="btn btn-outline" id="toggleZoomBtn" style="padding:6px 12px;font-size:0.76rem;">Toggle 1.55× Zoom</button>
@@ -2373,6 +2375,7 @@
         <a href="#terms" data-open-doc="terms">1-of-1 Acquisition Terms</a>
         <a href="#cookies" data-open-doc="cookies">Cookies</a>
         <a href="#warranty" data-open-doc="warranty">CE &amp; Lifetime Provenance</a>
+        <a href="admin.html" style="color:var(--accent-amber);font-weight:600;">Atelier Studio</a>
       </div>
     </div>
   </footer>
@@ -2621,6 +2624,29 @@
         dossierSerial.textContent = p.serial;
         dossierImg.src = p.img;
         dossierPhotoStage.classList.remove("zoomed");
+        const thumbsEl = document.getElementById("dossierGalleryThumbs");
+        if (thumbsEl) {
+          const gal = Array.isArray(p.gallery) && p.gallery.length > 1 ? p.gallery : [];
+          if (gal.length > 1) {
+            thumbsEl.style.display = "flex";
+            thumbsEl.innerHTML = gal.map((g, i) => `
+              <button type="button" data-gal-src="${g.src}" style="padding:4px;border:${i === 0 ? "2px solid var(--accent-amber)" : "1px solid var(--border-hairline)"};border-radius:8px;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;">
+                <img src="${g.src}" alt="${g.label || g.angle}" style="width:62px;height:46px;object-fit:contain;border-radius:4px;" />
+                <span style="font-family:var(--font-mono);font-size:0.62rem;color:var(--fg-muted);">${g.label || g.angle}</span>
+              </button>
+            `).join("");
+            thumbsEl.querySelectorAll("[data-gal-src]").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                dossierImg.src = btn.getAttribute("data-gal-src");
+                thumbsEl.querySelectorAll("[data-gal-src]").forEach((b) => { b.style.border = "1px solid var(--border-hairline)"; });
+                btn.style.border = "2px solid var(--accent-amber)";
+              });
+            });
+          } else {
+            thumbsEl.style.display = "none";
+            thumbsEl.innerHTML = "";
+          }
+        }
         dossierTitle.textContent = p.name;
         dossierPrice.textContent = "€" + p.price.toLocaleString() + " · 1 of 1";
         dossierForest.textContent = p.forest;
@@ -2829,6 +2855,78 @@
 
       [simUnits, simPrice, simFixed].forEach((el) => el.addEventListener("input", updateSimulator));
       updateSimulator();
+
+      // Live Catalog Sync (loads catalog.json updated by Atelier Studio / Vercel)
+      (async function syncLiveCatalog() {
+        try {
+          const res = await fetch("catalog.json?t=" + Date.now());
+          if (!res.ok) return;
+          const data = await res.json();
+          if (!Array.isArray(data.pieces) || !data.pieces.length) return;
+          Object.keys(piecesById).forEach((k) => delete piecesById[k]);
+          data.pieces.forEach((p) => { piecesById[p.id] = p; });
+
+          const grid = document.getElementById("catalogGrid");
+          if (grid) {
+            grid.innerHTML = data.pieces.map((p) => {
+              const specs = Array.isArray(p.cardSpecs) && p.cardSpecs.length
+                ? p.cardSpecs.map((s) => `<span>${s}</span>`).join("<span>·</span>")
+                : `<span>Edition 1/1</span><span>·</span><span>${p.lighting || p.specs || ""}</span>`;
+              return `
+                <article class="lamp-card" data-category="${p.mount}" data-piece-id="${p.id}">
+                  <div class="lamp-card-meta-top">
+                    <span class="edition-one-badge">${p.cardLot || p.lot || "1 OF 1"}</span>
+                    <span class="lamp-size-pill">${p.sizeBadge || ("SCALE " + String(p.size || "M").toUpperCase())}</span>
+                  </div>
+                  <div class="lamp-visual" data-open-dossier="${p.id}" title="Click to review 1-of-1 provenance dossier">
+                    <img src="${p.img}" alt="${p.name}" loading="lazy" />
+                  </div>
+                  <div class="lamp-body">
+                    <div class="lamp-forest-origin">
+                      <span>${p.forestShort || p.forest || "Mystery Forest · Latvia"}</span>
+                      <span class="tabular">${p.serial || ""}</span>
+                    </div>
+                    <div class="lamp-top">
+                      <h3 class="lamp-title">${p.name}</h3>
+                      <span class="lamp-price tabular">€${Number(p.price || 0).toLocaleString()}</span>
+                    </div>
+                    <p class="lamp-desc">${p.desc || p.critique || ""}</p>
+                    <div class="lamp-specs">${specs}</div>
+                    <div class="lamp-card-footer">
+                      <button type="button" class="btn btn-outline" data-open-dossier="${p.id}">Review 1 of 1</button>
+                      <button type="button" class="btn btn-primary add-to-cart" data-title="${p.name} (1 of 1)" data-price="${p.price}">Acquire · €${Number(p.price || 0).toLocaleString()}</button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join("");
+
+            grid.querySelectorAll("[data-open-dossier]").forEach((el) => {
+              el.addEventListener("click", () => openDossier(el.getAttribute("data-open-dossier")));
+            });
+            grid.querySelectorAll(".add-to-cart").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                cart.push({ title: btn.dataset.title, price: Number(btn.dataset.price) });
+                renderCart();
+                openCart();
+              });
+            });
+          }
+
+          const counts = { all: data.pieces.length, ceiling: 0, wall: 0, table: 0 };
+          data.pieces.forEach((p) => { if (counts[p.mount] !== undefined) counts[p.mount]++; });
+          document.querySelectorAll("[data-filter]").forEach((pill) => {
+            const f = pill.dataset.filter;
+            if (f === "all") pill.textContent = `All 1-of-1 Pieces (${counts.all})`;
+            else if (f === "ceiling") pill.textContent = `Ceiling Branches (${counts.ceiling})`;
+            else if (f === "wall") pill.textContent = `Wall Sconces (${counts.wall})`;
+            else if (f === "table") pill.textContent = `Root-Standing Sculptures (${counts.table})`;
+          });
+          renderStage();
+        } catch {
+          // Fallback silently to static embedded pieces
+        }
+      })();
     })();
   </script>
 </body>
