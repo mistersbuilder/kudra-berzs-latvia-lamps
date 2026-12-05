@@ -888,7 +888,9 @@
         left: 0;
         right: 0;
         bottom: 0;
-        z-index: 32;
+        z-index: 34;
+        transform: translateZ(0);
+        -webkit-transform: translateZ(0);
         background: rgba(43, 19, 6, 0.97);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
@@ -915,6 +917,8 @@
         position: relative;
         transition: background 0.14s ease, color 0.14s ease;
       }
+      .mb-tab svg,
+      .mb-tab span { pointer-events: none; }
       .mb-tab svg { width: 18px; height: 18px; }
       .mb-tab.active {
         background: rgba(180, 83, 9, 0.55);
@@ -1095,6 +1099,6 @@
     </div>
   </div>
 
-  <script src="./admin-app.js"></script>
+  <script src="./admin-app.js?v=20261205-3"></script>
 </body>
 </html>

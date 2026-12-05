@@ -479,13 +479,15 @@
 
   function navigate(pageId) {
     state.page = pageId;
-    window.location.hash = pageId;
+    if (window.location.hash !== "#" + pageId) {
+      window.location.hash = pageId;
+    }
     const flat = NAV_GROUPS.flatMap((g) => g.items);
     const meta = flat.find((x) => x.id === pageId);
     $("topbarTitle").textContent = meta ? meta.label : "Dashboard";
     renderSidebar();
     renderPage();
-    window.scrollTo({ top: 0, behavior: "instant" });
+    window.scrollTo(0, 0);
   }
 
   function renderAll() {
@@ -701,7 +703,7 @@
     }
 
     if (!browserKey) {
-      throw new Error("Add your Google Gemini API key below (or set GEMINI_API_KEY in .env) to generate studio lamp photos.");
+      throw new Error("Paste your Google Gemini API key above (or tap Demo Studio Render to preview & publish without a key).");
     }
 
     const parts = [{ text: buildLampPrompt(angle, f, Boolean(state.studio.sourceDataUrl)) }];
@@ -761,6 +763,62 @@
         profile: "Side / Spec Profile"
       }[a] || a
     );
+  }
+
+  async function generateDemoAngle(angle) {
+    const f = state.studio.form;
+    const mountFallback = {
+      ceiling: "../images/branch-ceiling-m-led.jpg",
+      wall: "../images/branch-wall-m-edison.jpg",
+      table: "../images/branch-table-m-edison.jpg"
+    };
+    const baseSrc = state.studio.sourceDataUrl || mountFallback[f.mount] || "../images/branch-ceiling-m-led.jpg";
+    const img = await new Promise((resolve, reject) => {
+      const el = new Image();
+      el.crossOrigin = "anonymous";
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error("Could not load studio preview image."));
+      el.src = baseSrc;
+    });
+    const w = 800;
+    const h = 600;
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = f.backgroundStyle === "warm-linen" ? "#F5F2EC" : "#FFFFFF";
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle warm 2700K glow behind silhouette
+    const glow = ctx.createRadialGradient(w * 0.5, h * 0.52, 24, w * 0.5, h * 0.52, 260);
+    glow.addColorStop(0, "rgba(245, 180, 75, 0.22)");
+    glow.addColorStop(1, "rgba(245, 180, 75, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, h);
+
+    // Frame angle variation cleanly (hero, 45°, macro detail crop, side profile)
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    if (angle === "three-quarter") {
+      ctx.scale(-0.92, 0.92);
+      ctx.rotate(-0.04);
+    } else if (angle === "detail") {
+      ctx.scale(1.38, 1.38);
+    } else if (angle === "profile") {
+      ctx.scale(0.84, 0.84);
+      ctx.rotate(0.03);
+    }
+    const scale = Math.min((w * 0.82) / img.naturalWidth, (h * 0.78) / img.naturalHeight);
+    const dw = img.naturalWidth * scale;
+    const dh = img.naturalHeight * scale;
+    ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+    ctx.restore();
+
+    let dataUrl = canvas.toDataURL("image/jpeg", 0.88);
+    if (f.backgroundStyle === "transparent") {
+      dataUrl = await whiteToTransparent(dataUrl);
+    }
+    return { angle, label: angleLabel(angle) + " (Preview)", dataUrl };
   }
 
   async function publishStudioPiece() {
@@ -1106,10 +1164,11 @@
               </div>
             </div>
 
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-amber" id="runGenBtn" ${state.studio.busy ? "disabled" : ""} style="flex:1;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-amber" id="runGenBtn" ${state.studio.busy ? "disabled" : ""} style="flex:1;min-width:190px;">
                 ${state.studio.busy ? "Generating Studio Images..." : "Generate Studio Photos (AI)"}
               </button>
+              <button type="button" class="btn btn-dark" id="runDemoGenBtn" ${state.studio.busy ? "disabled" : ""}>Demo Render (No Key)</button>
               <button type="button" class="btn" id="runCopyBtn" ${state.studio.busy ? "disabled" : ""}>AI Draft Copy</button>
             </div>
 
@@ -1189,6 +1248,10 @@
       `;
 
       const bindForm = () => {
+        const keyInput = $("stGeminiKey");
+        if (keyInput && keyInput.value.trim()) {
+          localStorage.setItem(GEMINI_KEY_STORAGE, keyInput.value.trim());
+        }
         f.conceptPrompt = $("stConcept")?.value || "";
         f.mount = $("stMount")?.value || "ceiling";
         f.bulbStyle = $("stBulbStyle")?.value || "st64-amber";
@@ -1210,12 +1273,44 @@
       $("studioResetBtn")?.addEventListener("click", () => { resetStudioForNew(); renderPage(); });
       ws.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => navigate(b.dataset.goto)));
       $("saveGemKeyBtn")?.addEventListener("click", () => {
+        bindForm();
         const val = ($("stGeminiKey")?.value || "").trim();
         if (val) localStorage.setItem(GEMINI_KEY_STORAGE, val);
         else localStorage.removeItem(GEMINI_KEY_STORAGE);
         state.studio.statusMsg = val ? "Gemini API key saved in browser localStorage." : "Gemini API key cleared.";
         state.studio.statusKind = "ok";
         renderPage();
+      });
+      $("runDemoGenBtn")?.addEventListener("click", async () => {
+        bindForm();
+        const angles = Object.keys(f.angles).filter((k) => f.angles[k]);
+        if (!angles.length) {
+          state.studio.statusMsg = "Select at least one studio angle.";
+          state.studio.statusKind = "err";
+          renderPage();
+          return;
+        }
+        state.studio.busy = true;
+        state.studio.statusMsg = `Building ${angles.length} studio preview render(s)...`;
+        state.studio.statusKind = "";
+        renderPage();
+        try {
+          for (const ang of angles) {
+            const gen = await generateDemoAngle(ang);
+            const idx = state.studio.gallery.findIndex((g) => g.angle === ang);
+            if (idx >= 0) state.studio.gallery[idx] = gen;
+            else state.studio.gallery.push(gen);
+          }
+          if (!f.name.trim()) f.name = `Mystery ${f.mount[0].toUpperCase() + f.mount.slice(1)} Luminaire · ${state.pieces.length + 1}`;
+          state.studio.statusMsg = `Created ${angles.length} demo studio angle(s) ready to review & publish to the landing page.`;
+          state.studio.statusKind = "ok";
+        } catch (err) {
+          state.studio.statusMsg = err.message || "Preview render failed";
+          state.studio.statusKind = "err";
+        } finally {
+          state.studio.busy = false;
+          renderPage();
+        }
       });
       $("branchFileInput")?.addEventListener("change", async (e) => {
         bindForm();
@@ -1270,10 +1365,11 @@
       $("runCopyBtn")?.addEventListener("click", async () => {
         bindForm();
         const key = (localStorage.getItem(GEMINI_KEY_STORAGE) || "").trim();
-        if (!key && !(state.health && state.health.geminiConfigured)) {
+        if (!key) {
+          if (!f.name.trim()) f.name = `Vidzeme ${f.mount[0].toUpperCase() + f.mount.slice(1)} Piece · ${state.pieces.length + 1}`;
           f.desc = `Singular 1-of-1 ${f.mount} luminaire handcrafted in Riga from ${f.timber}, featuring a ${f.ledStripCm} cm 2700K CRI 98 LED seam${f.bulbCount > 0 ? ` and ${f.bulbCount} vintage Edison bulbs` : ""}.`;
           f.critique = `Curator Review: Recovered from ${f.forest} and cured for 18 months to 7–9% MC for dry Nordic interiors.`;
-          state.studio.statusMsg = "Drafted collector description & curator note locally (add Gemini key for bespoke AI prose).";
+          state.studio.statusMsg = "Drafted title, collector description & curator note (add Gemini key above for bespoke AI prose).";
           state.studio.statusKind = "ok";
           renderPage();
           return;
@@ -1469,6 +1565,9 @@
     }
 
     if (state.page === "invoices") {
+      const rows = state.invoices
+        .map((inv, idx) => ({ inv, idx }))
+        .filter(({ inv }) => !q || `${inv.no} ${inv.client} ${inv.country} ${inv.status}`.toLowerCase().includes(q));
       ws.innerHTML = `
         <div class="page-head">
           <div><h2>Invoices</h2><p>Collector invoices (LV 21% PVN) and EU B2B Reverse-Charge Nordic architect invoices.</p></div>
@@ -1477,7 +1576,7 @@
         <div class="panel"><div class="table-wrap"><table>
           <thead><tr><th>Invoice #</th><th>Client</th><th>Country</th><th>Net</th><th>VAT</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
           <tbody>
-            ${state.invoices.map((inv, idx) => `
+            ${rows.length ? rows.map(({ inv, idx }) => `
               <tr>
                 <td class="tabular"><strong>${esc(inv.no)}</strong></td>
                 <td>${esc(inv.client)}</td>
@@ -1487,7 +1586,7 @@
                 <td class="tabular"><strong>${eur(inv.total)}</strong></td>
                 <td><button type="button" class="btn btn-sm" data-inv-toggle="${idx}">${esc(inv.status)}</button></td>
                 <td class="tabular">${esc(inv.date)}</td>
-              </tr>`).join("")}
+              </tr>`).join("") : `<tr><td colspan="8" style="text-align:center;color:var(--muted);">No matching invoices.</td></tr>`}
           </tbody>
         </table></div></div>`;
       ws.querySelectorAll("[data-inv-toggle]").forEach((b) =>
@@ -1531,6 +1630,9 @@
     }
 
     if (state.page === "viewings") {
+      const rows = state.viewings
+        .map((v, idx) => ({ v, idx }))
+        .filter(({ v }) => !q || `${v.id} ${v.client} ${v.city} ${v.country} ${v.item} ${v.status}`.toLowerCase().includes(q));
       ws.innerHTML = `
         <div class="page-head">
           <div><h2>Showroom &amp; Nordic Sample Coffers</h2><p>Manage complimentary 14-day Latvia home placements and 48h DHL Timber &amp; Brass Coffer dispatches.</p></div>
@@ -1538,7 +1640,7 @@
         <div class="panel"><div class="table-wrap"><table>
           <thead><tr><th>Ref</th><th>Client / Studio</th><th>Location</th><th>Request</th><th>Status</th><th>Date</th></tr></thead>
           <tbody>
-            ${state.viewings.map((v, idx) => `
+            ${rows.length ? rows.map(({ v, idx }) => `
               <tr>
                 <td class="tabular"><strong>${esc(v.id)}</strong></td>
                 <td>${esc(v.client)}<div style="font-size:0.74rem;color:var(--muted);">${esc(v.email)}</div></td>
@@ -1550,7 +1652,7 @@
                   </select>
                 </td>
                 <td class="tabular">${esc(v.date)}</td>
-              </tr>`).join("")}
+              </tr>`).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">No matching showroom requests.</td></tr>`}
           </tbody>
         </table></div></div>`;
       ws.querySelectorAll("[data-vw-st]").forEach((s) =>
@@ -1589,6 +1691,7 @@
     }
 
     if (state.page === "clients") {
+      const rows = state.clients.filter((c) => !q || `${c.name} ${c.email} ${c.country} ${c.tier} ${c.notes}`.toLowerCase().includes(q));
       ws.innerHTML = `
         <div class="page-head">
           <div><h2>Clients &amp; Nordic Trade Directory</h2><p>Private collectors, Scandinavian interior architecture practices, and hospitality specifiers.</p></div>
@@ -1597,14 +1700,14 @@
         <div class="panel"><div class="table-wrap"><table>
           <thead><tr><th>Client / Studio</th><th>Country</th><th>Tier</th><th>Lifetime Allocation</th><th>Notes</th></tr></thead>
           <tbody>
-            ${state.clients.map((c) => `
+            ${rows.length ? rows.map((c) => `
               <tr>
                 <td><strong>${esc(c.name)}</strong><div style="font-size:0.74rem;color:var(--muted);">${esc(c.email)}</div></td>
                 <td>${esc(c.country)}</td>
                 <td><span class="badge badge-soft">${esc(c.tier)}</span></td>
                 <td class="tabular">${eur(c.spend)}</td>
                 <td style="color:var(--muted);">${esc(c.notes)}</td>
-              </tr>`).join("")}
+              </tr>`).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--muted);">No matching clients.</td></tr>`}
           </tbody>
         </table></div></div>`;
       $("addClientBtn")?.addEventListener("click", () => {
@@ -1635,6 +1738,9 @@
     }
 
     if (state.page === "purchases") {
+      const rows = state.purchases
+        .map((p, idx) => ({ p, idx }))
+        .filter(({ p }) => !q || `${p.po} ${p.supplier} ${p.item} ${p.status}`.toLowerCase().includes(q));
       ws.innerHTML = `
         <div class="page-head">
           <div><h2>Purchases (Atelier Sourcing)</h2><p>Forestry recovery, kiln drying, CRI 98 electronics, and Riga metalworks supplier orders.</p></div>
@@ -1643,7 +1749,7 @@
         <div class="panel"><div class="table-wrap"><table>
           <thead><tr><th>PO #</th><th>Supplier</th><th>Description</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
           <tbody>
-            ${state.purchases.map((p, idx) => `
+            ${rows.length ? rows.map(({ p, idx }) => `
               <tr>
                 <td class="tabular"><strong>${esc(p.po)}</strong></td>
                 <td>${esc(p.supplier)}</td>
@@ -1651,7 +1757,7 @@
                 <td class="tabular">${eur(p.amount)}</td>
                 <td><button type="button" class="btn btn-sm" data-po-st="${idx}">${esc(p.status)}</button></td>
                 <td class="tabular">${esc(p.date)}</td>
-              </tr>`).join("")}
+              </tr>`).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">No matching purchase orders.</td></tr>`}
           </tbody>
         </table></div></div>`;
       ws.querySelectorAll("[data-po-st]").forEach((b) =>
@@ -1689,6 +1795,9 @@
     }
 
     if (state.page === "blog") {
+      const rows = state.blog
+        .map((p, idx) => ({ p, idx }))
+        .filter(({ p }) => !q || `${p.title} ${p.slug} ${p.excerpt} ${p.status}`.toLowerCase().includes(q));
       ws.innerHTML = `
         <div class="page-head">
           <div><h2>Blog &amp; Provenance Journal</h2><p>Editorial stories on Mystery Forest harvests, timber curing, and Nordic lighting projects.</p></div>
@@ -1697,14 +1806,14 @@
         <div class="panel"><div class="table-wrap"><table>
           <thead><tr><th>Title</th><th>Slug</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
           <tbody>
-            ${state.blog.map((p, idx) => `
+            ${rows.length ? rows.map(({ p, idx }) => `
               <tr>
                 <td><strong>${esc(p.title)}</strong><div style="font-size:0.75rem;color:var(--muted);">${esc(p.excerpt)}</div></td>
                 <td><code>/${esc(p.slug)}</code></td>
                 <td><span class="badge ${p.status === "Published" ? "badge-ok" : "badge-warn"}">${esc(p.status)}</span></td>
                 <td class="tabular">${esc(p.date)}</td>
                 <td><button type="button" class="btn btn-sm" data-pub-post="${idx}">${p.status === "Published" ? "Unpublish" : "Publish"}</button></td>
-              </tr>`).join("")}
+              </tr>`).join("") : `<tr><td colspan="5" style="text-align:center;color:var(--muted);">No matching articles.</td></tr>`}
           </tbody>
         </table></div></div>`;
       ws.querySelectorAll("[data-pub-post]").forEach((b) =>
@@ -1742,12 +1851,15 @@
     }
 
     if (state.page === "reviews") {
+      const rows = state.reviews
+        .map((r, idx) => ({ r, idx }))
+        .filter(({ r }) => !q || `${r.author} ${r.piece} ${r.text} ${r.status}`.toLowerCase().includes(q));
       ws.innerHTML = `
         <div class="page-head"><div><h2>Reviews Moderation</h2><p>Approve collector and interior architect testimonials for the storefront.</p></div></div>
         <div class="panel"><div class="table-wrap"><table>
           <thead><tr><th>Author</th><th>Piece</th><th>Rating</th><th>Review</th><th>Status</th><th>Action</th></tr></thead>
           <tbody>
-            ${state.reviews.map((r, idx) => `
+            ${rows.length ? rows.map(({ r, idx }) => `
               <tr>
                 <td><strong>${esc(r.author)}</strong></td>
                 <td>${esc(r.piece)}</td>
@@ -1755,7 +1867,7 @@
                 <td style="max-width:360px;">${esc(r.text)}</td>
                 <td><span class="badge ${r.status === "Published" ? "badge-ok" : "badge-warn"}">${esc(r.status)}</span></td>
                 <td><button type="button" class="btn btn-sm" data-rev-tog="${idx}">${r.status === "Published" ? "Hide" : "Approve"}</button></td>
-              </tr>`).join("")}
+              </tr>`).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">No matching reviews.</td></tr>`}
           </tbody>
         </table></div></div>`;
       ws.querySelectorAll("[data-rev-tog]").forEach((b) =>
@@ -1983,21 +2095,31 @@
     renderPage();
   });
 
-  // Mobile Persistent Bottom Navigation Bar
-  $("mobileBottomNav")?.querySelectorAll("[data-mb-nav]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.dataset.mbNav;
-      if (target === "ai-studio" && state.page !== "ai-studio") {
-        resetStudioForNew();
-      }
-      navigate(target);
-      $("sidebar").classList.remove("mobile-open");
-      $("sbOverlay").classList.remove("open");
-    });
+  // Mobile Persistent Bottom Navigation Bar (delegated for reliable touch/click)
+  $("mobileBottomNav")?.addEventListener("click", (e) => {
+    const more = e.target.closest("#mobMoreMenuBtn");
+    if (more) {
+      $("sidebar").classList.toggle("mobile-open");
+      $("sbOverlay").classList.toggle("open");
+      return;
+    }
+    const tab = e.target.closest("[data-mb-nav]");
+    if (!tab) return;
+    const target = tab.dataset.mbNav;
+    if (target === "ai-studio" && state.page !== "ai-studio") {
+      resetStudioForNew();
+    }
+    navigate(target);
+    $("sidebar").classList.remove("mobile-open");
+    $("sbOverlay").classList.remove("open");
   });
-  $("mobMoreMenuBtn")?.addEventListener("click", () => {
-    $("sidebar").classList.toggle("mobile-open");
-    $("sbOverlay").classList.toggle("open");
+
+  window.addEventListener("hashchange", () => {
+    const h = (window.location.hash || "").replace(/^#/, "");
+    const flat = NAV_GROUPS.flatMap((g) => g.items);
+    if (h && flat.some((x) => x.id === h) && state.page !== h && state.user) {
+      navigate(h);
+    }
   });
 
   // Reusable In-App Quick Form Modal

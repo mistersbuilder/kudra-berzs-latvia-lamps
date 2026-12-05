@@ -1979,6 +1979,8 @@
         right: 0;
         bottom: 0;
         z-index: 80;
+        transform: translateZ(0);
+        -webkit-transform: translateZ(0);
         background: rgba(250, 248, 245, 0.96);
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
@@ -2011,6 +2013,10 @@
         cursor: pointer;
         position: relative;
         transition: background 0.15s ease, color 0.15s ease;
+      }
+      .mob-bar-btn svg,
+      .mob-bar-btn span {
+        pointer-events: none;
       }
       .mob-bar-btn:active,
       .mob-bar-btn.active {
@@ -2152,6 +2158,201 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 14px;
+      }
+    }
+
+    /* ── Production UI/UX Polish (Desktop Above-the-Fold + 320px–768px Mobile Ergonomics) ── */
+    :focus-visible {
+      outline: 2px solid var(--accent-amber);
+      outline-offset: 2px;
+    }
+
+    @media (min-width: 981px) {
+      .hero {
+        padding: 34px 0 52px;
+      }
+      .hero-grid {
+        gap: 36px;
+        align-items: center;
+      }
+      .stage-card {
+        padding: 20px 22px;
+      }
+      .stage-viewport {
+        height: 296px;
+        padding: 16px;
+      }
+      .stage-viewport img {
+        max-height: 264px;
+      }
+      .stage-provenance-bar {
+        padding: 12px 0 8px;
+      }
+      .stage-controls {
+        gap: 10px;
+        padding-top: 12px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* Inline dot inside top announcement ribbon so it never orphans on its own line */
+      .ribbon-tag {
+        display: block;
+        text-align: center;
+        white-space: normal;
+        line-height: 1.42;
+      }
+      .ribbon-dot {
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 6px;
+        transform: translateY(-1px);
+      }
+
+      /* Accessible 40px+ tap targets on footer links & brand */
+      .brand {
+        min-height: 44px;
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+      }
+      .brand-text {
+        min-width: 0;
+        overflow: hidden;
+      }
+      .brand-title,
+      .brand-sub {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .footer-legal {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+      }
+      .footer-legal a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 6px 2px;
+      }
+      footer {
+        padding-bottom: calc(98px + env(safe-area-inset-bottom, 0px));
+      }
+
+      /* Mobile Dossier bottom-sheet: pin navigation/close controls cleanly */
+      .dossier-modal {
+        display: flex;
+        flex-direction: column;
+      }
+      .dossier-visual-col {
+        padding-bottom: 12px;
+      }
+      .dossier-photo-stage {
+        height: 210px;
+      }
+      .dossier-photo-stage img {
+        max-height: 186px;
+      }
+      .dossier-nav-row {
+        position: sticky;
+        top: 0;
+        z-index: 12;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border-hairline);
+      }
+    }
+
+    @media (max-width: 640px) {
+      /* Crisp hero eyebrow without double-spaced wrap gap */
+      .mystery-crest-pill,
+      .eyebrow {
+        row-gap: 4px;
+        line-height: 1.45;
+      }
+
+      /* Horizontal swipeable Collection Filter Pills (matches .filter-pills in DOM) */
+      .filter-pills {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 8px;
+        margin: 0 -18px;
+        padding: 4px 18px 8px;
+        scrollbar-width: none;
+        width: calc(100% + 36px);
+      }
+      .filter-pills::-webkit-scrollbar {
+        display: none;
+      }
+      .filter-pill {
+        flex-shrink: 0;
+        white-space: nowrap;
+        min-height: 42px;
+        padding: 0 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Stage action bar stacks cleanly with full-width 48px CTAs */
+      .stage-action-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .stage-action-btns {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        width: 100%;
+      }
+      .stage-action-btns .btn {
+        width: 100%;
+        min-height: 46px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      /* Prevent header right-edge overflow on 320px–420px phones (e.g., iPhone SE / 375px) */
+      .container {
+        width: calc(100% - 28px);
+      }
+      .header-inner {
+        gap: 6px;
+      }
+      .brand {
+        font-size: 0.94rem;
+      }
+      .brand-sub {
+        font-size: 0.52rem;
+        letter-spacing: 0.04em;
+      }
+      .header-actions {
+        gap: 6px;
+      }
+      .cart-btn {
+        padding: 0 10px;
+        font-size: 0.76rem;
+        gap: 5px;
+      }
+      .filter-pills {
+        margin: 0 -14px;
+        padding: 4px 14px 8px;
+        width: calc(100% + 28px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
