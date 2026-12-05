@@ -2862,6 +2862,15 @@
         try {
           let data = null;
 
+          // 0) Instant browser preview saved by Atelier Studio (admin.html) on GitHub Pages
+          try {
+            const localPreview = localStorage.getItem("kudra_studio_preview_catalog");
+            if (localPreview) {
+              const parsed = JSON.parse(localPreview);
+              if (Array.isArray(parsed.pieces) && parsed.pieces.length > 0) data = parsed;
+            }
+          } catch {}
+
           // 1) Optional direct Sundun-ecom Supabase connection (URL params, localStorage, or backend-config.json)
           let sbCfg = null;
           try {

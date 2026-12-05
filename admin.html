@@ -667,9 +667,15 @@
         <span class="status-dot" id="stGemini"><i></i>Gemini Image: checking…</span>
         <span class="status-dot" id="stGithub"><i></i>Publish Target: checking…</span>
       </div>
-      <div class="pin-box" id="pinBox" style="display:none;">
-        <label for="adminPinInput" style="font-size:0.74rem;color:var(--muted);">Admin PIN:</label>
-        <input id="adminPinInput" type="password" placeholder="Enter PIN" autocomplete="off" />
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div class="pin-box" id="apiKeyBox" style="display:none;">
+          <label for="browserGeminiKeyInput" style="font-size:0.74rem;color:var(--muted);">Google API Key:</label>
+          <input id="browserGeminiKeyInput" type="password" placeholder="AIza... (saved locally)" autocomplete="off" style="width:190px;" />
+        </div>
+        <div class="pin-box" id="pinBox" style="display:none;">
+          <label for="adminPinInput" style="font-size:0.74rem;color:var(--muted);">Admin PIN:</label>
+          <input id="adminPinInput" type="password" placeholder="Enter PIN" autocomplete="off" />
+        </div>
       </div>
     </div>
 
@@ -925,6 +931,38 @@
       return $("adminPinInput").value.trim() || sessionStorage.getItem("kb_admin_pin") || "";
     }
 
+    function getBrowserGeminiKey() {
+      return ($("browserGeminiKeyInput")?.value || "").trim() || localStorage.getItem("kb_browser_gemini_key") || "";
+    }
+
+    function refreshStatusBadges() {
+      const serverGemini = Boolean(state.health?.geminiConfigured);
+      const browserKey = getBrowserGeminiKey();
+      const serverPublish = Boolean(state.health?.githubConfigured || state.health?.localFsMode);
+
+      if (serverGemini) {
+        $("stGemini").className = "status-dot ok";
+        $("stGemini").innerHTML = `<i></i>Gemini Image (${state.health.imageModel}): Ready (Server)`;
+        $("apiKeyBox").style.display = "none";
+      } else if (browserKey) {
+        $("stGemini").className = "status-dot ok";
+        $("stGemini").innerHTML = "<i></i>Gemini Image (Nano Banana 2): Ready (Browser Google API)";
+        $("apiKeyBox").style.display = "flex";
+      } else {
+        $("stGemini").className = "status-dot warn";
+        $("stGemini").innerHTML = "<i></i>Enter your Google AI Studio Key (AIza…) →";
+        $("apiKeyBox").style.display = "flex";
+      }
+
+      if (serverPublish) {
+        $("stGithub").className = "status-dot ok";
+        $("stGithub").innerHTML = `<i></i>Publish: ${state.health.localFsMode ? "Local Dev Filesystem" : state.health.repo}`;
+      } else {
+        $("stGithub").className = "status-dot ok";
+        $("stGithub").innerHTML = "<i></i>Live Storefront Preview: Ready (Browser Sync)";
+      }
+    }
+
     function apiHeaders() {
       const h = { "Content-Type": "application/json" };
       const pin = getPin();
@@ -944,34 +982,49 @@
     }
 
     async function checkHealth() {
+      const savedKey = localStorage.getItem("kb_browser_gemini_key") || "";
+      if (savedKey && $("browserGeminiKeyInput")) $("browserGeminiKeyInput").value = savedKey;
       try {
         const res = await fetch("/api/health");
         if (!res.ok) throw new Error("No API");
         const data = await res.json();
         state.health = data;
-        $("stGemini").className = "status-dot " + (data.geminiConfigured ? "ok" : "warn");
-        $("stGemini").innerHTML = `<i></i>Gemini Image (${data.imageModel}): ${data.geminiConfigured ? "Ready" : "Add GEMINI_API_KEY in Vercel"}`;
-        $("stGithub").className = "status-dot " + (data.githubConfigured || data.localFsMode ? "ok" : "warn");
-        $("stGithub").innerHTML = `<i></i>Publish: ${data.localFsMode ? "Local Dev Filesystem" : data.githubConfigured ? data.repo : "Add GITHUB_TOKEN in Vercel"}`;
         if (data.pinRequired) {
           $("pinBox").style.display = "flex";
           const saved = sessionStorage.getItem("kb_admin_pin");
           if (saved) $("adminPinInput").value = saved;
         }
       } catch {
-        $("stGemini").className = "status-dot warn";
-        $("stGemini").innerHTML = "<i></i>Static Preview Mode (Deploy on Vercel or run npm run dev for AI API)";
-        $("stGithub").className = "status-dot warn";
-        $("stGithub").innerHTML = "<i></i>Publish API offline";
+        state.health = null;
       }
+      refreshStatusBadges();
     }
 
     $("adminPinInput").addEventListener("input", (e) => {
       sessionStorage.setItem("kb_admin_pin", e.target.value.trim());
     });
 
+    $("browserGeminiKeyInput").addEventListener("input", (e) => {
+      const v = e.target.value.trim();
+      if (v) localStorage.setItem("kb_browser_gemini_key", v);
+      else localStorage.removeItem("kb_browser_gemini_key");
+      refreshStatusBadges();
+    });
+
     async function loadCatalog() {
       try {
+        const serverPublish = Boolean(state.health?.githubConfigured || state.health?.localFsMode);
+        if (!serverPublish) {
+          const cached = localStorage.getItem("kudra_studio_preview_catalog");
+          if (cached) {
+            const parsed = JSON.parse(cached);
+            if (Array.isArray(parsed.pieces) && parsed.pieces.length) {
+              state.pieces = parsed.pieces;
+              renderGrid();
+              return;
+            }
+          }
+        }
         let res = await fetch("/api/catalog").catch(() => null);
         if (!res || !res.ok) res = await fetch("catalog.json?t=" + Date.now());
         const data = await res.json();
@@ -1341,27 +1394,162 @@
       });
     }
 
-    async function callGenerateSingleAngle(angle, heroRefDataUrl) {
-      const resp = await fetch("/api/generate-lamp", {
-        method: "POST",
-        headers: apiHeaders(),
-        body: JSON.stringify({
-          imageBase64: state.rawBranchDataUrl,
-          mimeType: state.rawBranchMime,
-          heroReferenceBase64: heroRefDataUrl || undefined,
-          angle,
-          mount: $("fMount").value,
-          bulbStyle: state.bulbStyle,
-          bulbCount: state.bulbCount,
-          ledLengthCm: state.ledLengthCm,
-          cordLengthCm: state.cordLengthCm,
-          backgroundStyle: state.backgroundStyle,
-          customNotes: $("customNotesInput").value
-        })
+    const BROWSER_BULB_DESCRIPTIONS = {
+      "st64-amber": "hand-blown ST64 amber-tinted teardrop antique Edison filament bulbs (warm 2200K glowing spiral tungsten filament) in aged solid brass sockets",
+      "g95-smoked": "hand-blown G95 oversized smoked-glass globe antique Edison bulbs (warm 2200K golden filament) in brushed antique brass sockets",
+      "t45-tubular": "hand-blown T45 elongated tubular vintage Edison filament bulbs inside minimalist aged solid brass wire cages",
+      "g125-spiral": "hand-blown G125 sculptural spiral-filament amber antique globes in turned matte-black and solid brass holders",
+      "none": "no hanging bulbs (pure architectural concealed LED illumination only)"
+    };
+
+    const BROWSER_MOUNT_DESCRIPTIONS = {
+      ceiling: "a luxury sculptural ceiling-suspended branch chandelier",
+      wall: "a luxury sculptural wall-mounted branch sconce floating slightly off the wall on concealed solid brass standoffs",
+      table: "a luxury sculptural freestanding table/console root-and-branch lamp"
+    };
+
+    const BROWSER_ANGLE_DIRECTIVES = {
+      hero: "CAMERA ANGLE: Straight-on centered hero studio elevation shot showing the entire luminaire clearly from end to end with generous pure white gallery margins, razor-sharp 4K architectural product photography.",
+      "three-quarter": "CAMERA ANGLE: 45-degree three-quarter studio perspective of the EXACT SAME wood branch luminaire, revealing three-dimensional branch curvature, bark relief depth, staggered antique bulb placement, and warm LED glow.",
+      detail: "CAMERA ANGLE: Intimate macro craftsmanship close-up of the EXACT SAME wood branch luminaire, focusing tightly on the hand-polished wood grain, natural bark fissure, turned solid brass socket, braided textile cord knot, glowing vintage filament, and recessed warm LED channel.",
+      profile: "CAMERA ANGLE: Clean architectural side/underside profile view of the EXACT SAME wood branch luminaire, highlighting the silhouette, recessed LED channel underside, cord routing, and overall proportion for product specification sheets."
+    };
+
+    function buildBrowserLampPrompt(angle) {
+      const mount = $("fMount").value;
+      const bulbDesc = BROWSER_BULB_DESCRIPTIONS[state.bulbStyle] || BROWSER_BULB_DESCRIPTIONS["st64-amber"];
+      const bulbLine =
+        state.bulbStyle === "none" || state.bulbCount <= 0
+          ? "Do NOT add any hanging lightbulbs; illuminate exclusively with the recessed warm LED channel."
+          : `Attach exactly ${state.bulbCount} ${bulbDesc}, suspended naturally and artistically from the branch at subtle staggered heights.`;
+      const ledLine =
+        state.ledLengthCm > 0
+          ? `Integrate a flush, hand-milled ${state.ledLengthCm} cm warm 2700K CRI 98 optical-silicone recessed LED light strip inlaid along the natural contour/cleft of the wood, casting a soft amber architectural glow onto the polished grain.`
+          : "Do NOT add any linear LED strip; illuminate only with the antique bulbs.";
+      const cordLine =
+        state.cordLengthCm > 0
+          ? `Use braided matte-black / dark Riga linen textile suspension cords (proportionate to ${state.cordLengthCm} cm drop length) with refined turned solid brass ceiling canopy/cord grips neatly routed along the wood.`
+          : "Keep wiring completely concealed with minimal solid brass mounting hardware and no long hanging suspension cords.";
+      const bgLine =
+        state.backgroundStyle === "cutout"
+          ? "Completely remove the original background and place the finished luminaire isolated on an absolutely uniform, flat pure white (#FFFFFF) seamless cutout background with zero floor horizon, zero room elements, and clean crisp edges suitable for instant background-free transparency cutout."
+          : "Completely remove the original background and place the finished luminaire on a pristine, gallery-grade seamless pure white (#FFFFFF) architectural studio sweep with subtle soft contact shadow only where physically natural, zero clutter, zero room furniture.";
+      const notes = $("customNotesInput").value.trim();
+      return [
+        "Transform the raw photographed wood branch into a museum-grade luxury architectural lighting piece by KŪDRA & BĒRZS (Riga, Latvia).",
+        `Product form: ${BROWSER_MOUNT_DESCRIPTIONS[mount] || BROWSER_MOUNT_DESCRIPTIONS.ceiling}.`,
+        "CRITICAL FIDELITY: Preserve the EXACT silhouette, forks, knots, bends, and natural organic character of the photographed branch in the reference image. Do NOT replace it with a generic branch.",
+        "WOOD POLISHING & QUALITY: Clean, hand-sand, and oil-polish the wood to a rich satin-matte artisanal finish, enhancing fine wood grain, natural cracks, and tactile bark texture while dramatically upgrading image sharpness, dynamic range, and commercial studio lighting quality.",
+        bulbLine,
+        ledLine,
+        cordLine,
+        bgLine,
+        BROWSER_ANGLE_DIRECTIVES[angle] || BROWSER_ANGLE_DIRECTIVES.hero,
+        "No text, no watermarks, no logos, no labels, no hands, no people.",
+        notes ? `Additional artisan instructions: ${notes}` : ""
+      ].filter(Boolean).join("\n\n");
+    }
+
+    function stripDataPrefix(dataUrl) {
+      const idx = String(dataUrl || "").indexOf("base64,");
+      return idx >= 0 ? dataUrl.slice(idx + 7) : String(dataUrl || "");
+    }
+
+    async function callBrowserGeminiDirect(apiKey, angle, heroRefDataUrl) {
+      const parts = [
+        { text: buildBrowserLampPrompt(angle) },
+        { inlineData: { mimeType: state.rawBranchMime || "image/jpeg", data: stripDataPrefix(state.rawBranchDataUrl) } }
+      ];
+      if (heroRefDataUrl && angle !== "hero") {
+        parts.push({
+          text: "Second reference image is the finalized Hero studio shot of this exact luminaire. Match its exact polished wood tone, antique bulbs, LED strip, and brass hardware from the requested new camera angle:"
+        });
+        parts.push({ inlineData: { mimeType: "image/png", data: stripDataPrefix(heroRefDataUrl) } });
+      }
+      let lastErr = null;
+      for (const model of ["gemini-3.1-flash-image-preview", "gemini-2.5-flash-image"]) {
+        try {
+          const resp = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ role: "user", parts }],
+                generationConfig: { responseModalities: ["IMAGE", "TEXT"], imageConfig: { aspectRatio: "4:3" } }
+              })
+            }
+          );
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) {
+            lastErr = new Error(data?.error?.message || `Gemini HTTP ${resp.status}`);
+            continue;
+          }
+          const outParts = data?.candidates?.[0]?.content?.parts || [];
+          for (const p of outParts) {
+            const inline = p.inlineData || p.inline_data;
+            if (inline?.data) {
+              return `data:${inline.mimeType || inline.mime_type || "image/png"};base64,${inline.data}`;
+            }
+          }
+          lastErr = new Error("Gemini returned no image output.");
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error("Google Gemini Image generation failed.");
+    }
+
+    async function compressForPreviewStorage(dataUrl, maxDim = 900) {
+      if (!dataUrl || !dataUrl.startsWith("data:")) return dataUrl;
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          const isPng = dataUrl.startsWith("data:image/png") && state.backgroundStyle === "cutout";
+          resolve(c.toDataURL(isPng ? "image/png" : "image/jpeg", 0.84));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
       });
-      const data = await resp.json().catch(() => ({}));
-      if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
-      let finalDataUrl = data.imageDataUrl;
+    }
+
+    async function callGenerateSingleAngle(angle, heroRefDataUrl) {
+      let finalDataUrl = "";
+      const browserKey = getBrowserGeminiKey();
+
+      if (state.health?.geminiConfigured) {
+        const resp = await fetch("/api/generate-lamp", {
+          method: "POST",
+          headers: apiHeaders(),
+          body: JSON.stringify({
+            imageBase64: state.rawBranchDataUrl,
+            mimeType: state.rawBranchMime,
+            heroReferenceBase64: heroRefDataUrl || undefined,
+            angle,
+            mount: $("fMount").value,
+            bulbStyle: state.bulbStyle,
+            bulbCount: state.bulbCount,
+            ledLengthCm: state.ledLengthCm,
+            cordLengthCm: state.cordLengthCm,
+            backgroundStyle: state.backgroundStyle,
+            customNotes: $("customNotesInput").value
+          })
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+        finalDataUrl = data.imageDataUrl;
+      } else if (browserKey) {
+        finalDataUrl = await callBrowserGeminiDirect(browserKey, angle, heroRefDataUrl);
+      } else {
+        throw new Error("Paste your Google AI Studio key (AIza...) in the Google API Key bar at the top first.");
+      }
+
       if (state.backgroundStyle === "cutout") {
         finalDataUrl = await convertWhiteToTransparent(finalDataUrl);
       }
@@ -1406,23 +1594,52 @@
       $("generateCopyBtn").disabled = true;
       setProgress("Drafting 1-of-1 luxury description & specs with Gemini…");
       try {
-        const resp = await fetch("/api/generate-copy", {
-          method: "POST",
-          headers: apiHeaders(),
-          body: JSON.stringify({
-            imageBase64: state.rawBranchDataUrl || state.gallery[0]?.dataUrl || "",
-            mimeType: state.rawBranchMime,
-            mount: $("fMount").value,
-            size: $("fSize").value,
-            bulbStyle: state.bulbStyle,
-            bulbCount: state.bulbCount,
-            ledLengthCm: state.ledLengthCm,
-            cordLengthCm: state.cordLengthCm
-          })
-        });
-        const data = await resp.json().catch(() => ({}));
-        if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
-        const c = data.copy || {};
+        let c = {};
+        const browserKey = getBrowserGeminiKey();
+        if (state.health?.geminiConfigured) {
+          const resp = await fetch("/api/generate-copy", {
+            method: "POST",
+            headers: apiHeaders(),
+            body: JSON.stringify({
+              imageBase64: state.rawBranchDataUrl || state.gallery[0]?.dataUrl || "",
+              mimeType: state.rawBranchMime,
+              mount: $("fMount").value,
+              size: $("fSize").value,
+              bulbStyle: state.bulbStyle,
+              bulbCount: state.bulbCount,
+              ledLengthCm: state.ledLengthCm,
+              cordLengthCm: state.cordLengthCm
+            })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+          c = data.copy || {};
+        } else if (browserKey) {
+          const imgB64 = stripDataPrefix(state.rawBranchDataUrl || state.gallery[0]?.dataUrl || "");
+          const parts = [
+            {
+              text: `You are curator for KŪDRA & BĒRZS (Riga, Latvia) 1-of-1 wild forest wood branch luminaires. Return ONLY valid JSON with keys: name, desc (2 luxury sentences), timber, lighting, critique (starts with "Curator Review:"). Mount: ${$("fMount").value}, Size: ${$("fSize").value}, Bulbs: ${state.bulbCount}x ${state.bulbStyle}, LED: ${state.ledLengthCm}cm, Cord: ${state.cordLengthCm}cm.`
+            }
+          ];
+          if (imgB64) parts.push({ inlineData: { mimeType: state.rawBranchMime || "image/jpeg", data: imgB64 } });
+          const resp = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(browserKey)}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ role: "user", parts }],
+                generationConfig: { responseMimeType: "application/json" }
+              })
+            }
+          );
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) throw new Error(data?.error?.message || `Gemini HTTP ${resp.status}`);
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+          c = JSON.parse(rawText);
+        } else {
+          throw new Error("Paste your Google AI Studio key (AIza...) in the Google API Key bar at the top first.");
+        }
         if (c.name && !$("fName").value.trim()) $("fName").value = c.name;
         if (c.desc) $("fDesc").value = c.desc;
         if (c.timber) $("fTimber").value = c.timber;
@@ -1487,22 +1704,48 @@
       setProgress(imagesToUpload.length ? `Uploading ${imagesToUpload.length} studio images & publishing catalog.json…` : "Publishing updated catalog.json…");
 
       try {
-        const resp = await fetch("/api/catalog", {
-          method: "POST",
-          headers: apiHeaders(),
-          body: JSON.stringify({ piece: piecePayload, images: imagesToUpload })
-        });
-        const data = await resp.json().catch(() => ({}));
-        if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
-        state.pieces = data.catalog?.pieces || state.pieces;
-        renderGrid();
-        setProgress(
-          data.mode === "github"
-            ? "Published live to GitHub! Both Vercel and GitHub Pages will reflect your changes shortly."
-            : "Saved locally to catalog.json and images/.",
-          "ok"
-        );
-        setTimeout(() => closeStudio(), 1100);
+        const canServerPublish = Boolean(state.health?.githubConfigured || state.health?.localFsMode);
+        if (canServerPublish) {
+          const resp = await fetch("/api/catalog", {
+            method: "POST",
+            headers: apiHeaders(),
+            body: JSON.stringify({ piece: piecePayload, images: imagesToUpload })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+          state.pieces = data.catalog?.pieces || state.pieces;
+          renderGrid();
+          setProgress(
+            data.mode === "github"
+              ? "Published live to GitHub! Both Vercel and GitHub Pages will reflect your changes shortly."
+              : "Saved locally to catalog.json and images/ — click View Storefront to review.",
+            "ok"
+          );
+          setTimeout(() => closeStudio(), 1100);
+        } else {
+          const compactGallery = [];
+          for (const g of state.gallery) {
+            const raw = g.dataUrl || g.src;
+            const compact = raw && raw.startsWith("data:") ? await compressForPreviewStorage(raw) : raw;
+            compactGallery.push({ angle: g.angle || "hero", label: g.label || "Studio View", src: compact });
+          }
+          const id = piecePayload.id || `${piecePayload.mount}-${Date.now().toString(36)}`;
+          const savedPiece = {
+            ...piecePayload,
+            id,
+            img: compactGallery[0]?.src || piecePayload.img,
+            gallery: compactGallery.length ? compactGallery : [{ angle: "hero", label: "Studio Front", src: piecePayload.img }]
+          };
+          const nextPieces = [...state.pieces];
+          const idx = nextPieces.findIndex((p) => p.id === id);
+          if (idx >= 0) nextPieces[idx] = savedPiece;
+          else nextPieces.push(savedPiece);
+          localStorage.setItem("kudra_studio_preview_catalog", JSON.stringify({ updatedAt: new Date().toISOString(), pieces: nextPieces }));
+          state.pieces = nextPieces;
+          renderGrid();
+          setProgress("Saved! Click 'View Storefront' at the top right to review your updated item live.", "ok");
+          setTimeout(() => closeStudio(), 1200);
+        }
       } catch (err) {
         setProgress(err.message || "Failed to publish", "err");
       } finally {
@@ -1512,15 +1755,21 @@
 
     $("deletePieceBtn").addEventListener("click", async () => {
       if (!state.editingId) return;
-      if (!confirm("Remove this piece from the live website catalog?")) return;
+      if (!confirm("Remove this piece from the website catalog?")) return;
       try {
-        const resp = await fetch(`/api/catalog?id=${encodeURIComponent(state.editingId)}`, {
-          method: "DELETE",
-          headers: apiHeaders()
-        });
-        const data = await resp.json().catch(() => ({}));
-        if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
-        state.pieces = data.catalog?.pieces || state.pieces.filter((p) => p.id !== state.editingId);
+        const canServerPublish = Boolean(state.health?.githubConfigured || state.health?.localFsMode);
+        if (canServerPublish) {
+          const resp = await fetch(`/api/catalog?id=${encodeURIComponent(state.editingId)}`, {
+            method: "DELETE",
+            headers: apiHeaders()
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
+          state.pieces = data.catalog?.pieces || state.pieces.filter((p) => p.id !== state.editingId);
+        } else {
+          state.pieces = state.pieces.filter((p) => p.id !== state.editingId);
+          localStorage.setItem("kudra_studio_preview_catalog", JSON.stringify({ updatedAt: new Date().toISOString(), pieces: state.pieces }));
+        }
         renderGrid();
         closeStudio();
       } catch (err) {
@@ -1528,8 +1777,7 @@
       }
     });
 
-    checkHealth();
-    loadCatalog();
+    checkHealth().then(loadCatalog);
   </script>
 </body>
 </html>
