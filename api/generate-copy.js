@@ -15,9 +15,14 @@ export default async function handler(req, res) {
     return res.status(401).json({ error: "Invalid or missing Admin PIN" });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey =
+    process.env.GEMINI_API_KEY ||
+    process.env.GOOGLE_API_KEY ||
+    process.env.VITE_GEMINI_API_KEY_3 ||
+    process.env.VITE_GEMINI_API_KEY_2 ||
+    process.env.VITE_GEMINI_API_KEY_1;
   if (!apiKey) {
-    return res.status(503).json({ error: "GEMINI_API_KEY is not set in Vercel Environment Variables." });
+    return res.status(503).json({ error: "GEMINI_API_KEY (or GOOGLE_API_KEY) is not set in Vercel Environment Variables." });
   }
 
   try {

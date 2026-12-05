@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { fetchSupabaseProducts } from "../supabase-bridge.js";
 
 const OWNER = () => process.env.GITHUB_OWNER || "mistersbuilder";
 const REPO = () => process.env.GITHUB_REPO || "kudra-berzs-latvia-lamps";
@@ -80,6 +81,21 @@ async function writeLocalCatalogAndImages(catalog, imageWrites) {
 }
 
 async function loadCatalog() {
+  const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
+  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY;
+  if (supabaseUrl && supabaseAnonKey && process.env.CATALOG_SOURCE !== "github") {
+    try {
+      const sb = await fetchSupabaseProducts({
+        supabaseUrl,
+        supabaseAnonKey,
+        collection: process.env.SUPABASE_COLLECTION || "kudra-berzs",
+        allowAllFallback: true
+      });
+      if (sb.pieces.length > 0) return sb;
+    } catch {
+      // Fall through cleanly to GitHub / local catalog.json
+    }
+  }
   if (process.env.GITHUB_TOKEN && process.env.LOCAL_DEV_FS !== "1") {
     const res = await ghGetFile("catalog.json");
     if (res.status === 200 && res.data?.content) {

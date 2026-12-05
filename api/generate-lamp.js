@@ -123,6 +123,26 @@ async function callGeminiImage(apiKey, model, parts, aspectRatio = "4:3") {
   throw new Error("Gemini returned no image output. Try adjusting the photo or lighting options.");
 }
 
+function resolveGeminiApiKeys(env = process.env) {
+  const raw = [
+    env.GEMINI_API_KEY,
+    env.GOOGLE_API_KEY,
+    env.VITE_GEMINI_API_KEY_3,
+    env.VITE_GEMINI_API_KEY_2,
+    env.VITE_GEMINI_API_KEY_1
+  ];
+  const seen = new Set();
+  const out = [];
+  for (const val of raw) {
+    const trimmed = typeof val === "string" ? val.trim() : "";
+    if (trimmed && !seen.has(trimmed)) {
+      seen.add(trimmed);
+      out.push(trimmed);
+    }
+  }
+  return out;
+}
+
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
@@ -134,10 +154,10 @@ export default async function handler(req, res) {
     return res.status(401).json({ error: "Invalid or missing Admin PIN" });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
+  const apiKeys = resolveGeminiApiKeys(process.env);
+  if (apiKeys.length === 0) {
     return res.status(503).json({
-      error: "GEMINI_API_KEY is not set in Vercel Environment Variables. Add it in Vercel Project Settings → Environment Variables."
+      error: "GEMINI_API_KEY (or GOOGLE_API_KEY) is not set in Vercel Environment Variables. Add it in Vercel Project Settings → Environment Variables."
     });
   }
 
@@ -198,18 +218,24 @@ export default async function handler(req, res) {
     }
 
     const primaryModel = process.env.GEMINI_IMAGE_MODEL || "gemini-3.1-flash-image-preview";
-    const fallbackModel = "gemini-2.5-flash-image";
+    const models = primaryModel === "gemini-2.5-flash-image"
+      ? [primaryModel]
+      : [primaryModel, "gemini-2.5-flash-image"];
 
-    let result;
-    try {
-      result = await callGeminiImage(apiKey, primaryModel, parts, aspectRatio);
-    } catch (primaryErr) {
-      if (primaryModel !== fallbackModel) {
-        result = await callGeminiImage(apiKey, fallbackModel, parts, aspectRatio);
-      } else {
-        throw primaryErr;
+    let result = null;
+    let lastErr = null;
+    for (const model of models) {
+      for (const apiKey of apiKeys) {
+        try {
+          result = await callGeminiImage(apiKey, model, parts, aspectRatio);
+          break;
+        } catch (err) {
+          lastErr = err;
+        }
       }
+      if (result) break;
     }
+    if (!result) throw lastErr || new Error("Image generation failed");
 
     return res.status(200).json({
       ok: true,

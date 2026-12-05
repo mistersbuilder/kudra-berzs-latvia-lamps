@@ -2856,12 +2856,74 @@
       [simUnits, simPrice, simFixed].forEach((el) => el.addEventListener("input", updateSimulator));
       updateSimulator();
 
-      // Live Catalog Sync (loads catalog.json updated by Atelier Studio / Vercel)
+      // Live Catalog Sync — prioritizes Sundun-ecom Supabase backend (direct or via /api/catalog),
+      // then seamlessly falls back to catalog.json and embedded 1-of-1 pieces.
       (async function syncLiveCatalog() {
         try {
-          const res = await fetch("catalog.json?t=" + Date.now());
-          if (!res.ok) return;
-          const data = await res.json();
+          let data = null;
+
+          // 1) Optional direct Sundun-ecom Supabase connection (URL params, localStorage, or backend-config.json)
+          let sbCfg = null;
+          try {
+            const params = new URLSearchParams(window.location.search);
+            const qUrl = params.get("supabaseUrl");
+            const qKey = params.get("supabaseKey");
+            const qCol = params.get("collection");
+            if (qUrl && qKey) {
+              sbCfg = { supabaseUrl: qUrl, supabaseAnonKey: qKey, supabaseCollection: qCol || "kudra-berzs" };
+              try { localStorage.setItem("kudra_supabase_config", JSON.stringify(sbCfg)); } catch {}
+            } else {
+              const saved = localStorage.getItem("kudra_supabase_config");
+              if (saved) sbCfg = JSON.parse(saved);
+            }
+          } catch {}
+
+          if (!sbCfg || !sbCfg.supabaseUrl || !sbCfg.supabaseAnonKey) {
+            try {
+              const cfgRes = await fetch("backend-config.json?t=" + Date.now());
+              if (cfgRes.ok) {
+                const fileCfg = await cfgRes.json();
+                if (fileCfg && fileCfg.supabaseUrl && fileCfg.supabaseAnonKey) sbCfg = fileCfg;
+                if (fileCfg && fileCfg.sundunAdminUrl) {
+                  document.querySelectorAll('a[href="admin.html"]').forEach((a) => {
+                    a.setAttribute("href", fileCfg.sundunAdminUrl);
+                  });
+                }
+              }
+            } catch {}
+          }
+
+          if (sbCfg && sbCfg.supabaseUrl && sbCfg.supabaseAnonKey) {
+            try {
+              const { fetchSupabaseProducts } = await import("./supabase-bridge.js");
+              const sbData = await fetchSupabaseProducts({
+                supabaseUrl: sbCfg.supabaseUrl,
+                supabaseAnonKey: sbCfg.supabaseAnonKey,
+                collection: sbCfg.supabaseCollection || "kudra-berzs",
+                allowAllFallback: true
+              });
+              if (Array.isArray(sbData.pieces) && sbData.pieces.length > 0) data = sbData;
+            } catch {}
+          }
+
+          // 2) Vercel API endpoint (returns Sundun-ecom Supabase products when SUPABASE_URL is set on Vercel)
+          if (!data && window.location.protocol !== "file:") {
+            try {
+              const apiRes = await fetch("/api/catalog?t=" + Date.now());
+              if (apiRes.ok) {
+                const apiData = await apiRes.json();
+                if (Array.isArray(apiData.pieces) && apiData.pieces.length > 0) data = apiData;
+              }
+            } catch {}
+          }
+
+          // 3) Static catalog.json fallback (GitHub Pages / local preview)
+          if (!data) {
+            const res = await fetch("catalog.json?t=" + Date.now());
+            if (!res.ok) return;
+            data = await res.json();
+          }
+
           if (!Array.isArray(data.pieces) || !data.pieces.length) return;
           Object.keys(piecesById).forEach((k) => delete piecesById[k]);
           data.pieces.forEach((p) => { piecesById[p.id] = p; });
