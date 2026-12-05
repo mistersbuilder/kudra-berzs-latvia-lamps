@@ -770,14 +770,14 @@
     const mountFallback = {
       ceiling: "../images/branch-ceiling-m-led.jpg",
       wall: "../images/branch-wall-m-edison.jpg",
-      table: "../images/branch-table-m-edison.jpg"
+      table: "../images/branch-table-roots-m.jpg"
     };
     const baseSrc = state.studio.sourceDataUrl || mountFallback[f.mount] || "../images/branch-ceiling-m-led.jpg";
     const img = await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error("Studio preview image timed out.")), 8000);
       const el = new Image();
-      el.crossOrigin = "anonymous";
-      el.onload = () => resolve(el);
-      el.onerror = () => reject(new Error("Could not load studio preview image."));
+      el.onload = () => { clearTimeout(timer); resolve(el); };
+      el.onerror = () => { clearTimeout(timer); reject(new Error("Could not load studio preview image.")); };
       el.src = baseSrc;
     });
     const w = 800;
